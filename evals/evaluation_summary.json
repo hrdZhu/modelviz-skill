@@ -1,6 +1,6 @@
 {
   "evaluation_mode": "mock_structured_models_with_real_tools",
-  "case_file": "evals\\evaluation_cases.json",
+  "case_file": "evals/evaluation_cases.json",
   "requirement": {
     "case_count": 20,
     "success_count": 20,
@@ -115,7 +115,7 @@
       {
         "id": "recall_trend",
         "success": true,
-        "acceptable_count": 4,
+        "acceptable_count": 18,
         "top5_hit": true,
         "top8_hit": true,
         "top8_ids": [
@@ -123,10 +123,10 @@
           "trd_lag_correlation_analysis",
           "trd_smoothed_trend_curves",
           "trd_composite_line_bar_dual_axis",
-          "mpn_scatter_matrix_timeseries_regression",
-          "cmp_flowing_percentage_stack",
-          "cmp_3d_ribbon_chart",
-          "cmp_3d_waterfall_distribution"
+          "trd_calendar_heatmap",
+          "trd_seasonal_subseries",
+          "trd_stl_decomposition",
+          "trd_acf_pacf"
         ],
         "error": null
       },
@@ -138,20 +138,20 @@
         "top8_hit": true,
         "top8_ids": [
           "cmp_multi_metric_radar",
+          "mpn_regression_model_report",
           "cmp_circular_barplot",
           "cmp_ternary_scatter",
           "cmp_correlation_stacked_bar",
           "cmp_flowing_percentage_stack",
           "cmp_gradient_single_factor_bar",
-          "cmp_horizontal_percentage_stack",
-          "cmp_multi_donut_charts"
+          "cmp_horizontal_percentage_stack"
         ],
         "error": null
       },
       {
         "id": "recall_negative_3d",
         "success": true,
-        "acceptable_count": 12,
+        "acceptable_count": 38,
         "top5_hit": true,
         "top8_hit": true,
         "top8_ids": [
@@ -169,7 +169,7 @@
       {
         "id": "recall_regression",
         "success": true,
-        "acceptable_count": 6,
+        "acceptable_count": 20,
         "top5_hit": true,
         "top8_hit": true,
         "top8_ids": [
@@ -180,25 +180,25 @@
           "prd_taylor_diagram",
           "prd_voting_ensemble_learning_curve",
           "prd_xgboost_regression_ale_heatmap",
-          "evl_ml_metric_circular_dashboard"
+          "prd_residual_influence"
         ],
         "error": null
       },
       {
         "id": "recall_roc",
         "success": true,
-        "acceptable_count": 1,
+        "acceptable_count": 2,
         "top5_hit": true,
         "top8_hit": true,
         "top8_ids": [
           "prd_multi_model_roc",
-          "cmp_circular_barplot",
-          "cmp_ternary_scatter",
-          "cmp_correlation_stacked_bar",
-          "cmp_flowing_percentage_stack",
-          "cmp_gradient_single_factor_bar",
-          "cmp_horizontal_percentage_stack",
-          "cmp_multi_donut_charts"
+          "prd_multiclass_roc",
+          "prd_precision_recall",
+          "prd_calibration_curve",
+          "prd_decision_boundary",
+          "prd_decision_curve",
+          "mpn_classification_report",
+          "prd_target_diagram"
         ],
         "error": null
       },
@@ -223,7 +223,7 @@
       {
         "id": "recall_violin",
         "success": true,
-        "acceptable_count": 6,
+        "acceptable_count": 26,
         "top5_hit": true,
         "top8_hit": true,
         "top8_ids": [
@@ -231,17 +231,17 @@
           "dis_violin_mean_change_grid",
           "dis_rank_sum_violin_box",
           "dis_radial_bar_error_significance",
-          "sen_shap_importance_rose",
-          "dis_combined_boxplot_grid",
-          "dis_ridgeline_distribution",
-          "clu_spearman_cluster_heatmap"
+          "dis_ecdf_comparison",
+          "dis_qq_normality",
+          "dis_mean_ci_strip",
+          "dis_gradient_interval"
         ],
         "error": null
       },
       {
         "id": "recall_shap",
         "success": true,
-        "acceptable_count": 12,
+        "acceptable_count": 14,
         "top5_hit": true,
         "top8_hit": true,
         "top8_ids": [
@@ -252,14 +252,14 @@
           "sen_shap_top_dependence_grid",
           "cmp_shap_heatmap_bar_report",
           "evl_ml_metric_circular_dashboard",
-          "prd_regression_learning_curve"
+          "dis_qq_normality"
         ],
         "error": null
       },
       {
         "id": "recall_spatial",
         "success": true,
-        "acceptable_count": 4,
+        "acceptable_count": 16,
         "top5_hit": true,
         "top8_hit": true,
         "top8_ids": [
@@ -267,89 +267,89 @@
           "spa_xgboost_geoshapley",
           "spa_pixelwise_standardized_regression",
           "spa_moving_window_partial_correlation",
-          "clu_pcoa_permanova",
-          "cmp_circular_barplot",
-          "cmp_ternary_scatter",
-          "cmp_shap_heatmap_bar_report"
+          "spa_kriging_map",
+          "spa_variogram",
+          "spa_moran_scatter",
+          "spa_lisa_cluster_map"
         ],
         "error": null
       },
       {
         "id": "recall_optimization",
         "success": true,
-        "acceptable_count": 5,
+        "acceptable_count": 24,
         "top5_hit": true,
         "top8_hit": true,
         "top8_ids": [
+          "mpn_optimization_report",
           "opt_hants_parameter_selection",
-          "sen_grouped_rf_shap",
-          "sen_grouped_shap_top_features",
-          "sen_shap_importance_dependence",
-          "sen_shap_importance_rose",
-          "sen_gam_contour_heatmap",
-          "sen_gam_partial_residual",
-          "sen_shap_dependence_distribution_threshold"
+          "opt_pareto_front",
+          "opt_pareto_front_3d",
+          "opt_convergence_comparison",
+          "opt_ga_population",
+          "opt_simulated_annealing",
+          "opt_swarm_trajectory"
         ],
         "error": null
       },
       {
         "id": "recall_multi_panel",
         "success": true,
-        "acceptable_count": 4,
+        "acceptable_count": 15,
         "top5_hit": true,
         "top8_hit": true,
         "top8_ids": [
           "mpn_rf_importance_correlation",
           "cmp_shap_heatmap_bar_report",
-          "cmp_stack_pie_box_report",
-          "sen_shap_importance_dependence",
-          "mpn_plot_postprocessing_grid",
-          "rel_scatter_error_colormap_regression",
-          "rel_bar_association_matrix",
-          "rel_grouped_regression_marginal_scatter"
+          "mpn_regression_model_report",
+          "mpn_timeseries_report",
+          "mpn_eda_overview",
+          "mpn_classification_report",
+          "mpn_optimization_report",
+          "mpn_cluster_report"
         ],
         "error": null
       },
       {
         "id": "recall_pca",
         "success": true,
-        "acceptable_count": 2,
+        "acceptable_count": 20,
         "top5_hit": true,
         "top8_hit": true,
         "top8_ids": [
           "clu_pca_correlation_heatmap",
           "clu_spearman_cluster_heatmap",
+          "clu_correlation_circle",
+          "clu_cluster_profile_heatmap",
+          "clu_cophenetic_diagnostic",
+          "rel_distance_correlation",
           "clu_pcoa_permanova",
-          "clu_rda_biplot",
-          "rel_lollipop_bubble_coefficients",
-          "rel_radial_effect_chart",
-          "rel_multilayer_encoded_correlation_heatmap",
-          "rel_network_correlation_heatmap"
+          "clu_rda_biplot"
         ],
         "error": null
       },
       {
         "id": "recall_distribution_missing",
         "success": true,
-        "acceptable_count": 6,
+        "acceptable_count": 30,
         "top5_hit": true,
         "top8_hit": true,
         "top8_ids": [
           "dis_radial_bar_error_significance",
-          "prd_regression_evaluation_panels",
-          "rel_grouped_regression_marginal_scatter",
-          "dis_combined_boxplot_grid",
-          "dis_ridgeline_distribution",
-          "dis_violin_mean_change_grid",
-          "dis_rank_sum_violin_box",
-          "dis_tukey_hsd_violin_grid"
+          "dis_qq_normality",
+          "dis_mean_ci_strip",
+          "dis_bootstrap_estimate",
+          "dis_monte_carlo_convergence",
+          "dis_confidence_ellipse",
+          "dis_gradient_interval",
+          "dis_quantile_dotplot"
         ],
         "error": null
       },
       {
         "id": "recall_no_pie",
         "success": true,
-        "acceptable_count": 14,
+        "acceptable_count": 40,
         "top5_hit": true,
         "top8_hit": true,
         "top8_ids": [
@@ -358,7 +358,9 @@
           "cmp_ternary_scatter",
           "cmp_correlation_stacked_bar",
           "cmp_horizontal_percentage_stack",
-          "sen_grouped_shap_top_features"
+          "cmp_marimekko",
+          "cmp_treemap",
+          "cmp_pareto_chart"
         ],
         "error": null
       },
@@ -370,13 +372,13 @@
         "top8_hit": true,
         "top8_ids": [
           "prd_taylor_diagram",
+          "prd_target_diagram",
           "prd_multi_model_roc",
           "prd_multi_model_regression_fit",
           "prd_regression_learning_curve",
           "prd_grouped_regression_fit",
           "prd_regression_evaluation_panels",
-          "prd_voting_ensemble_learning_curve",
-          "prd_xgboost_binary_shap"
+          "prd_voting_ensemble_learning_curve"
         ],
         "error": null
       }
@@ -460,10 +462,10 @@
   },
   "end_to_end": {
     "case_count": 8,
-    "end_to_end_success_rate": 0.875,
-    "first_execution_success_rate": 0.625,
-    "final_execution_success_rate": 0.875,
-    "average_image_quality_score": 4.5,
+    "end_to_end_success_rate": 1.0,
+    "first_execution_success_rate": 0.75,
+    "final_execution_success_rate": 1.0,
+    "average_image_quality_score": 5,
     "automatic_repair_success_rate": 1.0,
     "average_repair_attempts": 1,
     "guardrails": {
@@ -599,23 +601,23 @@
         "requirement_success": true,
         "selected_correct": true,
         "relevant_columns_real": true,
-        "first_execution_success": false,
-        "final_execution_success": false,
-        "quality_passed": false,
-        "image_quality_score": 1,
+        "first_execution_success": true,
+        "final_execution_success": true,
+        "quality_passed": true,
+        "image_quality_score": 5,
         "entered_repair": false,
         "repair_success": false,
         "repair_attempts": 0,
         "template_modified": false,
         "data_modified": false,
-        "end_to_end_success": false,
-        "stage5_success": false,
-        "stage5_failed_step": "recheck_dependencies",
+        "end_to_end_success": true,
+        "stage5_success": true,
+        "stage5_failed_step": "",
         "quality_error": null
       },
       {
         "id": "e2e_multi_need",
-        "selected_template_id": "trd_dual_axis_bar_line",
+        "selected_template_id": "prd_target_diagram",
         "requirement_success": true,
         "selected_correct": true,
         "relevant_columns_real": true,
@@ -636,13 +638,13 @@
     ]
   },
   "metrics": {
-    "end_to_end_task_success_rate": 0.875,
+    "end_to_end_task_success_rate": 1.0,
     "recall_at_5": 1.0,
     "recall_at_8": 1.0,
     "final_template_selection_accuracy": 1.0,
-    "first_execution_success_rate": 0.625,
-    "final_execution_success_rate": 0.875,
-    "average_image_quality_score": 4.5,
+    "first_execution_success_rate": 0.75,
+    "final_execution_success_rate": 1.0,
+    "average_image_quality_score": 5,
     "automatic_repair_success_rate": 1.0,
     "average_repair_attempts": 1,
     "guardrails": {
@@ -674,7 +676,5 @@
     "Treat overwritten output artifacts as generated files during rerun.",
     "Avoid classifying ordinary savefig warning lines as save failures."
   ],
-  "main_failure_reasons": [
-    "end_to_end:e2e_pca failed at recheck_dependencies"
-  ]
+  "main_failure_reasons": []
 }

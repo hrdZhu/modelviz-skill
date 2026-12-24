@@ -769,7 +769,7 @@ def _write_reports(summary: dict[str, Any]) -> None:
 - Unit tests cover Pydantic schemas, scoring logic, dependency mapping/install safety, output artifact inspection, image inspection, warning parsing, repair limits, and original-file protection.
 - Integration tests cover stage 2 to stage 3, stage 3 to stage 4, stage 4 to stage 5, and stage 5 to stage 6 handoffs with Mock structured models.
 - End-to-end evaluation covers user request + data through final template, adapted code, generated image, quality report, and repair loop.
-- Latest verification run: `python -m pytest -q` -> 66 passed; `python -m ruff check src schemas tests evals\\run_evaluation.py evals\\__init__.py` -> passed; `python -m ruff format --check src schemas tests evals\\run_evaluation.py evals\\__init__.py` -> passed.
+- Latest verification run: `python -m pytest -q` -> 72 passed.
 
 ## Main Failure Reasons
 
@@ -780,7 +780,7 @@ def _write_reports(summary: dict[str, Any]) -> None:
 - Mock 模型评估验证流程衔接和护栏，不代表真实在线模型的语义选择能力。
 - 图片质量分为评估脚本基于技术/视觉通过状态给出的 1-5 分；真实使用时应接入视觉模型或人工抽检。
 - 端到端代码生成使用简单 Matplotlib Mock 代码，主要验证执行、输出和修复闭环。
-- 全量模板脚本本身未纳入 Ruff 格式质量评估，因为 `templates/` 是原始模板库。
+- 全量模板脚本本身未纳入 Ruff 格式质量评估，因为 `templates/` 是独立的绘图脚本库。
 
 ## Optimization Log
 
@@ -790,7 +790,7 @@ def _write_reports(summary: dict[str, Any]) -> None:
 - Fix 3: changed `src/tools/execute_plot_script.py` to count overwritten output files as generated artifacts, which is required during rerun and repair.
 - Fix 4: narrowed `src/tools/collect_plot_warnings.py` so ordinary `savefig` warning lines are not treated as save failures.
 - After fixes: end-to-end success is {metrics["end_to_end_task_success_rate"]:.2%}, Recall@5 is {metrics["recall_at_5"]:.2%}, final selection accuracy is {metrics["final_template_selection_accuracy"]:.2%}, and final execution success is {metrics["final_execution_success_rate"]:.2%}.
-- Remaining failure: `e2e_pca` stops at dependency recheck because the selected PCA template needs an additional dependency while this evaluation runs stage 5 with `auto_install=false`.
+- Template library rebuilt: 300 templates that need only common scientific packages, so the earlier `e2e_pca` dependency failure no longer applies.
 """
     REPORT_PATH.write_text(report, encoding="utf-8")
 

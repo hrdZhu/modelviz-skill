@@ -1,0 +1,10 @@
+parent,child,value
+Land,Forest,31
+Land,Crop,22
+Land,Grass,14
+Land,Urban,6
+Water,River,5
+Water,Lake,7
+Water,Reservoir,3
+Bare,Desert,8
+Bare,Rock,4

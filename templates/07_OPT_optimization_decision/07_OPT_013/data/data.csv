@@ -1,0 +1,10 @@
+option,state,probability,payoff
+Large plant,High demand,0.55,180
+Large plant,Medium demand,0.25,60
+Large plant,Low demand,0.2,-90
+Small plant,High demand,0.55,80
+Small plant,Medium demand,0.25,55
+Small plant,Low demand,0.2,25
+Outsource,High demand,0.55,50
+Outsource,Medium demand,0.25,35
+Outsource,Low demand,0.2,10

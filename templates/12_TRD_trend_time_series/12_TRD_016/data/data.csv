@@ -1,0 +1,7 @@
+parameter,value
+R0,2.8
+incubation_days,5.0
+infectious_days,7.0
+initial_share,0.0001
+start_day,45.0
+contact_cut,0.4

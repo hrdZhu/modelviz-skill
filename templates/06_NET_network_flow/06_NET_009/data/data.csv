@@ -1,0 +1,22 @@
+left,right,affinity
+Drug A,JAK2,0.72
+Drug A,CDK4,0.84
+Drug B,VEGFA,0.94
+Drug B,PARP1,0.32
+Drug B,JAK2,0.61
+Drug C,PARP1,0.88
+Drug C,BRAF,0.99
+Drug C,EGFR,0.85
+Drug D,TP53,0.5
+Drug D,VEGFA,0.85
+Drug D,JAK2,0.99
+Drug D,CDK4,0.99
+Drug E,PARP1,0.94
+Drug F,CDK4,0.56
+Drug F,MTOR,0.72
+Drug F,PARP1,0.63
+Drug F,EGFR,0.86
+Drug G,JAK2,0.39
+Drug G,EGFR,0.46
+Drug G,BRAF,0.56
+Drug G,TP53,0.74

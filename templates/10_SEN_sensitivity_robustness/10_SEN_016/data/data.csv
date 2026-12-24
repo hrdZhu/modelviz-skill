@@ -1,0 +1,8 @@
+parameter,low,base,high
+Price,9.0,10.0,11.0
+Volume,90.0,110.0,125.0
+Unit cost,5.4,6.0,6.8
+Discount rate,0.06,0.08,0.11
+Investment,900.0,1000.0,1200.0
+Fixed cost,95.0,110.0,130.0
+Tax rate,0.2,0.25,0.28

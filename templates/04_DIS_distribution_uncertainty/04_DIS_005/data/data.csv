@@ -1,0 +1,163 @@
+species,treatment,value
+Oak,Ambient,25.99
+Oak,Ambient,23.38
+Oak,Ambient,28.76
+Oak,Ambient,32.1
+Oak,Ambient,35.68
+Oak,Ambient,30.55
+Oak,Ambient,27.24
+Oak,Ambient,26.08
+Oak,Ambient,33.74
+Oak,Warmed,44.77
+Oak,Warmed,37.96
+Oak,Warmed,30.43
+Oak,Warmed,31.81
+Oak,Warmed,44.6
+Oak,Warmed,37.61
+Oak,Warmed,27.94
+Oak,Warmed,36.18
+Oak,Warmed,30.78
+Oak,Warmed + N,40.05
+Oak,Warmed + N,40.76
+Oak,Warmed + N,39.63
+Oak,Warmed + N,45.97
+Oak,Warmed + N,42.88
+Oak,Warmed + N,40.25
+Oak,Warmed + N,45.25
+Oak,Warmed + N,47.35
+Oak,Warmed + N,34.98
+Pine,Ambient,42.72
+Pine,Ambient,39.1
+Pine,Ambient,43.13
+Pine,Ambient,37.55
+Pine,Ambient,44.1
+Pine,Ambient,43.81
+Pine,Ambient,42.48
+Pine,Ambient,38.76
+Pine,Ambient,42.02
+Pine,Warmed,48.22
+Pine,Warmed,46.9
+Pine,Warmed,54.8
+Pine,Warmed,48.13
+Pine,Warmed,59.53
+Pine,Warmed,57.26
+Pine,Warmed,43.69
+Pine,Warmed,55.04
+Pine,Warmed,48.17
+Pine,Warmed + N,63.53
+Pine,Warmed + N,63.58
+Pine,Warmed + N,53.42
+Pine,Warmed + N,62.19
+Pine,Warmed + N,62.08
+Pine,Warmed + N,68.17
+Pine,Warmed + N,57.45
+Pine,Warmed + N,67.05
+Pine,Warmed + N,57.87
+Birch,Ambient,24.34
+Birch,Ambient,21.8
+Birch,Ambient,33.24
+Birch,Ambient,28.84
+Birch,Ambient,38.16
+Birch,Ambient,29.21
+Birch,Ambient,30.22
+Birch,Ambient,30.2
+Birch,Ambient,22.97
+Birch,Warmed,31.37
+Birch,Warmed,38.47
+Birch,Warmed,29.74
+Birch,Warmed,32.66
+Birch,Warmed,31.61
+Birch,Warmed,34.77
+Birch,Warmed,29.9
+Birch,Warmed,30.96
+Birch,Warmed,32.93
+Birch,Warmed + N,37.96
+Birch,Warmed + N,33.12
+Birch,Warmed + N,41.92
+Birch,Warmed + N,30.95
+Birch,Warmed + N,31.43
+Birch,Warmed + N,31.03
+Birch,Warmed + N,42.27
+Birch,Warmed + N,35.64
+Birch,Warmed + N,32.58
+Maple,Ambient,32.32
+Maple,Ambient,40.11
+Maple,Ambient,32.73
+Maple,Ambient,31.64
+Maple,Ambient,41.07
+Maple,Ambient,32.02
+Maple,Ambient,36.39
+Maple,Ambient,37.97
+Maple,Ambient,35.77
+Maple,Warmed,46.09
+Maple,Warmed,53.05
+Maple,Warmed,43.78
+Maple,Warmed,40.06
+Maple,Warmed,37.18
+Maple,Warmed,45.34
+Maple,Warmed,44.6
+Maple,Warmed,47.69
+Maple,Warmed,44.04
+Maple,Warmed + N,52.33
+Maple,Warmed + N,51.11
+Maple,Warmed + N,52.12
+Maple,Warmed + N,55.52
+Maple,Warmed + N,52.82
+Maple,Warmed + N,55.22
+Maple,Warmed + N,64.23
+Maple,Warmed + N,57.12
+Maple,Warmed + N,46.84
+Larch,Ambient,58.67
+Larch,Ambient,51.74
+Larch,Ambient,45.29
+Larch,Ambient,54.54
+Larch,Ambient,50.09
+Larch,Ambient,46.92
+Larch,Ambient,46.83
+Larch,Ambient,45.03
+Larch,Ambient,50.24
+Larch,Warmed,66.34
+Larch,Warmed,59.37
+Larch,Warmed,63.1
+Larch,Warmed,70.38
+Larch,Warmed,54.93
+Larch,Warmed,62.29
+Larch,Warmed,59.47
+Larch,Warmed,55.7
+Larch,Warmed,55.87
+Larch,Warmed + N,71.92
+Larch,Warmed + N,74.17
+Larch,Warmed + N,69.34
+Larch,Warmed + N,72.27
+Larch,Warmed + N,75.61
+Larch,Warmed + N,73.48
+Larch,Warmed + N,76.34
+Larch,Warmed + N,74.31
+Larch,Warmed + N,74.44
+Beech,Ambient,43.13
+Beech,Ambient,37.12
+Beech,Ambient,34.65
+Beech,Ambient,37.55
+Beech,Ambient,29.4
+Beech,Ambient,32.31
+Beech,Ambient,37.97
+Beech,Ambient,37.15
+Beech,Ambient,41.74
+Beech,Warmed,41.53
+Beech,Warmed,34.17
+Beech,Warmed,51.22
+Beech,Warmed,46.94
+Beech,Warmed,36.19
+Beech,Warmed,48.36
+Beech,Warmed,41.64
+Beech,Warmed,32.41
+Beech,Warmed,39.38
+Beech,Warmed + N,46.42
+Beech,Warmed + N,56.91
+Beech,Warmed + N,45.0
+Beech,Warmed + N,47.69
+Beech,Warmed + N,47.58
+Beech,Warmed + N,47.07
+Beech,Warmed + N,44.39
+Beech,Warmed + N,50.06
+Beech,Warmed + N,54.34

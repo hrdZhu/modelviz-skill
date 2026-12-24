@@ -1,0 +1,13 @@
+source,target,value
+Coal,Power,42
+Gas,Power,14
+Gas,Heat,11
+Wind,Power,13
+Oil,Transport,29
+Power,Industry,27
+Power,Homes,15
+Power,Losses,27
+Heat,Homes,8
+Heat,Losses,3
+Transport,Mobility,9
+Transport,Losses,20

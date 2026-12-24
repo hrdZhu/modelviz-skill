@@ -1,0 +1,6 @@
+indicator,weight,Excellent,Good,Fair,Poor
+Teaching,0.3,0.414,0.315,0.264,0.007
+Facilities,0.2,0.399,0.259,0.297,0.045
+Research,0.25,0.36,0.309,0.275,0.056
+Service,0.15,0.367,0.347,0.209,0.077
+Campus,0.1,0.246,0.49,0.162,0.102

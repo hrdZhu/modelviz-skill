@@ -37,6 +37,8 @@ FUNCTIONAL_ALIASES = {
     "网络关系": ["网络图", "和弦图", "韦恩图", "network_flow"],
     "空间分析": ["栅格", "遥感", "空间", "spatial_geographic"],
     "优化决策": ["参数选择", "最佳参数", "optimization_decision"],
+    "综合评价": ["topsis", "ahp", "熵权", "多准则决策", "composite_evaluation"],
+    "动力系统": ["微分方程", "相图", "传染病模型"],
     "多面板": ["组合图", "综合报告", "多图拼版", "multi_panel_report"],
     "三维": ["3d", "三维", "立体"],
     "环形径向": ["环形", "环状", "极坐标", "玫瑰图"],

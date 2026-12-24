@@ -1,0 +1,22 @@
+outcome,factor,effect,p
+Yield,Irrigation,1.3295,0.1517
+Yield,Nitrogen,3.6328,0.0103
+Yield,Density,1.6803,0.2363
+Yield,Tillage,7.6693,0.0003
+Yield,Cultivar,1.1366,0.1184
+Yield,Mulch,0.4504,0.5343
+Yield,Sowing,1.5666,0.1005
+Biomass,Irrigation,3.9808,0.0305
+Biomass,Nitrogen,3.6055,0.0209
+Biomass,Density,2.1707,0.1678
+Biomass,Tillage,0.7916,0.3291
+Biomass,Cultivar,2.0861,0.0835
+Biomass,Mulch,0.988,0.3802
+Biomass,Sowing,0.9689,0.182
+Nitrogen uptake,Irrigation,0.3027,0.5871
+Nitrogen uptake,Nitrogen,2.7355,0.0516
+Nitrogen uptake,Density,2.213,0.1356
+Nitrogen uptake,Tillage,0.895,0.176
+Nitrogen uptake,Cultivar,2.0392,0.0502
+Nitrogen uptake,Mulch,4.021,0.0015
+Nitrogen uptake,Sowing,4.8206,0.0059

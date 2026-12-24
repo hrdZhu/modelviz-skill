@@ -174,4 +174,4 @@ def test_skill_matches_current_limits_and_data_support():
     assert "5-10" in text
     assert "max_repair_attempts=3" in text
     assert "max_dependency_install_rounds=2" in text
-    assert "89 templates" in text
+    assert "300 templates" in text

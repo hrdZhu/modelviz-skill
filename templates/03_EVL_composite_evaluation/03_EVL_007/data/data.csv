@@ -1,0 +1,5 @@
+grade,left,peak_low,peak_high,right,observed
+Excellent,0,0,25,50,78
+Good,25,50,60,85,78
+Fair,60,85,100,150,78
+Poor,100,150,200,200,78

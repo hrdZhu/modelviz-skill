@@ -105,7 +105,7 @@ Output:
 
 - `workspace/candidate_templates.json`
 
-The template catalog currently contains 89 templates across 12 categories. Candidate recall is deterministic and does not read user data. Default `top_k=8`, and `top_k` is constrained to 5-10. `min_score` is constrained to 0-1.
+The template catalog currently contains 300 templates across 12 categories; `gallery/README.md` shows all previews by category. Candidate recall is deterministic and does not read user data. Default `top_k=8`, and `top_k` is constrained to 5-10. `min_score` is constrained to 0-1.
 
 Scoring in `src/tools/match_candidate_templates.py` prioritizes:
 
@@ -189,6 +189,14 @@ Code generation:
 - Outputs: `workspace/adaptation_result.json`, `workspace/adapted_plot.py`
 
 The model must preserve core template layout, plotting library, color style, axes/legend conventions, and report structure where possible. It must replace template demo data with real data from the user file and use only real column names.
+
+Template source conventions (every file under `templates/` follows them):
+
+- `demo_data()` builds the simulated example, `draw(data)` returns the Matplotlib figure, and `main()` reads `data/data.csv` and saves `output/preview.png`. Adapt `draw(data)` to the user's columns; drop `demo_data()` from the adapted script.
+- Headlines and subtitles describe the demo data. Some are computed, others are fixed text. Always rewrite them, plus axis labels and units, so that they state only what the user's data show.
+- Templates whose data table lists parameters also contain a `model(...)` function. Replace it with the user's own model or precomputed results; never keep the demo model.
+- A few templates embed a small structure such as a path model, route, or network position table near the top of `draw`. Update it with the user's structure.
+- Labels are English by default. The font list already contains common Chinese fonts, so Chinese labels work where one is installed.
 
 Python validation rejects:
 
@@ -326,5 +334,5 @@ Return a structured failure with the failed stage, `error_type`, message, detail
 
 - The final workflow requires caller-supplied structured-output model objects; tests use mock runnables.
 - Visual inspection quality depends on giving the visual model the actual image content, not only the path string.
-- `README.md`, `pyproject.toml`, and `scripts/` are not present; use the Python service entry points directly.
+- `pyproject.toml` and `scripts/` are not present; use the Python service entry points directly.
 - The older recommendation pipeline (`run_template_matching_pipeline`) still exists for compatibility, but the Skill flow should use `run_candidate_matching_pipeline` and `candidate_templates.json`.

@@ -1,0 +1,15 @@
+source,target
+Raw data,Cleaning
+Raw data,Outlier test
+Cleaning,Features
+Outlier test,Features
+Features,Forest
+Features,Boosting
+Features,Ridge
+Forest,Stacking
+Boosting,Stacking
+Ridge,Stacking
+Stacking,Validation
+Stacking,Explanation
+Validation,Decision
+Explanation,Decision

@@ -8,7 +8,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/Agent%20Skill-Codex%20%7C%20Claude%20Code-4F46E5?style=flat-square" alt="Agent Skill">
-  <img src="https://img.shields.io/badge/Templates-Nearly%20100-2EA44F?style=flat-square" alt="Nearly 100 templates">
+  <img src="https://img.shields.io/badge/Templates-300-2EA44F?style=flat-square" alt="300 templates">
   <img src="https://img.shields.io/badge/Input-CSV%20%7C%20XLSX%20%7C%20XLS-0A66C2?style=flat-square" alt="Supported data files">
   <img src="https://img.shields.io/badge/Output-PNG%20%7C%20SVG%20%7C%20PDF%20%7C%20Python-8A2BE2?style=flat-square" alt="Outputs">
 </p>
@@ -47,7 +47,7 @@
 
 做数学建模图表时，真正耗时间的往往不是调用一次绘图库，而是找到合适的科研版式、完成数据列映射，并把标题、坐标轴、图例和配色调整到可以直接放进论文或答辩中。
 
-ModelViz 将这套流程整理成一个可复用 Skill：内置近百个正式科学可视化模板，配套上百个预览与模板资产，覆盖聚类降维、相关性、分布不确定性、预测评估、敏感性分析、网络关系、空间分析和时序趋势等方向。
+ModelViz 是面向数学建模竞赛和科研报告的科学可视化 Skill，将这套流程整理成可复用的步骤：内置 300 个科学可视化模板，每个模板都带独立代码、示例数据和预览图，覆盖聚类降维、比较排序、综合评价、分布不确定性、多面板报告、网络关系、优化决策、预测评估、相关性、敏感性分析、空间分析和时序趋势 12 个方向。完整图库见 [gallery/README.md](gallery/README.md)。
 
 ## ✨ 为什么使用 ModelViz
 
@@ -78,126 +78,133 @@ ModelViz 将这套流程整理成一个可复用 Skill：内置近百个正式�
   <table width="100%">
     <tr>
       <td width="50%" align="center">
-        <img src="templates/01_CLU_clustering_reduction/01_CLU_001/output/preview.png" alt="聚类关联矩阵预览" width="100%">
-        <br>
-        <sub>聚类关联矩阵</sub>
-      </td>
-      <td width="50%" align="center">
         <img src="templates/01_CLU_clustering_reduction/01_CLU_002/assets/preview.png" alt="聚类热力图预览" width="100%">
         <br>
         <sub>聚类热力图</sub>
       </td>
-    </tr>
-    <tr>
       <td width="50%" align="center">
-        <img src="templates/10_SEN_sensitivity_robustness/10_SEN_005/output/preview.png" alt="GAM 等高线面板预览" width="100%">
+        <img src="templates/02_CMP_comparison_ranking/02_CMP_017/assets/preview.png" alt="哑铃对比图预览" width="100%">
         <br>
-        <sub>GAM 等高线面板</sub>
-      </td>
-      <td width="50%" align="center">
-        <img src="templates/10_SEN_sensitivity_robustness/10_SEN_011/output/preview.png" alt="SHAP 交互网络预览" width="100%">
-        <br>
-        <sub>SHAP 交互网络</sub>
+        <sub>哑铃对比图</sub>
       </td>
     </tr>
     <tr>
       <td width="50%" align="center">
-        <img src="templates/09_REL_relationship_correlation/09_REL_005/output/preview.png" alt="三角相关热力图预览" width="100%">
+        <img src="templates/03_EVL_composite_evaluation/03_EVL_004/assets/preview.png" alt="AHP 层次分析权重预览" width="100%">
         <br>
-        <sub>三角相关热力图</sub>
+        <sub>AHP 层次分析权重</sub>
       </td>
       <td width="50%" align="center">
-        <img src="templates/09_REL_relationship_correlation/09_REL_013/output/preview.png" alt="三角网络相关图预览" width="100%">
+        <img src="templates/04_DIS_distribution_uncertainty/04_DIS_008/assets/preview.png" alt="蜂群分布图预览" width="100%">
         <br>
-        <sub>三角网络相关图</sub>
+        <sub>蜂群分布图</sub>
       </td>
     </tr>
     <tr>
+      <td width="50%" align="center">
+        <img src="templates/05_MPN_multi_panel_report/05_MPN_016/assets/preview.png" alt="热图边缘汇总预览" width="100%">
+        <br>
+        <sub>热图边缘汇总</sub>
+      </td>
       <td width="50%" align="center">
         <img src="templates/06_NET_network_flow/06_NET_001/assets/preview.png" alt="弦图网络关系预览" width="100%">
         <br>
         <sub>弦图网络关系</sub>
       </td>
+    </tr>
+    <tr>
       <td width="50%" align="center">
-        <img src="templates/03_EVL_composite_evaluation/03_EVL_002/output/preview.png" alt="径向综合评价预览" width="100%">
+        <img src="templates/06_NET_network_flow/06_NET_009/assets/preview.png" alt="二分网络关联预览" width="100%">
         <br>
-        <sub>径向综合评价</sub>
+        <sub>二分网络关联</sub>
+      </td>
+      <td width="50%" align="center">
+        <img src="templates/07_OPT_optimization_decision/07_OPT_007/assets/preview.png" alt="粒子群寻优轨迹预览" width="100%">
+        <br>
+        <sub>粒子群寻优轨迹</sub>
       </td>
     </tr>
     <tr>
       <td width="50%" align="center">
-        <img src="templates/01_CLU_clustering_reduction/01_CLU_004/assets/preview.png" alt="RDA 排序分析预览" width="100%">
+        <img src="templates/07_OPT_optimization_decision/07_OPT_017/assets/preview.png" alt="投资组合有效前沿预览" width="100%">
         <br>
-        <sub>RDA / 排序分析</sub>
+        <sub>投资组合有效前沿</sub>
       </td>
       <td width="50%" align="center">
-        <img src="templates/02_CMP_comparison_ranking/02_CMP_001/output/preview.png" alt="环形柱状对比预览" width="100%">
+        <img src="templates/08_PRD_prediction_evaluation/08_PRD_017/assets/preview.png" alt="预测扇形图预览" width="100%">
         <br>
-        <sub>环形柱状对比</sub>
-      </td>
-    </tr>
-    <tr>
-      <td width="50%" align="center">
-        <img src="templates/01_CLU_clustering_reduction/01_CLU_003/assets/preview.png" alt="聚类投影密度预览" width="100%">
-        <br>
-        <sub>聚类投影密度</sub>
-      </td>
-      <td width="50%" align="center">
-        <img src="templates/02_CMP_comparison_ranking/02_CMP_012/output/preview.png" alt="热力图排名矩阵预览" width="100%">
-        <br>
-        <sub>热力图排名矩阵</sub>
+        <sub>预测扇形图</sub>
       </td>
     </tr>
     <tr>
       <td width="50%" align="center">
-        <img src="templates/04_DIS_distribution_uncertainty/04_DIS_006/output/preview.png" alt="小提琴分布矩阵预览" width="100%">
+        <img src="templates/08_PRD_prediction_evaluation/08_PRD_012/assets/preview.png" alt="多分类混淆矩阵预览" width="100%">
         <br>
-        <sub>小提琴分布矩阵</sub>
+        <sub>多分类混淆矩阵</sub>
       </td>
       <td width="50%" align="center">
-        <img src="templates/05_MPN_multi_panel_report/05_MPN_004/output/preview.png" alt="三维响应面组合预览" width="100%">
+        <img src="templates/09_REL_relationship_correlation/09_REL_005/assets/preview.png" alt="对角分割相关热图预览" width="100%">
         <br>
-        <sub>三维响应面组合</sub>
-      </td>
-    </tr>
-    <tr>
-      <td width="50%" align="center">
-        <img src="templates/09_REL_relationship_correlation/09_REL_016/output/preview.png" alt="扇形相关热力图预览" width="100%">
-        <br>
-        <sub>扇形相关热力图</sub>
-      </td>
-      <td width="50%" align="center">
-        <img src="templates/09_REL_relationship_correlation/09_REL_017/output/preview.png" alt="边际回归散点图预览" width="100%">
-        <br>
-        <sub>边际回归散点图</sub>
+        <sub>对角分割相关热图</sub>
       </td>
     </tr>
     <tr>
       <td width="50%" align="center">
-        <img src="templates/09_REL_relationship_correlation/09_REL_019/output/preview.png" alt="散点矩阵热力图预览" width="100%">
+        <img src="templates/09_REL_relationship_correlation/09_REL_019/assets/preview.png" alt="散点矩阵与相关热图预览" width="100%">
         <br>
-        <sub>散点矩阵热力图</sub>
+        <sub>散点矩阵与相关热图</sub>
       </td>
       <td width="50%" align="center">
-        <img src="templates/10_SEN_sensitivity_robustness/10_SEN_006/output/preview.png" alt="多关系散点面板预览" width="100%">
+        <img src="templates/10_SEN_sensitivity_robustness/10_SEN_016/assets/preview.png" alt="龙卷风敏感性图预览" width="100%">
         <br>
-        <sub>多关系散点面板</sub>
+        <sub>龙卷风敏感性图</sub>
       </td>
     </tr>
     <tr>
       <td width="50%" align="center">
-        <img src="templates/10_SEN_sensitivity_robustness/10_SEN_015/output/preview.png" alt="敏感性等高线矩阵预览" width="100%">
+        <img src="templates/10_SEN_sensitivity_robustness/10_SEN_011/assets/preview.png" alt="SHAP 交互网络预览" width="100%">
         <br>
-        <sub>敏感性等高线矩阵</sub>
+        <sub>SHAP 交互网络</sub>
       </td>
       <td width="50%" align="center">
-        <img src="templates/11_SPA_spatial_geographic/11_SPA_001/output/preview.png" alt="空间主导因子图预览" width="100%">
+        <img src="templates/11_SPA_spatial_geographic/11_SPA_012/assets/preview.png" alt="OD 流向地图预览" width="100%">
         <br>
-        <sub>空间主导因子图</sub>
+        <sub>OD 流向地图</sub>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" align="center">
+        <img src="templates/12_TRD_trend_time_series/12_TRD_007/assets/preview.png" alt="时间序列分解预览" width="100%">
+        <br>
+        <sub>时间序列分解</sub>
+      </td>
+      <td width="50%" align="center">
+        <img src="templates/12_TRD_trend_time_series/12_TRD_012/assets/preview.png" alt="突变点检测预览" width="100%">
+        <br>
+        <sub>突变点检测</sub>
       </td>
     </tr>
   </table>
 </div>
+
+<p align="center">全部 300 个模板的预览与说明见 <a href="gallery/README.md">模板图库</a>。</p>
+
+### 模板分类
+
+| 分类 | 数量 | 代表图表 |
+| --- | ---: | --- |
+| 聚类降维 | 22 | PCA、t-SNE、树状图、轮廓系数、GMM、K-means |
+| 比较排序 | 42 | 哑铃图、斜率图、瀑布图、矩形树图、雷达图、森林图 |
+| 综合评价 | 20 | TOPSIS、AHP、熵权法、灰色关联、VIKOR、模糊评价 |
+| 分布与不确定性 | 30 | 雨云图、小提琴图、QQ 图、Bootstrap、重现期 |
+| 多面板报告 | 16 | 响应面组合、统计检验报告、指标卡、局部放大 |
+| 网络与集合关系 | 20 | 桑基图、弦图、UpSet、社区网络、最大流最小割 |
+| 优化决策 | 22 | 帕累托前沿、粒子群、甘特图、TSP/VRP、线性规划 |
+| 预测评估 | 30 | ROC/PR、混淆矩阵、泰勒图、预测扇形图、生存曲线 |
+| 关系相关 | 32 | 相关热图、Mantel 图、SEM 路径图、分位数回归 |
+| 敏感性与稳健性 | 32 | SHAP、ALE、Sobol、Morris、龙卷风图、响应曲面 |
+| 空间地理 | 16 | 克里金、LISA、OD 流向、风场、地形剖面、Voronoi |
+| 趋势与时间序列 | 18 | 时序分解、突变点、小波、日历热图、SEIR、相图 |
 
 ---
 
@@ -213,7 +220,7 @@ ModelViz 将这套流程整理成一个可复用 Skill：内置近百个正式�
   <tbody>
     <tr>
       <td width="28%" align="left" valign="top">科学可视化模板库</td>
-      <td width="72%" align="left" valign="top"><code>templates/</code> 保存数学建模和科研报告常见图表模板，<code>docs/template_catalog.yaml</code> 记录统一元数据。</td>
+      <td width="72%" align="left" valign="top"><code>templates/</code> 保存 300 个数学建模和科研报告常用图表模板，<code>docs/template_catalog.yaml</code> 记录统一元数据。</td>
     </tr>
     <tr>
       <td width="28%" align="left" valign="top">自然语言需求结构化</td>
@@ -370,7 +377,7 @@ modelviz-skill/
     </tr>
     <tr>
       <td width="28%" align="left" valign="top"><code>templates/</code></td>
-      <td width="72%" align="left" valign="top">原始绘图模板库，运行时应保持只读</td>
+      <td width="72%" align="left" valign="top">300 个绘图模板，运行时应保持只读</td>
     </tr>
     <tr>
       <td width="28%" align="left" valign="top"><code>prompts/</code></td>
@@ -390,7 +397,7 @@ modelviz-skill/
     </tr>
     <tr>
       <td width="28%" align="left" valign="top"><code>docs/</code></td>
-      <td width="72%" align="left" valign="top">模板目录、需求词表、依赖映射和阶段说明</td>
+      <td width="72%" align="left" valign="top">模板目录、需求词表、依赖映射（<code>docs/package_name_mapping.yaml</code>）和阶段说明</td>
     </tr>
     <tr>
       <td width="28%" align="left" valign="top"><code>tests/</code></td>
@@ -402,7 +409,7 @@ modelviz-skill/
     </tr>
     <tr>
       <td width="28%" align="left" valign="top"><code>gallery/</code></td>
-      <td width="72%" align="left" valign="top">汇总后的预览图库</td>
+      <td width="72%" align="left" valign="top">按 12 类汇总的预览图库与模板清单</td>
     </tr>
     <tr>
       <td width="28%" align="left" valign="top"><code>workspace/</code></td>
@@ -544,7 +551,7 @@ modelviz-skill/
   <tbody>
     <tr>
       <td width="65%" align="left" valign="top">端到端任务成功率</td>
-      <td width="35%" align="center" valign="top"><strong>87.50%</strong></td>
+      <td width="35%" align="center" valign="top"><strong>100.00%</strong></td>
     </tr>
     <tr>
       <td width="65%" align="left" valign="top">候选模板 Recall@5</td>
@@ -560,15 +567,15 @@ modelviz-skill/
     </tr>
     <tr>
       <td width="65%" align="left" valign="top">首次代码执行成功率</td>
-      <td width="35%" align="center" valign="top"><strong>62.50%</strong></td>
+      <td width="35%" align="center" valign="top"><strong>75.00%</strong></td>
     </tr>
     <tr>
       <td width="65%" align="left" valign="top">最终代码执行成功率</td>
-      <td width="35%" align="center" valign="top"><strong>87.50%</strong></td>
+      <td width="35%" align="center" valign="top"><strong>100.00%</strong></td>
     </tr>
     <tr>
       <td width="65%" align="left" valign="top">图片质量平均分</td>
-      <td width="35%" align="center" valign="top"><strong>4.50 / 5</strong></td>
+      <td width="35%" align="center" valign="top"><strong>5.00 / 5</strong></td>
     </tr>
     <tr>
       <td width="65%" align="left" valign="top">自动修复成功率</td>
@@ -615,6 +622,12 @@ modelviz-skill/
 - 自动修复不能保证解决所有运行和视觉问题。
 - 视觉质量检查依赖宿主是否能把真实图片内容传给视觉模型。
 
+### 模板使用提示
+
+- 模板只依赖 numpy、pandas、matplotlib、scipy、scikit-learn、networkx，4 个模板另需 xgboost；建议 Python 3.11+、matplotlib 3.8+、scipy 1.11+。
+- 示例数据全部为模拟数据；图中标题描述的是示例数据，换成自己的数据后必须改写。
+- 直接运行任一模板脚本，会读取同目录 `data/data.csv` 并生成 `output/preview.png`。
+
 ## 🧪 开发与测试
 
 ```bash
@@ -627,7 +640,7 @@ python -m pytest -q
 python -m evals.run_evaluation
 ```
 
-代码风格检查当前覆盖编排源码、Schema、测试和评估脚本；原始模板库 `templates/` 不纳入 Ruff 格式化范围。
+代码风格检查当前覆盖编排源码、Schema、测试和评估脚本；模板库 `templates/` 不纳入 Ruff 格式化范围。
 
 ---
 

@@ -1,0 +1,13 @@
+scenario,source,share
+Baseline,Fossil,68
+Baseline,Nuclear,6
+Baseline,Hydro,14
+Baseline,Wind & solar,12
+Moderate,Fossil,47
+Moderate,Nuclear,9
+Moderate,Hydro,15
+Moderate,Wind & solar,29
+Ambitious,Fossil,21
+Ambitious,Nuclear,12
+Ambitious,Hydro,16
+Ambitious,Wind & solar,51

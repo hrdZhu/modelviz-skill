@@ -1,0 +1,25 @@
+group,level,count
+Plan A,Strongly low,245
+Plan A,Low,30
+Plan A,Medium,52
+Plan A,High,73
+Plan B,Strongly low,91
+Plan B,Low,79
+Plan B,Medium,168
+Plan B,High,62
+Plan C,Strongly low,135
+Plan C,Low,78
+Plan C,Medium,81
+Plan C,High,106
+Plan D,Strongly low,76
+Plan D,Low,129
+Plan D,Medium,79
+Plan D,High,116
+Plan E,Strongly low,43
+Plan E,Low,150
+Plan E,Medium,113
+Plan E,High,94
+Plan F,Strongly low,27
+Plan F,Low,76
+Plan F,Medium,38
+Plan F,High,259

@@ -1,0 +1,15 @@
+dimension,indicator,score
+Economy,Growth,87.4
+Economy,Jobs,45.0
+Economy,Trade,69.6
+Economy,Income,57.8
+Society,Health,48.3
+Society,School,58.9
+Society,Housing,61.5
+Ecology,Air,72.9
+Ecology,Water,80.7
+Ecology,Forest,35.9
+Ecology,Waste,50.8
+Governance,Law,72.5
+Governance,Data,40.2
+Governance,Trust,96.9

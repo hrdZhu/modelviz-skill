@@ -24,10 +24,8 @@ templates:
   - 分类模型ROC评估
   chart_type: composite_heatmap_network
   preview: templates/01_CLU_clustering_reduction/01_CLU_001/assets/preview.png
-  code_path: templates/01_CLU_clustering_reduction/01_CLU_001/主成分分析（PCA）与相关性热图的组合图.py
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_001/clu_pca_correlation_heatmap.py
   dependencies:
-  - pillow
-  - factor_analyzer
   - matplotlib
   - numpy
   - pandas
@@ -55,14 +53,12 @@ templates:
   - 模型学习曲线
   chart_type: clustered_heatmap
   preview: templates/01_CLU_clustering_reduction/01_CLU_002/assets/preview.png
-  code_path: templates/01_CLU_clustering_reduction/01_CLU_002/Spearman层次聚类相关性热图.py
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_002/clu_spearman_cluster_heatmap.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
   - scipy
-  - seaborn
 - id: clu_pcoa_permanova
   name: PCoA分析图
   category: clustering_reduction
@@ -87,15 +83,12 @@ templates:
   - SHAP特征解释
   chart_type: ordination_scatter
   preview: templates/01_CLU_clustering_reduction/01_CLU_003/assets/preview.png
-  code_path: templates/01_CLU_clustering_reduction/01_CLU_003/PCoA分析图.py
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_003/clu_pcoa_permanova.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
   - scipy
-  - seaborn
-  - scikit-bio
 - id: clu_rda_biplot
   name: RDA冗余分析
   category: clustering_reduction
@@ -120,13 +113,519 @@ templates:
   - 栅格批处理
   chart_type: ordination_biplot
   preview: templates/01_CLU_clustering_reduction/01_CLU_004/assets/preview.png
-  code_path: templates/01_CLU_clustering_reduction/01_CLU_004/RDA冗余分析.py
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_004/clu_rda_biplot.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - scikit-bio
+  - scikit-learn
+- id: clu_tsne_embedding
+  name: t-SNE 邻域嵌入图
+  category: clustering_reduction
+  description: 用 t-SNE 把高维样本映射到二维平面，展示类别的局部邻域结构。
+  keywords:
+  - t-SNE
+  - 降维
+  - 高维数据
+  - 样本嵌入
+  - 聚类降维
+  synonyms:
+  - t-SNE图
+  - 非线性降维图
+  - 嵌入散点图
+  use_cases:
+  - 观察高维特征是否可分
+  - 检查类别间的局部邻域关系
+  negative_keywords:
+  - 时间序列趋势预测
+  - 占比构成
+  chart_type: embedding_scatter
+  preview: templates/01_CLU_clustering_reduction/01_CLU_005/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_005/clu_tsne_embedding.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+- id: clu_mds_stress
+  name: MDS 多维标度与应力诊断图
+  category: clustering_reduction
+  description: 用多维标度还原距离矩阵的二维布局，并用 Shepard 图检查还原质量。
+  keywords:
+  - MDS
+  - 多维标度
+  - 距离矩阵
+  - 应力
+  - 聚类降维
+  synonyms:
+  - 多维标度图
+  - Shepard图
+  - NMDS图
+  use_cases:
+  - 由城市或样本距离还原相对位置
+  - 判断二维排序是否可信
+  negative_keywords:
+  - 时间趋势
+  - 分类评估
+  chart_type: ordination_scatter
+  preview: templates/01_CLU_clustering_reduction/01_CLU_006/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_006/clu_mds_stress.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+- id: clu_dendrogram
+  name: 层次聚类树状图
+  category: clustering_reduction
+  description: 用树状图展示样本层次聚类过程、合并距离和切割得到的类别。
+  keywords:
+  - 层次聚类
+  - 树状图
+  - Ward
+  - 样本分组
+  - 聚类降维
+  synonyms:
+  - 系统聚类图
+  - 谱系图
+  - 聚类树
+  use_cases:
+  - 对地区或样本进行系统聚类
+  - 确定合适的分类数目
+  negative_keywords:
+  - 时间趋势
+  - 回归拟合
+  chart_type: dendrogram
+  preview: templates/01_CLU_clustering_reduction/01_CLU_007/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_007/clu_dendrogram.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+- id: clu_radial_dendrogram
+  name: 环形聚类树状图
+  category: clustering_reduction
+  description: 用极坐标树状图紧凑展示大量样本的层次聚类与分组。
+  keywords:
+  - 层次聚类
+  - 环形树
+  - 样本分组
+  - 聚类降维
+  - 极坐标
+  synonyms:
+  - 圆形树状图
+  - 环状聚类图
+  - 径向树状图
+  use_cases:
+  - 样本较多时展示聚类谱系
+  - 展示类群与外圈标签
+  negative_keywords:
+  - 时间趋势
+  - 回归拟合
+  chart_type: circular_dendrogram
+  preview: templates/01_CLU_clustering_reduction/01_CLU_008/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_008/clu_radial_dendrogram.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: clu_silhouette_profile
+  name: 轮廓系数剖面图
+  category: clustering_reduction
+  description: 用轮廓系数刀形图检查每个簇的紧凑度、分离度和误分样本。
+  keywords:
+  - 轮廓系数
+  - 聚类评估
+  - K均值
+  - 簇质量
+  - 聚类降维
+  synonyms:
+  - 轮廓图
+  - silhouette图
+  - 聚类质量图
+  use_cases:
+  - 判断聚类数是否合理
+  - 找出边界样本
+  negative_keywords:
+  - 时间趋势
+  - 地图
+  chart_type: silhouette_plot
+  preview: templates/01_CLU_clustering_reduction/01_CLU_009/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_009/clu_silhouette_profile.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: clu_elbow_gap
+  name: 肘部法则与 Gap 统计量图
+  category: clustering_reduction
+  description: 用簇内平方和拐点与 Gap 统计量共同确定聚类数。
+  keywords:
+  - 肘部法则
+  - 聚类数选择
+  - Gap统计量
+  - K均值
+  - 聚类降维
+  synonyms:
+  - 肘部图
+  - 手肘图
+  - K值选择图
+  use_cases:
+  - 为 K-means 选择聚类数
+  - 给出 K 值选择依据
+  negative_keywords:
+  - 地图
+  - 占比构成
+  chart_type: line_chart
+  preview: templates/01_CLU_clustering_reduction/01_CLU_010/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_010/clu_elbow_gap.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: clu_dbscan_density
+  name: DBSCAN 密度聚类图
+  category: clustering_reduction
+  description: 用核心点、边界点和噪声点展示 DBSCAN 对任意形状簇的识别结果。
+  keywords:
+  - DBSCAN
+  - 密度聚类
+  - 噪声点
+  - 核心点
+  - 聚类降维
+  synonyms:
+  - 密度聚类图
+  - 噪声识别图
+  - DBSCAN图
+  use_cases:
+  - 识别非球形簇和离群点
+  - 说明密度聚类参数效果
+  negative_keywords:
+  - 时间趋势
+  - 占比构成
+  chart_type: cluster_scatter
+  preview: templates/01_CLU_clustering_reduction/01_CLU_011/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_011/clu_dbscan_density.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: clu_kdistance_knee
+  name: K 距离拐点参数图
+  category: clustering_reduction
+  description: 用排序后的 k 近邻距离曲线确定密度聚类的邻域半径。
+  keywords:
+  - K距离
+  - 邻域半径
+  - 参数选择
+  - 密度聚类
+  - 聚类降维
+  synonyms:
+  - k-distance图
+  - eps选择图
+  - 近邻距离曲线
+  use_cases:
+  - 为 DBSCAN 选择 eps
+  - 说明参数取值依据
+  negative_keywords:
+  - 占比构成
+  - 地图
+  chart_type: line_chart
+  preview: templates/01_CLU_clustering_reduction/01_CLU_012/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_012/clu_kdistance_knee.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: clu_gmm_contour
+  name: 高斯混合模型等高线图
+  category: clustering_reduction
+  description: 用高斯混合模型的密度等高线和后验归属展示软聚类结果。
+  keywords:
+  - 高斯混合模型
+  - 软聚类
+  - 密度等高线
+  - 后验概率
+  - 聚类降维
+  synonyms:
+  - GMM图
+  - 混合高斯图
+  - 软聚类图
+  use_cases:
+  - 展示重叠类别的概率归属
+  - 估计多峰分布
+  negative_keywords:
+  - 时间趋势
+  - 占比构成
+  chart_type: contour_scatter
+  preview: templates/01_CLU_clustering_reduction/01_CLU_013/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_013/clu_gmm_contour.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: clu_kmeans_voronoi
+  name: K-means 决策分区图
+  category: clustering_reduction
+  description: 用聚类中心的势力分区展示 K-means 划分边界与样本归属。
+  keywords:
+  - K均值
+  - 聚类中心
+  - 分区边界
+  - 样本归属
+  - 聚类降维
+  synonyms:
+  - K-means图
+  - 聚类分区图
+  - Voronoi聚类图
+  use_cases:
+  - 展示客户或站点分群
+  - 说明聚类边界
+  negative_keywords:
+  - 时间趋势
+  - 占比构成
+  chart_type: cluster_scatter
+  preview: templates/01_CLU_clustering_reduction/01_CLU_014/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_014/clu_kmeans_voronoi.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: clu_scree_cumulative
+  name: 碎石图与累计方差图
+  category: clustering_reduction
+  description: 用特征值碎石图和累计解释方差确定保留的主成分个数。
+  keywords:
+  - 碎石图
+  - 主成分分析
+  - 累计方差
+  - 特征值
+  - 聚类降维
+  synonyms:
+  - scree图
+  - 主成分个数选择图
+  - 方差贡献图
+  use_cases:
+  - 确定主成分个数
+  - 展示方差解释比例
+  negative_keywords:
+  - 地图
+  - 时间趋势
+  chart_type: bar_line_chart
+  preview: templates/01_CLU_clustering_reduction/01_CLU_015/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_015/clu_scree_cumulative.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: clu_loading_lollipop
+  name: 主成分载荷棒棒糖图
+  category: clustering_reduction
+  description: 用分面棒棒糖图展示每个主成分上各变量载荷的方向与大小。
+  keywords:
+  - 因子载荷
+  - 主成分分析
+  - 棒棒糖图
+  - 变量贡献
+  - 聚类降维
+  synonyms:
+  - 载荷图
+  - 因子载荷图
+  - 主成分解释图
+  use_cases:
+  - 为主成分命名
+  - 解释综合指标含义
+  negative_keywords:
+  - 时间趋势
+  - 地图
+  chart_type: lollipop_chart
+  preview: templates/01_CLU_clustering_reduction/01_CLU_016/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_016/clu_loading_lollipop.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: clu_correlation_circle
+  name: 主成分相关圆图
+  category: clustering_reduction
+  description: 用单位圆内的变量向量展示变量与前两个主成分的相关性和表示质量。
+  keywords:
+  - 相关圆
+  - 主成分分析
+  - 变量向量
+  - 表示质量
+  - 聚类降维
+  synonyms:
+  - 变量因子图
+  - 单位圆图
+  - PCA变量图
+  use_cases:
+  - 解释变量与主成分关系
+  - 识别冗余变量
+  negative_keywords:
+  - 时间趋势
+  - 占比构成
+  chart_type: correlation_circle
+  preview: templates/01_CLU_clustering_reduction/01_CLU_017/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_017/clu_correlation_circle.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: clu_lda_projection
+  name: 线性判别投影图
+  category: clustering_reduction
+  description: 用线性判别分析寻找最能区分已知类别的投影方向，并展示各轴分布。
+  keywords:
+  - 线性判别
+  - LDA
+  - 类别可分性
+  - 监督降维
+  - 聚类降维
+  synonyms:
+  - LDA图
+  - 判别分析图
+  - 判别投影图
+  use_cases:
+  - 检验类别是否可分
+  - 展示监督降维结果
+  negative_keywords:
+  - 时间趋势
+  - 占比构成
+  chart_type: projection_scatter
+  preview: templates/01_CLU_clustering_reduction/01_CLU_018/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_018/clu_lda_projection.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+- id: clu_cluster_profile_heatmap
+  name: 聚类特征画像热图
+  category: clustering_reduction
+  description: 用标准化均值热图和样本量条展示每个簇的特征画像。
+  keywords:
+  - 聚类画像
+  - 特征均值
+  - 热图
+  - 用户分群
+  - 聚类降维
+  synonyms:
+  - 簇画像图
+  - 分群特征图
+  - 聚类中心热图
+  use_cases:
+  - 解释每一类样本的特点
+  - 为分群命名
+  negative_keywords:
+  - 时间趋势
+  - 地图
+  chart_type: profile_heatmap
+  preview: templates/01_CLU_clustering_reduction/01_CLU_019/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_019/clu_cluster_profile_heatmap.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: clu_consensus_matrix
+  name: 共识聚类矩阵图
+  category: clustering_reduction
+  description: 用重采样共识矩阵与 CDF 曲线评估聚类结果的稳定性。
+  keywords:
+  - 共识聚类
+  - 聚类稳定性
+  - 重采样
+  - 共识矩阵
+  - 聚类降维
+  synonyms:
+  - 一致性聚类图
+  - 共识矩阵热图
+  - CDF聚类图
+  use_cases:
+  - 检验聚类是否稳定
+  - 比较不同聚类数
+  negative_keywords:
+  - 时间趋势
+  - 地图
+  chart_type: consensus_heatmap
+  preview: templates/01_CLU_clustering_reduction/01_CLU_020/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_020/clu_consensus_matrix.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+- id: clu_cophenetic_diagnostic
+  name: 共表型相关诊断图
+  category: clustering_reduction
+  description: 比较不同连接方法的共表型距离与原始距离，选择失真最小的层次聚类方案。
+  keywords:
+  - 共表型相关
+  - 层次聚类
+  - 连接方法
+  - 聚类评估
+  - 聚类降维
+  synonyms:
+  - 共表型图
+  - cophenetic图
+  - 连接法比较图
+  use_cases:
+  - 选择层次聚类的连接方法
+  - 评价聚类树失真
+  negative_keywords:
+  - 时间趋势
+  - 占比构成
+  chart_type: diagnostic_scatter
+  preview: templates/01_CLU_clustering_reduction/01_CLU_021/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_021/clu_cophenetic_diagnostic.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: clu_nmf_components
+  name: NMF 部件分解图
+  category: clustering_reduction
+  description: 用非负矩阵分解的基矩阵与系数矩阵展示潜在成分及其样本权重。
+  keywords:
+  - NMF
+  - 非负矩阵分解
+  - 潜在成分
+  - 主题分解
+  - 聚类降维
+  synonyms:
+  - NMF分解图
+  - 成分分解图
+  - 主题权重图
+  use_cases:
+  - 污染源解析
+  - 从谱或词频中提取潜在成分
+  negative_keywords:
+  - 时间趋势
+  - 地图
+  chart_type: factorization_heatmap
+  preview: templates/01_CLU_clustering_reduction/01_CLU_022/assets/preview.png
+  code_path: templates/01_CLU_clustering_reduction/01_CLU_022/clu_nmf_components.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
   - scikit-learn
 - id: cmp_circular_barplot
   name: 环状条形图
@@ -151,11 +650,11 @@ templates:
   - 空间地图
   chart_type: circular_bar_chart
   preview: templates/02_CMP_comparison_ranking/02_CMP_001/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_001/环状条形图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_001/cmp_circular_barplot.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
+  - pandas
 - id: cmp_ternary_scatter
   name: 三元图
   category: comparison_ranking
@@ -180,12 +679,11 @@ templates:
   - 相关矩阵热图
   chart_type: ternary_scatter
   preview: templates/02_CMP_comparison_ranking/02_CMP_002/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_002/三元图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_002/cmp_ternary_scatter.py
   dependencies:
-  - pillow
   - matplotlib
+  - numpy
   - pandas
-  - python-ternary
 - id: cmp_correlation_stacked_bar
   name: 相关性分析堆叠条形图
   category: comparison_ranking
@@ -209,9 +707,8 @@ templates:
   - PCA降维
   chart_type: stacked_bar_chart
   preview: templates/02_CMP_comparison_ranking/02_CMP_003/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_003/相关性分析堆叠条形图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_003/cmp_correlation_stacked_bar.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
@@ -238,11 +735,11 @@ templates:
   - 三维瀑布图
   chart_type: percentage_stacked_area
   preview: templates/02_CMP_comparison_ranking/02_CMP_004/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_004/流动趋势百分比堆叠图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_004/cmp_flowing_percentage_stack.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
+  - pandas
 - id: cmp_gradient_single_factor_bar
   name: 渐变单因子条形图
   category: comparison_ranking
@@ -266,9 +763,8 @@ templates:
   - 三元比例组成
   chart_type: small_multiple_bar_chart
   preview: templates/02_CMP_comparison_ranking/02_CMP_005/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_005/渐变单因子条形图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_005/cmp_gradient_single_factor_bar.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
@@ -295,11 +791,11 @@ templates:
   - SHAP解释
   chart_type: horizontal_stacked_bar_chart
   preview: templates/02_CMP_comparison_ranking/02_CMP_006/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_006/横轴百分比堆叠图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_006/cmp_horizontal_percentage_stack.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
+  - pandas
 - id: cmp_multi_donut_charts
   name: 多组环形图
   category: comparison_ranking
@@ -323,10 +819,11 @@ templates:
   - 空间栅格
   chart_type: donut_chart_grid
   preview: templates/02_CMP_comparison_ranking/02_CMP_007/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_007/多组环形图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_007/cmp_multi_donut_charts.py
   dependencies:
-  - pillow
   - matplotlib
+  - numpy
+  - pandas
 - id: cmp_multi_metric_radar
   name: 多指标雷达对比图
   category: comparison_ranking
@@ -350,9 +847,8 @@ templates:
   - 空间分布图
   chart_type: radar_chart
   preview: templates/02_CMP_comparison_ranking/02_CMP_008/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_008/多指标雷达对比图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_008/cmp_multi_metric_radar.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
@@ -379,11 +875,11 @@ templates:
   - 模型残差诊断
   chart_type: rose_chart_grid
   preview: templates/02_CMP_comparison_ranking/02_CMP_009/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_009/自由组合南丁格尔玫瑰图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_009/cmp_nightingale_rose_grid.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
+  - pandas
 - id: cmp_stack_pie_box_report
   name: 百分比堆叠、内嵌饼图与箱线图报告
   category: comparison_ranking
@@ -407,9 +903,8 @@ templates:
   - PCA排序
   chart_type: multi_panel_report
   preview: templates/02_CMP_comparison_ranking/02_CMP_010/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_010/百分比堆叠、内嵌饼图与箱线图报告.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_010/cmp_stack_pie_box_report.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
@@ -436,9 +931,8 @@ templates:
   - 空间地图
   chart_type: radial_stacked_bar_chart
   preview: templates/02_CMP_comparison_ranking/02_CMP_011/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_011/径向堆叠图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_011/cmp_radial_stacked_bar.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
@@ -466,14 +960,11 @@ templates:
   - PCoA排序
   chart_type: shap_multi_panel_report
   preview: templates/02_CMP_comparison_ranking/02_CMP_012/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_012/SHAP组合分析图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_012/cmp_shap_heatmap_bar_report.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - seaborn
-  - shap
   - scikit-learn
 - id: cmp_3d_ribbon_chart
   name: 3D条带图
@@ -498,12 +989,12 @@ templates:
   - 占比饼图
   chart_type: 3d_ribbon_chart
   preview: templates/02_CMP_comparison_ranking/02_CMP_013/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_013/3D条带图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_013/cmp_3d_ribbon_chart.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
+  - scipy
 - id: cmp_3d_waterfall_distribution
   name: 三维瀑布图
   category: comparison_ranking
@@ -527,9 +1018,8 @@ templates:
   - 相关性网络
   chart_type: 3d_waterfall_plot
   preview: templates/02_CMP_comparison_ranking/02_CMP_014/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_014/三维瀑布图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_014/cmp_3d_waterfall_distribution.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
@@ -556,12 +1046,12 @@ templates:
   - ROC曲线
   chart_type: 3d_stacked_surface
   preview: templates/02_CMP_comparison_ranking/02_CMP_015/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_015/三维堆叠图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_015/cmp_3d_stacked_surface.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
+  - scipy
 - id: cmp_3d_bar_chart
   name: 3D柱状图
   category: comparison_ranking
@@ -585,9 +1075,709 @@ templates:
   - 空间回归
   chart_type: 3d_bar_chart
   preview: templates/02_CMP_comparison_ranking/02_CMP_016/assets/preview.png
-  code_path: templates/02_CMP_comparison_ranking/02_CMP_016/3D柱状图.py
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_016/cmp_3d_bar_chart.py
   dependencies:
-  - pillow
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_dumbbell_change
+  name: 哑铃对比图
+  category: comparison_ranking
+  description: 用哑铃图比较各对象在两个时点或两种方案下的差距与方向。
+  keywords:
+  - 哑铃图
+  - 前后对比
+  - 差距比较
+  - 排序比较
+  - 分组比较
+  synonyms:
+  - 哑铃图
+  - 连点对比图
+  - DNA图
+  use_cases:
+  - 比较政策前后变化
+  - 比较两种方案差距
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: dumbbell_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_017/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_017/cmp_dumbbell_change.py
+  dependencies:
+  - matplotlib
+  - pandas
+- id: cmp_slope_shift
+  name: 斜率对比图
+  category: comparison_ranking
+  description: 用两端标注的斜线展示多个对象在两个时点间的数值升降。
+  keywords:
+  - 斜率图
+  - 前后对比
+  - 变化方向
+  - 排名变化
+  - 比较
+  synonyms:
+  - 坡度图
+  - slope图
+  - 两期对比图
+  use_cases:
+  - 展示两期数据的升降
+  - 突出异常变化对象
+  negative_keywords:
+  - 空间栅格
+  - 分布
+  chart_type: slope_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_018/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_018/cmp_slope_shift.py
+  dependencies:
+  - matplotlib
+  - pandas
+- id: cmp_bump_rank
+  name: 排名变化凹凸图
+  category: comparison_ranking
+  description: 用平滑连线展示多个对象名次随时间的变化。
+  keywords:
+  - 排名图
+  - 名次变化
+  - 凹凸图
+  - 时间趋势
+  - 排序比较
+  synonyms:
+  - 排名变化图
+  - bump图
+  - 名次趋势图
+  use_cases:
+  - 展示历年排名变化
+  - 突出上升最快的对象
+  negative_keywords:
+  - 空间栅格
+  - 分布
+  chart_type: bump_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_019/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_019/cmp_bump_rank.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: cmp_lollipop_ranking
+  name: 排序棒棒糖图
+  category: comparison_ranking
+  description: 用排序棒棒糖图展示多个对象得分及其与均值的关系。
+  keywords:
+  - 棒棒糖图
+  - 排名
+  - 排序比较
+  - 均值参考
+  - 多类别
+  synonyms:
+  - 棒棒糖排名图
+  - 火柴杆图
+  - 得分排序图
+  use_cases:
+  - 方案得分排序
+  - 突出前几名对象
+  negative_keywords:
+  - 空间栅格
+  - 时间趋势
+  chart_type: lollipop_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_020/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_020/cmp_lollipop_ranking.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_diverging_bar
+  name: 发散条形图
+  category: comparison_ranking
+  description: 用以零或基准为中心的条形展示正负偏差及其大小。
+  keywords:
+  - 发散条形图
+  - 正负偏差
+  - 基准比较
+  - 排序
+  - 比较
+  synonyms:
+  - 正负条形图
+  - 偏差条形图
+  - 双向条形图
+  use_cases:
+  - 展示相对均值的偏差
+  - 比较增减幅度
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: diverging_bar_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_021/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_021/cmp_diverging_bar.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_cleveland_dot
+  name: 克利夫兰点图
+  category: comparison_ranking
+  description: 用点位而非条形长度比较多组多序列数值，适合密集类别。
+  keywords:
+  - 点图
+  - 多组比较
+  - 排序比较
+  - 多类别
+  - 比较
+  synonyms:
+  - 克利夫兰点图
+  - Cleveland图
+  - 多点比较图
+  use_cases:
+  - 多个模型在多个数据集上的得分比较
+  - 替代拥挤的分组柱状图
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: dot_plot
+  preview: templates/02_CMP_comparison_ranking/02_CMP_022/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_022/cmp_cleveland_dot.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_waterfall_bridge
+  name: 增减瀑布图
+  category: comparison_ranking
+  description: 用桥式瀑布图分解从起点到终点的各项增减贡献。
+  keywords:
+  - 瀑布图
+  - 贡献分解
+  - 增减变化
+  - 桥图
+  - 比较
+  synonyms:
+  - 桥图
+  - 增减瀑布图
+  - 贡献瀑布图
+  use_cases:
+  - 分解成本或排放的变化来源
+  - 展示逐项贡献
+  negative_keywords:
+  - 空间栅格
+  - 分布
+  chart_type: waterfall_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_023/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_023/cmp_waterfall_bridge.py
+  dependencies:
+  - matplotlib
+  - pandas
+- id: cmp_marimekko
+  name: 不等宽堆叠图
+  category: comparison_ranking
+  description: 用列宽和分段高度同时展示总量份额与内部构成。
+  keywords:
+  - 百分比堆叠
+  - 组成变化
+  - 市场份额
+  - 列联表
+  - 占比
+  synonyms:
+  - Marimekko图
+  - 马赛克柱图
+  - 变宽堆叠图
+  use_cases:
+  - 同时展示规模和结构
+  - 市场份额分析
+  negative_keywords:
+  - 空间栅格
+  - 时间趋势
+  chart_type: marimekko_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_024/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_024/cmp_marimekko.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_treemap
+  name: 矩形树图
+  category: comparison_ranking
+  description: 用嵌套矩形面积展示层级结构中各部分的占比。
+  keywords:
+  - 树图
+  - 层级占比
+  - 组成比例
+  - 面积编码
+  - 占比
+  synonyms:
+  - 矩形树图
+  - treemap图
+  - 层级占比图
+  use_cases:
+  - 展示预算或产业的层级构成
+  - 类别很多时的占比图
+  negative_keywords:
+  - 时间趋势
+  - 回归
+  chart_type: treemap
+  preview: templates/02_CMP_comparison_ranking/02_CMP_025/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_025/cmp_treemap.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_waffle_share
+  name: 华夫饼占比图
+  category: comparison_ranking
+  description: 用 10×10 方格直观展示各类别占比，避免扇形角度误读。
+  keywords:
+  - 华夫图
+  - 占比
+  - 组成比例
+  - 类别构成
+  - 多组比较
+  synonyms:
+  - 华夫饼图
+  - 方格占比图
+  - waffle图
+  use_cases:
+  - 替代饼图展示比例
+  - 并排比较构成
+  negative_keywords:
+  - 时间趋势
+  - 回归
+  chart_type: waffle_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_026/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_026/cmp_waffle_share.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_pareto_chart
+  name: 帕累托主次因素图
+  category: comparison_ranking
+  description: 用降序条形和累计占比识别造成大部分影响的关键因素。
+  keywords:
+  - 帕累托图
+  - 主次因素
+  - 累计占比
+  - 排序
+  - 质量分析
+  synonyms:
+  - 排列图
+  - 二八法则图
+  - 主次因素图
+  use_cases:
+  - 识别关键少数因素
+  - 缺陷原因排序
+  negative_keywords:
+  - 空间栅格
+  - 分布
+  chart_type: pareto_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_027/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_027/cmp_pareto_chart.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_bullet_target
+  name: 子弹图
+  category: comparison_ranking
+  description: 用分级底色、实际值条和目标线展示多个指标的达标情况。
+  keywords:
+  - 子弹图
+  - 目标达成
+  - 指标考核
+  - 分级比较
+  - 比较
+  synonyms:
+  - 目标对比图
+  - 达标图
+  - bullet图
+  use_cases:
+  - 展示指标完成情况
+  - 替代仪表盘
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: bullet_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_028/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_028/cmp_bullet_target.py
+  dependencies:
+  - matplotlib
+  - pandas
+- id: cmp_funnel_stage
+  name: 漏斗转化图
+  category: comparison_ranking
+  description: 用居中条形和连接带展示各阶段数量与转化率。
+  keywords:
+  - 漏斗图
+  - 转化率
+  - 阶段比较
+  - 流失分析
+  - 比较
+  synonyms:
+  - 转化漏斗图
+  - 筛选流程图
+  - 漏斗分析图
+  use_cases:
+  - 展示样本筛选流程
+  - 分析各阶段流失
+  negative_keywords:
+  - 空间栅格
+  - 回归
+  chart_type: funnel_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_029/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_029/cmp_funnel_stage.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_population_pyramid
+  name: 金字塔对称条形图
+  category: comparison_ranking
+  description: 用左右对称条形比较两组在各层级上的数量结构。
+  keywords:
+  - 金字塔图
+  - 对称条形图
+  - 人口结构
+  - 两组比较
+  - 分组比较
+  synonyms:
+  - 人口金字塔
+  - 蝴蝶图
+  - 旋风对比图
+  use_cases:
+  - 展示人口年龄结构
+  - 比较两组层级分布
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: pyramid_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_030/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_030/cmp_population_pyramid.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_grouped_bar_error
+  name: 分组柱状误差图
+  category: comparison_ranking
+  description: 用带误差棒和原始点的分组柱状图比较处理与分组均值。
+  keywords:
+  - 分组柱状图
+  - 误差棒
+  - 多组比较
+  - 均值比较
+  - 显著性
+  synonyms:
+  - 簇状柱形图
+  - 分组条形图
+  - 柱状误差图
+  use_cases:
+  - 比较不同处理的均值
+  - 论文常用均值误差图
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: grouped_bar_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_031/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_031/cmp_grouped_bar_error.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: cmp_bubble_table
+  name: 气泡表格图
+  category: comparison_ranking
+  description: 用气泡大小和颜色把二维交叉表变成易扫读的矩阵。
+  keywords:
+  - 气泡图
+  - 交叉表
+  - 二维比较
+  - 矩阵数值
+  - 多组比较
+  synonyms:
+  - 气泡矩阵图
+  - 点阵表格图
+  - 交叉表图
+  use_cases:
+  - 展示地区与年份交叉数据
+  - 比较二维类别强弱
+  negative_keywords:
+  - 回归
+  - 时间滞后
+  chart_type: bubble_table
+  preview: templates/02_CMP_comparison_ranking/02_CMP_032/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_032/cmp_bubble_table.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_parallel_coordinates
+  name: 平行坐标图
+  category: comparison_ranking
+  description: 用平行坐标比较多方案在多指标上的取值模式。
+  keywords:
+  - 平行坐标
+  - 多指标评价
+  - 方案对比
+  - 多维比较
+  - 比较
+  synonyms:
+  - 平行坐标图
+  - 多维折线图
+  - 轮廓比较图
+  use_cases:
+  - 比较多个方案的多指标表现
+  - 发现指标权衡
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: parallel_coordinates
+  preview: templates/02_CMP_comparison_ranking/02_CMP_033/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_033/cmp_parallel_coordinates.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: cmp_arrow_quadrant
+  name: 象限迁移箭头图
+  category: comparison_ranking
+  description: 用箭头展示各对象在两个指标平面上的位置迁移。
+  keywords:
+  - 象限分析
+  - 位置迁移
+  - 前后对比
+  - 双指标比较
+  - 比较
+  synonyms:
+  - 箭头迁移图
+  - 象限移动图
+  - 轨迹箭头图
+  use_cases:
+  - 展示地区发展类型迁移
+  - 比较两期双指标变化
+  negative_keywords:
+  - 占比
+  - 热图
+  chart_type: arrow_scatter
+  preview: templates/02_CMP_comparison_ranking/02_CMP_034/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_034/cmp_arrow_quadrant.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_radial_lollipop
+  name: 径向棒棒糖图
+  category: comparison_ranking
+  description: 用极坐标棒棒糖展示大量类别的数值并按组分区。
+  keywords:
+  - 棒棒糖图
+  - 极坐标
+  - 多类别
+  - 分组比较
+  - 排序
+  synonyms:
+  - 环形棒棒糖图
+  - 径向点图
+  - 圆周棒棒糖
+  use_cases:
+  - 类别较多时紧凑比较
+  - 展示分组排序
+  negative_keywords:
+  - 时间趋势
+  - 回归
+  chart_type: radial_lollipop
+  preview: templates/02_CMP_comparison_ranking/02_CMP_035/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_035/cmp_radial_lollipop.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_sunburst_hierarchy
+  name: 旭日层级图
+  category: comparison_ranking
+  description: 用同心圆环展示多层级分类的占比结构。
+  keywords:
+  - 旭日图
+  - 层级占比
+  - 环形图
+  - 组成比例
+  - 多层分类
+  synonyms:
+  - 旭日图
+  - 多层环形图
+  - sunburst图
+  use_cases:
+  - 展示层级构成
+  - 展示支出或物种分类结构
+  negative_keywords:
+  - 时间趋势
+  - 回归
+  chart_type: sunburst_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_036/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_036/cmp_sunburst_hierarchy.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_likert_diverging
+  name: 李克特发散堆叠图
+  category: comparison_ranking
+  description: 用以中立为中心的发散堆叠条展示问卷态度分布。
+  keywords:
+  - 李克特量表
+  - 问卷分析
+  - 百分比堆叠
+  - 态度分布
+  - 比较
+  synonyms:
+  - 李克特图
+  - 问卷态度图
+  - 满意度堆叠图
+  use_cases:
+  - 展示问卷调查结果
+  - 比较各题满意度
+  negative_keywords:
+  - 空间栅格
+  - 回归
+  chart_type: likert_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_037/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_037/cmp_likert_diverging.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_icicle_partition
+  name: 冰柱层级分解图
+  category: comparison_ranking
+  description: 用逐层向右细分的矩形展示指标或成本的层级分解。
+  keywords:
+  - 冰柱图
+  - 层级分解
+  - 组成比例
+  - 指标体系
+  - 占比
+  synonyms:
+  - 冰柱图
+  - 分层矩形图
+  - 层级分解图
+  use_cases:
+  - 展示成本分解
+  - 展示指标体系的权重结构
+  negative_keywords:
+  - 时间趋势
+  - 回归
+  chart_type: icicle_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_038/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_038/cmp_icicle_partition.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_index_baseline
+  name: 基准指数对比图
+  category: comparison_ranking
+  description: 将不同量纲的序列换算为以基期为 100 的指数后比较增速。
+  keywords:
+  - 指数对比
+  - 基期归一
+  - 增长比较
+  - 时间趋势
+  - 多组比较
+  synonyms:
+  - 基期指数图
+  - 归一化折线图
+  - 增速对比图
+  use_cases:
+  - 不同量纲指标的增速比较
+  - 替代双轴图
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: indexed_line_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_039/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_039/cmp_index_baseline.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_forest_interval
+  name: 森林区间图
+  category: comparison_ranking
+  description: 用点估计、置信区间和权重方块汇总多项研究或分组效应。
+  keywords:
+  - 森林图
+  - 置信区间
+  - 效应大小
+  - 元分析
+  - 比较
+  synonyms:
+  - 森林图
+  - meta分析图
+  - 区间比较图
+  use_cases:
+  - 汇总多研究效应量
+  - 比较亚组效应
+  negative_keywords:
+  - 空间栅格
+  - 时间趋势
+  chart_type: forest_plot
+  preview: templates/02_CMP_comparison_ranking/02_CMP_040/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_040/cmp_forest_interval.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_ranked_small_bars
+  name: 分面排序条形图
+  category: comparison_ranking
+  description: 用多个小面板分别排序并高亮同一对象，便于跨指标比较。
+  keywords:
+  - 分面图
+  - 排序比较
+  - 多指标评价
+  - 小图矩阵
+  - 比较
+  synonyms:
+  - 小多图条形图
+  - 分面排名图
+  - 多指标排名图
+  use_cases:
+  - 同一对象在多指标上的名次比较
+  - 突出目标方案
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: small_multiple_bar_chart
+  preview: templates/02_CMP_comparison_ranking/02_CMP_041/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_041/cmp_ranked_small_bars.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: cmp_circle_packing
+  name: 圆形填充图
+  category: comparison_ranking
+  description: 用紧密排列的圆面积比较类别规模，并用颜色区分大类。
+  keywords:
+  - 圆形填充
+  - 面积编码
+  - 规模比较
+  - 多类别
+  - 占比
+  synonyms:
+  - 气泡填充图
+  - 圆堆积图
+  - packed bubble
+  use_cases:
+  - 展示企业或城市规模
+  - 类别较多时的概览图
+  negative_keywords:
+  - 时间趋势
+  - 回归
+  chart_type: circle_packing
+  preview: templates/02_CMP_comparison_ranking/02_CMP_042/assets/preview.png
+  code_path: templates/02_CMP_comparison_ranking/02_CMP_042/cmp_circle_packing.py
+  dependencies:
   - matplotlib
   - numpy
   - pandas
@@ -615,15 +1805,11 @@ templates:
   - 单组箱线图
   chart_type: circular_dashboard
   preview: templates/03_EVL_composite_evaluation/03_EVL_001/assets/preview.png
-  code_path: templates/03_EVL_composite_evaluation/03_EVL_001/机器学习多维度评估环形图.py
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_001/evl_ml_metric_circular_dashboard.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - scipy
-  - shap
-  - scikit-learn
 - id: evl_multiomics_circular_heatmap
   name: 多组学验证环形热图
   category: composite_evaluation
@@ -647,12 +1833,501 @@ templates:
   - ROC曲线
   chart_type: circular_heatmap
   preview: templates/03_EVL_composite_evaluation/03_EVL_002/assets/preview.png
-  code_path: templates/03_EVL_composite_evaluation/03_EVL_002/多组学验证环形热图.py
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_002/evl_multiomics_circular_heatmap.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
+- id: evl_topsis_closeness
+  name: TOPSIS 贴近度评价图
+  category: composite_evaluation
+  description: 用正负理想解距离和相对贴近度展示 TOPSIS 综合评价排名。
+  keywords:
+  - TOPSIS
+  - 综合评价
+  - 理想解
+  - 方案排序
+  - 多指标评价
+  synonyms:
+  - 优劣解距离图
+  - TOPSIS排名图
+  - 贴近度图
+  use_cases:
+  - 多方案综合排序
+  - 数学建模评价类题目
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: topsis_chart
+  preview: templates/03_EVL_composite_evaluation/03_EVL_003/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_003/evl_topsis_closeness.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_ahp_weights
+  name: AHP 层次分析权重图
+  category: composite_evaluation
+  description: 展示层次分析法判断矩阵、指标权重和一致性检验结果。
+  keywords:
+  - AHP
+  - 层次分析法
+  - 判断矩阵
+  - 指标权重
+  - 一致性检验
+  synonyms:
+  - AHP图
+  - 判断矩阵图
+  - 层次分析权重图
+  use_cases:
+  - 展示主观赋权过程
+  - 说明一致性检验通过
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: ahp_chart
+  preview: templates/03_EVL_composite_evaluation/03_EVL_004/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_004/evl_ahp_weights.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_entropy_weight
+  name: 熵权法权重图
+  category: composite_evaluation
+  description: 用信息熵、差异系数和权重展示熵权法客观赋权过程。
+  keywords:
+  - 熵权法
+  - 客观赋权
+  - 信息熵
+  - 指标权重
+  - 综合评价
+  synonyms:
+  - 熵值法图
+  - 信息熵权重图
+  - 客观权重图
+  use_cases:
+  - 展示客观赋权结果
+  - 说明指标区分度
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: entropy_weight_chart
+  preview: templates/03_EVL_composite_evaluation/03_EVL_005/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_005/evl_entropy_weight.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_grey_relational
+  name: 灰色关联度评价图
+  category: composite_evaluation
+  description: 用关联系数热图与关联度排序展示灰色关联分析结果。
+  keywords:
+  - 灰色关联
+  - 关联系数
+  - 综合评价
+  - 小样本
+  - 排序
+  synonyms:
+  - 灰色关联图
+  - 关联度图
+  - GRA图
+  use_cases:
+  - 小样本多指标评价
+  - 分析影响因素关联度
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: grey_relation_chart
+  preview: templates/03_EVL_composite_evaluation/03_EVL_006/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_006/evl_grey_relational.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_fuzzy_membership
+  name: 模糊隶属函数图
+  category: composite_evaluation
+  description: 用隶属函数曲线展示指标值对各评价等级的隶属程度。
+  keywords:
+  - 模糊评价
+  - 隶属函数
+  - 评价等级
+  - 综合评价
+  - 模糊数学
+  synonyms:
+  - 隶属度函数图
+  - 模糊集图
+  - 隶属曲线图
+  use_cases:
+  - 定义模糊综合评价等级
+  - 说明指标分级
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: membership_function
+  preview: templates/03_EVL_composite_evaluation/03_EVL_007/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_007/evl_fuzzy_membership.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_fuzzy_comprehensive
+  name: 模糊综合评价矩阵图
+  category: composite_evaluation
+  description: 用模糊关系矩阵和合成结果展示各等级隶属度与最终评语。
+  keywords:
+  - 模糊综合评价
+  - 关系矩阵
+  - 隶属度
+  - 评语集
+  - 综合评价
+  synonyms:
+  - 模糊评价图
+  - 模糊矩阵图
+  - 评语等级图
+  use_cases:
+  - 模糊综合评价结果展示
+  - 多级评语评价
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: fuzzy_evaluation
+  preview: templates/03_EVL_composite_evaluation/03_EVL_008/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_008/evl_fuzzy_comprehensive.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_critic_weights
+  name: CRITIC 权重分解图
+  category: composite_evaluation
+  description: 用对比强度与冲突性的乘积等值线展示 CRITIC 客观权重来源。
+  keywords:
+  - CRITIC
+  - 客观赋权
+  - 对比强度
+  - 冲突性
+  - 指标权重
+  synonyms:
+  - CRITIC法图
+  - 冲突性权重图
+  - 客观赋权图
+  use_cases:
+  - 展示 CRITIC 权重来源
+  - 比较指标信息量
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: critic_weight_chart
+  preview: templates/03_EVL_composite_evaluation/03_EVL_009/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_009/evl_critic_weights.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_vikor_compromise
+  name: VIKOR 折衷排序图
+  category: composite_evaluation
+  description: 用群体效用、个体遗憾和折衷指数展示 VIKOR 评价结果。
+  keywords:
+  - VIKOR
+  - 折衷解
+  - 群体效用
+  - 个体遗憾
+  - 方案排序
+  synonyms:
+  - VIKOR图
+  - 折衷排序图
+  - 多准则妥协图
+  use_cases:
+  - 多准则妥协决策
+  - 检验 Q 值排序稳定性
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: vikor_chart
+  preview: templates/03_EVL_composite_evaluation/03_EVL_010/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_010/evl_vikor_compromise.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_scorecard_heatmap
+  name: 综合评分表热图
+  category: composite_evaluation
+  description: 用按指标独立着色的评分表和总分条汇总多方案评价结果。
+  keywords:
+  - 评分表
+  - 多指标评价
+  - 热图
+  - 总分排名
+  - 综合评价
+  synonyms:
+  - 评分热图
+  - 综合评分表
+  - 打分矩阵图
+  use_cases:
+  - 汇总多方案各指标得分
+  - 答辩展示评价总览
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: scorecard_heatmap
+  preview: templates/03_EVL_composite_evaluation/03_EVL_011/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_011/evl_scorecard_heatmap.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_method_rank_stability
+  name: 多方法排名一致性图
+  category: composite_evaluation
+  description: 比较多种评价方法给出的名次，并用 Kendall 协同系数检验一致性。
+  keywords:
+  - 排名一致性
+  - Kendall协同系数
+  - 方法比较
+  - 稳健性
+  - 综合评价
+  synonyms:
+  - 多方法排名图
+  - 评价方法对比图
+  - 名次一致性图
+  use_cases:
+  - 检验评价结果稳健性
+  - 比较多种赋权方法
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: rank_consistency_chart
+  preview: templates/03_EVL_composite_evaluation/03_EVL_012/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_012/evl_method_rank_stability.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+- id: evl_dea_frontier
+  name: DEA 效率前沿图
+  category: composite_evaluation
+  description: 用数据包络前沿展示决策单元的相对效率与改进方向。
+  keywords:
+  - DEA
+  - 数据包络分析
+  - 效率前沿
+  - 决策单元
+  - 综合评价
+  synonyms:
+  - DEA图
+  - 效率前沿面图
+  - 包络线图
+  use_cases:
+  - 评价投入产出效率
+  - 给出无效单元改进目标
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: efficiency_frontier
+  preview: templates/03_EVL_composite_evaluation/03_EVL_013/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_013/evl_dea_frontier.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: evl_coupling_coordination
+  name: 耦合协调度时序图
+  category: composite_evaluation
+  description: 展示两个系统的发展水平、耦合度和协调等级的演变。
+  keywords:
+  - 耦合协调度
+  - 协调等级
+  - 系统评价
+  - 时间趋势
+  - 综合评价
+  synonyms:
+  - 耦合协调图
+  - 协调发展图
+  - 耦合度趋势图
+  use_cases:
+  - 评价经济与生态协调发展
+  - 划分协调等级
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: coupling_chart
+  preview: templates/03_EVL_composite_evaluation/03_EVL_014/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_014/evl_coupling_coordination.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_importance_performance
+  name: 重要性—绩效象限图
+  category: composite_evaluation
+  description: 用重要性和满意度划分四象限，识别优先改进的指标。
+  keywords:
+  - IPA分析
+  - 重要性绩效
+  - 象限分析
+  - 满意度
+  - 综合评价
+  synonyms:
+  - IPA图
+  - 重要性满意度图
+  - 四象限图
+  use_cases:
+  - 识别服务改进重点
+  - 问卷结果评价
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: quadrant_scatter
+  preview: templates/03_EVL_composite_evaluation/03_EVL_015/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_015/evl_importance_performance.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_grade_gauge
+  name: 分级仪表评价图
+  category: composite_evaluation
+  description: 用半圆分级刻度与指针展示综合得分所处等级。
+  keywords:
+  - 仪表盘
+  - 评价等级
+  - 综合得分
+  - 分级评价
+  - 综合评价
+  synonyms:
+  - 仪表盘图
+  - 评分仪表图
+  - 等级刻度图
+  use_cases:
+  - 展示综合评价得分等级
+  - 答辩展示关键结论
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: gauge_chart
+  preview: templates/03_EVL_composite_evaluation/03_EVL_016/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_016/evl_grade_gauge.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_polar_sector_score
+  name: 极坐标扇区评分图
+  category: composite_evaluation
+  description: 用扇区半径展示分层指标得分，并在外圈标注一级维度均值。
+  keywords:
+  - 极坐标
+  - 指标体系
+  - 分层评价
+  - 扇区图
+  - 综合评价
+  synonyms:
+  - 扇形评分图
+  - 指标体系极坐标图
+  - 径向评分图
+  use_cases:
+  - 展示一二级指标得分
+  - 单个对象的能力画像
+  negative_keywords:
+  - 时间趋势
+  - 回归
+  chart_type: polar_score_chart
+  preview: templates/03_EVL_composite_evaluation/03_EVL_017/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_017/evl_polar_sector_score.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_weighted_contribution
+  name: 加权得分贡献堆叠图
+  category: composite_evaluation
+  description: 把综合得分拆成各指标的加权贡献，展示排名差距来源。
+  keywords:
+  - 加权得分
+  - 贡献分解
+  - 堆叠条形图
+  - 方案排序
+  - 综合评价
+  synonyms:
+  - 得分贡献图
+  - 加权堆叠图
+  - 综合得分分解图
+  use_cases:
+  - 解释综合得分来源
+  - 比较方案优势项
+  negative_keywords:
+  - 空间栅格
+  - 时间趋势
+  chart_type: stacked_bar_chart
+  preview: templates/03_EVL_composite_evaluation/03_EVL_018/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_018/evl_weighted_contribution.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_promethee_flow
+  name: PROMETHEE 净流量图
+  category: composite_evaluation
+  description: 用正流、负流和净流展示级别优先关系评价排序。
+  keywords:
+  - PROMETHEE
+  - 级别高于关系
+  - 净流量
+  - 方案排序
+  - 多指标评价
+  synonyms:
+  - PROMETHEE图
+  - 优先流量图
+  - 级别优先图
+  use_cases:
+  - 多准则排序
+  - 分析方案两两优势
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: outranking_flow
+  preview: templates/03_EVL_composite_evaluation/03_EVL_019/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_019/evl_promethee_flow.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: evl_rsr_regression
+  name: 秩和比 RSR 分档图
+  category: composite_evaluation
+  description: 用秩和比与概率单位回归对评价对象排序分档。
+  keywords:
+  - 秩和比
+  - RSR
+  - 概率单位
+  - 分档评价
+  - 综合评价
+  synonyms:
+  - RSR图
+  - 秩和比分档图
+  - Probit分档图
+  use_cases:
+  - 医疗质量或绩效分档
+  - 非参数综合评价
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: rsr_chart
+  preview: templates/03_EVL_composite_evaluation/03_EVL_020/assets/preview.png
+  code_path: templates/03_EVL_composite_evaluation/03_EVL_020/evl_rsr_regression.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
 - id: dis_combined_boxplot_grid
   name: 组合箱线图
   category: distribution_uncertainty
@@ -676,12 +2351,12 @@ templates:
   - ROC评估
   chart_type: boxplot_grid
   preview: templates/04_DIS_distribution_uncertainty/04_DIS_001/assets/preview.png
-  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_001/组合箱线图.py
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_001/dis_combined_boxplot_grid.py
   dependencies:
-  - pillow
   - matplotlib
+  - numpy
   - pandas
-  - seaborn
+  - scipy
 - id: dis_ridgeline_distribution
   name: 山脊分布图
   category: distribution_uncertainty
@@ -705,14 +2380,12 @@ templates:
   - 三元图
   chart_type: ridgeline_plot
   preview: templates/04_DIS_distribution_uncertainty/04_DIS_002/assets/preview.png
-  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_002/山脊分布图.py
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_002/dis_ridgeline_distribution.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
   - scipy
-  - seaborn
 - id: dis_violin_mean_change_grid
   name: 均值变化小提琴图
   category: distribution_uncertainty
@@ -736,12 +2409,11 @@ templates:
   - 空间栅格
   chart_type: violin_plot_grid
   preview: templates/04_DIS_distribution_uncertainty/04_DIS_003/assets/preview.png
-  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_003/均值变化小提琴图.py
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_003/dis_violin_mean_change_grid.py
   dependencies:
-  - pillow
   - matplotlib
+  - numpy
   - pandas
-  - seaborn
 - id: dis_rank_sum_violin_box
   name: 秩和检验分布图
   category: distribution_uncertainty
@@ -766,14 +2438,12 @@ templates:
   - 组成占比图
   chart_type: violin_boxplot
   preview: templates/04_DIS_distribution_uncertainty/04_DIS_004/assets/preview.png
-  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_004/秩和检验分布图.py
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_004/dis_rank_sum_violin_box.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
   - scipy
-  - seaborn
 - id: dis_radial_bar_error_significance
   name: 带显著性标记与误差棒的环形柱状图
   category: distribution_uncertainty
@@ -797,11 +2467,12 @@ templates:
   - 空间分析
   chart_type: radial_bar_error_chart
   preview: templates/04_DIS_distribution_uncertainty/04_DIS_005/assets/preview.png
-  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_005/带显著性标记与误差棒的环形柱状图.py
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_005/dis_radial_bar_error_significance.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
+  - pandas
+  - scipy
 - id: dis_tukey_hsd_violin_grid
   name: Tukey HSD检验小提琴图
   category: distribution_uncertainty
@@ -825,13 +2496,678 @@ templates:
   - 空间地图
   chart_type: violin_plot_grid
   preview: templates/04_DIS_distribution_uncertainty/04_DIS_006/assets/preview.png
-  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_006/Tukey HSD检验小提琴图.py
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_006/dis_tukey_hsd_violin_grid.py
   dependencies:
-  - pillow
   - matplotlib
+  - numpy
   - pandas
-  - seaborn
-  - statsmodels
+  - scipy
+- id: dis_raincloud
+  name: 雨云图
+  category: distribution_uncertainty
+  description: 用半小提琴、箱线和散点同时展示分布形态、统计量与原始数据。
+  keywords:
+  - 雨云图
+  - 小提琴图
+  - 箱线图
+  - 分组分布
+  - 原始数据
+  synonyms:
+  - 云雨图
+  - 雨云分布图
+  - raincloud图
+  use_cases:
+  - 同时展示分布与原始点
+  - 小样本组间比较
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: raincloud_plot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_007/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_007/dis_raincloud.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_beeswarm_groups
+  name: 蜂群分布图
+  category: distribution_uncertainty
+  description: 用互不重叠的蜂群点展示每个样本及组内密度。
+  keywords:
+  - 蜂群图
+  - 原始数据
+  - 分组分布
+  - 离散程度
+  - 中位数
+  synonyms:
+  - 蜂巢图
+  - swarm图
+  - 散点分布图
+  use_cases:
+  - 样本量中等时展示全部数据
+  - 比较多组离散程度
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: beeswarm_plot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_008/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_008/dis_beeswarm_groups.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: dis_ecdf_comparison
+  name: 经验累积分布对比图
+  category: distribution_uncertainty
+  description: 用经验累积分布曲线和 KS 检验比较两组分布差异。
+  keywords:
+  - 累积分布
+  - ECDF
+  - KS检验
+  - 分布差异
+  - 分布曲线
+  synonyms:
+  - ECDF图
+  - 经验分布函数图
+  - KS检验图
+  use_cases:
+  - 不分箱比较两组分布
+  - 检验分布是否一致
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: ecdf_plot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_009/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_009/dis_ecdf_comparison.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_qq_normality
+  name: 正态 QQ 检验图
+  category: distribution_uncertainty
+  description: 用带置信带的 QQ 图判断样本是否服从正态分布。
+  keywords:
+  - QQ图
+  - 正态性检验
+  - 置信带
+  - Shapiro检验
+  - 残差分布
+  synonyms:
+  - QQ图
+  - 正态概率图
+  - 分位数图
+  use_cases:
+  - 检验数据或残差正态性
+  - 选择参数或非参数检验
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: qq_plot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_010/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_010/dis_qq_normality.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_histogram_density
+  name: 直方图与密度拟合图
+  category: distribution_uncertainty
+  description: 用直方图、核密度和均值中位数标注概括单变量分布。
+  keywords:
+  - 直方图
+  - 核密度
+  - 分布曲线
+  - 偏度
+  - 描述统计
+  synonyms:
+  - 频率分布图
+  - 频数直方图
+  - 密度直方图
+  use_cases:
+  - 描述单变量分布
+  - 检查偏态与离群
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: histogram
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_011/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_011/dis_histogram_density.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_hexbin_density
+  name: 六边形密度分箱图
+  category: distribution_uncertainty
+  description: 用六边形分箱展示大样本二维分布，避免散点重叠。
+  keywords:
+  - 六边形分箱
+  - 二维分布
+  - 大样本
+  - 密度
+  - 边缘分布
+  synonyms:
+  - 蜂窝图
+  - hexbin图
+  - 六边形热图
+  use_cases:
+  - 样本量过大时替代散点图
+  - 展示二维密集区域
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: hexbin_plot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_012/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_012/dis_hexbin_density.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: dis_kde_contour_joint
+  name: 二维核密度等高线图
+  category: distribution_uncertainty
+  description: 用概率质量等高线比较多组二维分布的重叠与中心。
+  keywords:
+  - 二维核密度
+  - 等高线
+  - 联合分布
+  - 分组分布
+  - 边缘分布
+  synonyms:
+  - 密度等高线图
+  - 联合密度图
+  - 2D KDE图
+  use_cases:
+  - 比较两组二维分布
+  - 展示双变量联合分布
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: density_contour
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_013/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_013/dis_kde_contour_joint.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_letter_value
+  name: 增强箱线图
+  category: distribution_uncertainty
+  description: 用逐级对半的字母值盒展示大样本尾部分布。
+  keywords:
+  - 增强箱线图
+  - 字母值
+  - 大样本
+  - 尾部分布
+  - 分组分布
+  synonyms:
+  - boxen图
+  - 字母值图
+  - 多级箱线图
+  use_cases:
+  - 大样本比较尾部差异
+  - 替代普通箱线图
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: letter_value_plot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_014/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_014/dis_letter_value.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: dis_split_violin
+  name: 分半小提琴图
+  category: distribution_uncertainty
+  description: 在同一位置左右对置两组密度，直接比较每个类别内的差异。
+  keywords:
+  - 小提琴图
+  - 两组比较
+  - 分布差异
+  - 配对类别
+  - 分组分布
+  synonyms:
+  - 分半小提琴
+  - 左右对比小提琴
+  - split violin
+  use_cases:
+  - 每个类别内比较两种处理
+  - 节省版面的两组比较
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: split_violin
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_015/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_015/dis_split_violin.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_mean_ci_strip
+  name: 均值置信区间点图
+  category: distribution_uncertainty
+  description: 用原始点条带加均值置信区间展示估计精度与组间差异。
+  keywords:
+  - 置信区间
+  - 均值比较
+  - 原始数据
+  - 误差
+  - 估计精度
+  synonyms:
+  - 点范围图
+  - 均值区间图
+  - 条带图
+  use_cases:
+  - 展示均值估计精度
+  - 替代柱状误差图
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: interval_plot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_016/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_016/dis_mean_ci_strip.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_density_heat_strip
+  name: 密度热带图
+  category: distribution_uncertainty
+  description: 用一维颜色带的深浅表示密度，紧凑比较大量分组。
+  keywords:
+  - 密度热带
+  - 多组分布
+  - 紧凑比较
+  - 分布曲线
+  - 分位数
+  synonyms:
+  - 密度条带图
+  - 热力带图
+  - density strip
+  use_cases:
+  - 十几个以上分组的分布比较
+  - 版面受限的分布展示
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: density_strip
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_017/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_017/dis_density_heat_strip.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_bootstrap_estimate
+  name: Bootstrap 抽样分布图
+  category: distribution_uncertainty
+  description: 用自助法抽样分布给出统计量的置信区间与标准误。
+  keywords:
+  - Bootstrap
+  - 自助法
+  - 置信区间
+  - 抽样分布
+  - 不确定性
+  synonyms:
+  - 自助抽样图
+  - bootstrap直方图
+  - 重采样区间图
+  use_cases:
+  - 小样本估计置信区间
+  - 估计中位数差的不确定性
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: bootstrap_histogram
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_018/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_018/dis_bootstrap_estimate.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: dis_monte_carlo_convergence
+  name: 蒙特卡洛收敛图
+  category: distribution_uncertainty
+  description: 用多条独立链的累计均值和误差带展示蒙特卡洛估计收敛。
+  keywords:
+  - 蒙特卡洛
+  - 收敛性
+  - 误差带
+  - 模拟
+  - 不确定性
+  synonyms:
+  - 蒙特卡洛收敛图
+  - 模拟收敛图
+  - 累计均值图
+  use_cases:
+  - 说明模拟次数足够
+  - 展示估计误差随样本减小
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: convergence_plot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_019/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_019/dis_monte_carlo_convergence.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: dis_confidence_ellipse
+  name: 置信椭圆比较图
+  category: distribution_uncertainty
+  description: 用嵌套置信椭圆比较二维测量的准确度与精密度。
+  keywords:
+  - 置信椭圆
+  - 二维误差
+  - 准确度
+  - 精密度
+  - 不确定性
+  synonyms:
+  - 误差椭圆图
+  - 置信椭圆图
+  - 靶心误差图
+  use_cases:
+  - 比较定位误差
+  - 展示二维估计不确定性
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: confidence_ellipse
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_020/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_020/dis_confidence_ellipse.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_gradient_interval
+  name: 渐变置信区间图
+  category: distribution_uncertainty
+  description: 用渐变透明度表现估计值的不确定性，弱化硬边界误读。
+  keywords:
+  - 置信区间
+  - 渐变区间
+  - 不确定性
+  - 参数估计
+  - 误差
+  synonyms:
+  - 渐变误差条
+  - 模糊区间图
+  - 不确定性渐变图
+  use_cases:
+  - 展示模型系数不确定性
+  - 避免误读显著性边界
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: gradient_interval
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_021/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_021/dis_gradient_interval.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_quantile_dotplot
+  name: 分位数点图
+  category: distribution_uncertainty
+  description: 用 100 个等概率圆点表达预测分布，便于直接数出概率。
+  keywords:
+  - 分位数点图
+  - 预测分布
+  - 概率表达
+  - 不确定性
+  - 风险沟通
+  synonyms:
+  - 概率点图
+  - 等概率点图
+  - quantile dotplot
+  use_cases:
+  - 向决策者传达风险概率
+  - 展示预测不确定性
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: quantile_dotplot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_022/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_022/dis_quantile_dotplot.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: dis_pp_plot
+  name: PP 概率图
+  category: distribution_uncertainty
+  description: 用经验概率与理论概率对比多个候选分布的拟合质量。
+  keywords:
+  - PP图
+  - 分布拟合
+  - 拟合优度
+  - 概率图
+  - 分布选择
+  synonyms:
+  - PP图
+  - 概率-概率图
+  - 分布检验图
+  use_cases:
+  - 比较多个理论分布
+  - 检验分布拟合优度
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: pp_plot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_023/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_023/dis_pp_plot.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_fitted_distributions
+  name: 多分布拟合比较图
+  category: distribution_uncertainty
+  description: 用直方图叠加多个理论密度并用 AIC 比较拟合效果。
+  keywords:
+  - 分布拟合
+  - AIC
+  - 概率密度
+  - 极大似然
+  - 分布选择
+  synonyms:
+  - 分布拟合图
+  - 概率密度拟合图
+  - AIC比较图
+  use_cases:
+  - 为随机变量选择分布
+  - 给出参数估计依据
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: distribution_fit
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_024/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_024/dis_fitted_distributions.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_exceedance_curve
+  name: 超越概率与重现期图
+  category: distribution_uncertainty
+  description: 用对数坐标超越概率曲线外推极端事件的重现期水平。
+  keywords:
+  - 超越概率
+  - 重现期
+  - 极值分布
+  - GEV
+  - 风险分析
+  synonyms:
+  - 重现期图
+  - 频率曲线图
+  - 极值外推图
+  use_cases:
+  - 洪水暴雨频率分析
+  - 估计百年一遇水平
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: exceedance_curve
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_025/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_025/dis_exceedance_curve.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_bland_altman
+  name: Bland-Altman 一致性图
+  category: distribution_uncertainty
+  description: 用差值-均值图评价两种测量方法的一致性与偏倚。
+  keywords:
+  - 一致性分析
+  - 偏倚
+  - 一致性界限
+  - 方法比较
+  - 误差
+  synonyms:
+  - BA图
+  - 差值均值图
+  - 一致性界限图
+  use_cases:
+  - 比较两种仪器测量结果
+  - 检验方法可替代性
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: agreement_plot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_026/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_026/dis_bland_altman.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_estimation_plot
+  name: 配对差值估计图
+  category: distribution_uncertainty
+  description: 用配对连线和差值抽样分布展示处理效应及其区间。
+  keywords:
+  - 配对样本
+  - 效应估计
+  - 置信区间
+  - 前后对比
+  - 不确定性
+  synonyms:
+  - 配对连线图
+  - Gardner-Altman图
+  - 效应估计图
+  use_cases:
+  - 展示前后测量变化
+  - 替代单纯 p 值报告
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: estimation_plot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_027/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_027/dis_estimation_plot.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_letters_boxplot
+  name: 字母标记显著性箱线图
+  category: distribution_uncertainty
+  description: 用箱线图与字母标记法展示多组非参数事后比较结果。
+  keywords:
+  - 箱线图
+  - 字母标记
+  - 多重比较
+  - Kruskal-Wallis
+  - 显著性
+  synonyms:
+  - 显著性字母图
+  - abc标记箱线图
+  - 多重比较箱线图
+  use_cases:
+  - 多组处理的显著性分组
+  - 农学生态论文常用图
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: annotated_boxplot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_028/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_028/dis_letters_boxplot.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_var_cvar_tail
+  name: VaR 与 CVaR 尾部风险图
+  category: distribution_uncertainty
+  description: 在损失分布上标注 VaR 与 CVaR，展示尾部风险大小。
+  keywords:
+  - VaR
+  - CVaR
+  - 尾部风险
+  - 损失分布
+  - 风险度量
+  synonyms:
+  - 风险价值图
+  - 尾部损失图
+  - CVaR图
+  use_cases:
+  - 金融或调度方案风险评估
+  - 比较极端损失
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: tail_risk_plot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_029/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_029/dis_var_cvar_tail.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: dis_posterior_hdi
+  name: 贝叶斯后验分布图
+  category: distribution_uncertainty
+  description: 用先验、后验和最高密度区间展示贝叶斯参数估计。
+  keywords:
+  - 贝叶斯
+  - 后验分布
+  - 最高密度区间
+  - 先验
+  - 不确定性
+  synonyms:
+  - 后验分布图
+  - HDI图
+  - 贝叶斯估计图
+  use_cases:
+  - 展示贝叶斯更新结果
+  - 给出参数可信区间
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: posterior_plot
+  preview: templates/04_DIS_distribution_uncertainty/04_DIS_030/assets/preview.png
+  code_path: templates/04_DIS_distribution_uncertainty/04_DIS_030/dis_posterior_hdi.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
 - id: mpn_rf_importance_correlation
   name: RF变量重要性与相关性分析组合图
   category: multi_panel_report
@@ -856,14 +3192,12 @@ templates:
   - 时间序列双轴图
   chart_type: multi_panel_report
   preview: templates/05_MPN_multi_panel_report/05_MPN_001/assets/preview.png
-  code_path: templates/05_MPN_multi_panel_report/05_MPN_001/RF变量重要性与相关性分析组合图.py
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_001/mpn_rf_importance_correlation.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
   - scipy
-  - shap
   - scikit-learn
 - id: mpn_scatter_matrix_timeseries_regression
   name: 散点矩阵与时间序列回归报告
@@ -889,13 +3223,12 @@ templates:
   - 组成饼图
   chart_type: scatter_matrix_report
   preview: templates/05_MPN_multi_panel_report/05_MPN_002/assets/preview.png
-  code_path: templates/05_MPN_multi_panel_report/05_MPN_002/散点矩阵与时间序列回归报告.py
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_002/mpn_scatter_matrix_timeseries_regression.py
   dependencies:
-  - pillow
   - matplotlib
+  - numpy
   - pandas
   - scipy
-  - seaborn
 - id: mpn_plot_postprocessing_grid
   name: 绘图结果后处理
   category: multi_panel_report
@@ -920,9 +3253,11 @@ templates:
   - 空间栅格分析
   chart_type: image_grid_postprocessing
   preview: templates/05_MPN_multi_panel_report/05_MPN_003/assets/preview.png
-  code_path: templates/05_MPN_multi_panel_report/05_MPN_003/绘图结果后处理.py
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_003/mpn_plot_postprocessing_grid.py
   dependencies:
-  - pillow
+  - matplotlib
+  - numpy
+  - pandas
 - id: mpn_3d_surface_scatter_report
   name: 三维组合分析图
   category: multi_panel_report
@@ -947,13 +3282,345 @@ templates:
   - ROC曲线
   chart_type: 3d_surface_report
   preview: templates/05_MPN_multi_panel_report/05_MPN_004/assets/preview.png
-  code_path: templates/05_MPN_multi_panel_report/05_MPN_004/三维组合分析图.py
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_004/mpn_3d_surface_scatter_report.py
   dependencies:
-  - pillow
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: mpn_regression_model_report
+  name: 回归模型综合报告图
+  category: multi_panel_report
+  description: 在一页内展示拟合、残差、误差分布和模型比较。
+  keywords:
+  - 回归评估
+  - 残差分析
+  - 多面板
+  - 模型比较
+  - 综合报告
+  synonyms:
+  - 回归报告图
+  - 模型诊断组合图
+  - 回归结果总图
+  use_cases:
+  - 论文中一页展示回归模型结果
+  - 答辩展示模型性能
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: multi_panel_report
+  preview: templates/05_MPN_multi_panel_report/05_MPN_005/assets/preview.png
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_005/mpn_regression_model_report.py
+  dependencies:
   - matplotlib
   - numpy
   - pandas
   - scipy
+  - scikit-learn
+- id: mpn_classification_report
+  name: 分类模型综合报告图
+  category: multi_panel_report
+  description: 在一页内展示 ROC、PR、混淆矩阵与分数分布。
+  keywords:
+  - 分类评估
+  - ROC
+  - 混淆矩阵
+  - 多面板
+  - 综合报告
+  synonyms:
+  - 分类报告图
+  - 分类诊断组合图
+  - 分类结果总图
+  use_cases:
+  - 一页展示分类模型结果
+  - 医学诊断模型评价
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: multi_panel_report
+  preview: templates/05_MPN_multi_panel_report/05_MPN_006/assets/preview.png
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_006/mpn_classification_report.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: mpn_timeseries_report
+  name: 时间序列诊断报告图
+  category: multi_panel_report
+  description: 组合展示原始序列、季节轮廓、年际变化和自相关。
+  keywords:
+  - 时间序列
+  - 季节性
+  - 自相关
+  - 多面板
+  - 综合报告
+  synonyms:
+  - 时序报告图
+  - 序列诊断组合图
+  - 时间序列总图
+  use_cases:
+  - 建模前检查时间序列特征
+  - 一页展示时序规律
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: multi_panel_report
+  preview: templates/05_MPN_multi_panel_report/05_MPN_007/assets/preview.png
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_007/mpn_timeseries_report.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: mpn_eda_overview
+  name: 探索性数据分析总览图
+  category: multi_panel_report
+  description: 一页汇总缺失、分布、相关与目标关系，用于建模前检查。
+  keywords:
+  - 探索性分析
+  - 缺失值
+  - 相关性矩阵
+  - 分布
+  - 综合报告
+  synonyms:
+  - EDA图
+  - 数据概览图
+  - 数据探索总图
+  use_cases:
+  - 建模前的数据检查
+  - 附录展示数据质量
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: multi_panel_report
+  preview: templates/05_MPN_multi_panel_report/05_MPN_008/assets/preview.png
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_008/mpn_eda_overview.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: mpn_optimization_report
+  name: 优化求解综合报告图
+  category: multi_panel_report
+  description: 组合展示收敛过程、最优方案、约束余量与敏感性。
+  keywords:
+  - 优化
+  - 收敛曲线
+  - 约束分析
+  - 多面板
+  - 综合报告
+  synonyms:
+  - 优化报告图
+  - 求解结果总图
+  - 优化结果组合图
+  use_cases:
+  - 一页展示优化模型结果
+  - 答辩展示求解质量
+  negative_keywords:
+  - 空间栅格
+  - 分布
+  chart_type: multi_panel_report
+  preview: templates/05_MPN_multi_panel_report/05_MPN_009/assets/preview.png
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_009/mpn_optimization_report.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: mpn_cluster_report
+  name: 聚类分析综合报告图
+  category: multi_panel_report
+  description: 组合展示簇数选择、投影散点、轮廓系数与特征画像。
+  keywords:
+  - 聚类
+  - 聚类降维
+  - 轮廓系数
+  - 多面板
+  - 综合报告
+  synonyms:
+  - 聚类报告图
+  - 聚类结果总图
+  - 分群报告图
+  use_cases:
+  - 一页展示聚类分析流程
+  - 用户或区域分群
+  negative_keywords:
+  - 空间栅格
+  - 时间趋势
+  chart_type: multi_panel_report
+  preview: templates/05_MPN_multi_panel_report/05_MPN_010/assets/preview.png
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_010/mpn_cluster_report.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: mpn_map_profile_report
+  name: 栅格剖面组合图
+  category: multi_panel_report
+  description: 组合展示栅格图、行列均值剖面与数值分布。
+  keywords:
+  - 栅格
+  - 剖面线
+  - 空间分布
+  - 多面板
+  - 综合报告
+  synonyms:
+  - 地图剖面图
+  - 栅格边缘剖面图
+  - 空间组合图
+  use_cases:
+  - 同时展示空间格局与纬向变化
+  - 遥感结果总览
+  negative_keywords:
+  - 网络关系
+  - 占比
+  chart_type: map_profile_report
+  preview: templates/05_MPN_multi_panel_report/05_MPN_011/assets/preview.png
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_011/mpn_map_profile_report.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: mpn_sensitivity_report
+  name: 灵敏度分析综合报告图
+  category: multi_panel_report
+  description: 组合展示龙卷风图、单因素曲线、双因素热图与输出分布。
+  keywords:
+  - 敏感性分析
+  - 龙卷风图
+  - 多面板
+  - 参数扰动
+  - 综合报告
+  synonyms:
+  - 灵敏度报告图
+  - 敏感性组合图
+  - 参数影响总图
+  use_cases:
+  - 一页展示模型灵敏度分析
+  - 答辩展示稳健性
+  negative_keywords:
+  - 网络关系
+  - 地图
+  chart_type: sensitivity_report
+  preview: templates/05_MPN_multi_panel_report/05_MPN_012/assets/preview.png
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_012/mpn_sensitivity_report.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: mpn_hypothesis_test_report
+  name: 假设检验综合报告图
+  category: multi_panel_report
+  description: 组合展示原始分布、残差诊断、均值差与检验结论。
+  keywords:
+  - 假设检验
+  - 方差分析
+  - 显著性
+  - 多面板
+  - 综合报告
+  synonyms:
+  - 统计检验报告图
+  - ANOVA组合图
+  - 检验结果总图
+  use_cases:
+  - 展示方差分析完整流程
+  - 论文附录统计检验
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: statistical_report
+  preview: templates/05_MPN_multi_panel_report/05_MPN_013/assets/preview.png
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_013/mpn_hypothesis_test_report.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: mpn_kpi_trend_cards
+  name: 指标卡与迷你趋势图
+  category: multi_panel_report
+  description: 用大号数字、同比变化和迷你折线概括多个关键指标。
+  keywords:
+  - 指标卡
+  - 迷你折线
+  - 同比变化
+  - 时间趋势
+  - 综合报告
+  synonyms:
+  - KPI卡片图
+  - 迷你趋势图
+  - sparkline图
+  use_cases:
+  - 答辩首页概括关键结果
+  - 汇报指标现状
+  negative_keywords:
+  - 空间栅格
+  - 网络关系
+  chart_type: kpi_cards
+  preview: templates/05_MPN_multi_panel_report/05_MPN_014/assets/preview.png
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_014/mpn_kpi_trend_cards.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: mpn_inset_zoom
+  name: 局部放大嵌入图
+  category: multi_panel_report
+  description: 用嵌入放大窗展示曲线整体与关键局部差异。
+  keywords:
+  - 局部放大
+  - 嵌入图
+  - 曲线比较
+  - 细节展示
+  - 多面板
+  synonyms:
+  - 局部放大图
+  - 子图放大
+  - zoom inset图
+  use_cases:
+  - 曲线差异很小时放大局部
+  - 论文算法对比图
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: inset_plot
+  preview: templates/05_MPN_multi_panel_report/05_MPN_015/assets/preview.png
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_015/mpn_inset_zoom.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: mpn_heatmap_margin_summary
+  name: 热图边缘汇总组合图
+  category: multi_panel_report
+  description: 在热图上方和右侧添加汇总条形，兼顾细节与总量。
+  keywords:
+  - 热图
+  - 边缘汇总
+  - 条形图
+  - 多面板
+  - 矩阵数值
+  synonyms:
+  - 边际汇总热图
+  - 热图加条形图
+  - 热图组合图
+  use_cases:
+  - 展示时段与地点的交互格局
+  - 矩阵与总量同图
+  negative_keywords:
+  - 网络关系
+  - 回归
+  chart_type: annotated_heatmap_report
+  preview: templates/05_MPN_multi_panel_report/05_MPN_016/assets/preview.png
+  code_path: templates/05_MPN_multi_panel_report/05_MPN_016/mpn_heatmap_margin_summary.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
 - id: net_chord_relationship
   name: 关系和弦图
   category: network_flow
@@ -977,12 +3644,11 @@ templates:
   - 空间栅格
   chart_type: chord_diagram
   preview: templates/06_NET_network_flow/06_NET_001/assets/preview.png
-  code_path: templates/06_NET_network_flow/06_NET_001/关系和弦图.py
+  code_path: templates/06_NET_network_flow/06_NET_001/net_chord_relationship.py
   dependencies:
-  - pillow
   - matplotlib
+  - numpy
   - pandas
-  - pyCirclize
 - id: net_multi_set_venn
   name: 多组韦恩图
   category: network_flow
@@ -1006,12 +3672,508 @@ templates:
   - 三维曲面
   chart_type: venn_diagram_grid
   preview: templates/06_NET_network_flow/06_NET_002/assets/preview.png
-  code_path: templates/06_NET_network_flow/06_NET_002/多组韦恩图.py
+  code_path: templates/06_NET_network_flow/06_NET_002/net_multi_set_venn.py
   dependencies:
-  - pillow
   - matplotlib
-  - matplotlib-venn
+  - numpy
   - pandas
+- id: net_sankey_flow
+  name: 桑基流向图
+  category: network_flow
+  description: 用宽度守恒的流带展示多阶段能量、物质或资金流向。
+  keywords:
+  - 桑基图
+  - 流向关系
+  - 物质流
+  - 能量流
+  - 网络关系
+  synonyms:
+  - 桑基图
+  - 能流图
+  - 物质流图
+  use_cases:
+  - 展示能源或水资源流向
+  - 展示多阶段分配
+  negative_keywords:
+  - 时间趋势
+  - 分布检验
+  chart_type: sankey_diagram
+  preview: templates/06_NET_network_flow/06_NET_003/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_003/net_sankey_flow.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: net_alluvial_transition
+  name: 冲积类别转移图
+  category: network_flow
+  description: 用跨期流带展示类别成员在多个时点间的转移。
+  keywords:
+  - 冲积图
+  - 类别转移
+  - 状态变化
+  - 土地利用转移
+  - 网络关系
+  synonyms:
+  - 冲积图
+  - alluvial图
+  - 土地利用转移图
+  use_cases:
+  - 土地利用类型转移
+  - 人群或等级流动分析
+  negative_keywords:
+  - 分布检验
+  - 回归拟合
+  chart_type: alluvial_diagram
+  preview: templates/06_NET_network_flow/06_NET_004/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_004/net_alluvial_transition.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: net_force_communities
+  name: 力导向社区网络图
+  category: network_flow
+  description: 用力导向布局展示节点关系，颜色为社区、大小为度中心性。
+  keywords:
+  - 网络图
+  - 社区发现
+  - 度中心性
+  - 力导向布局
+  - 网络关系
+  synonyms:
+  - 社区网络图
+  - 关系网络图
+  - 复杂网络图
+  use_cases:
+  - 识别网络社团结构
+  - 展示合作或共现网络
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: network_graph
+  preview: templates/06_NET_network_flow/06_NET_005/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_005/net_force_communities.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - networkx
+- id: net_arc_diagram
+  name: 弧线连接图
+  category: network_flow
+  description: 把节点排成一行，用弧线高度和粗细展示连接跨度与强度。
+  keywords:
+  - 弧线图
+  - 连接强度
+  - 序列关系
+  - 共现关系
+  - 网络关系
+  synonyms:
+  - 弧线图
+  - arc图
+  - 弧形连接图
+  use_cases:
+  - 展示文本或基因共现
+  - 按顺序排列的连接关系
+  negative_keywords:
+  - 占比
+  - 分布检验
+  chart_type: arc_diagram
+  preview: templates/06_NET_network_flow/06_NET_006/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_006/net_arc_diagram.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: net_adjacency_matrix
+  name: 邻接矩阵排序图
+  category: network_flow
+  description: 按社区排序的邻接矩阵展示稠密网络的块结构。
+  keywords:
+  - 邻接矩阵
+  - 社区结构
+  - 稠密网络
+  - 矩阵热图
+  - 网络关系
+  synonyms:
+  - 邻接矩阵图
+  - 网络矩阵图
+  - 块模型图
+  use_cases:
+  - 节点较多时替代连线图
+  - 展示网络块结构
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: adjacency_matrix
+  preview: templates/06_NET_network_flow/06_NET_007/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_007/net_adjacency_matrix.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - networkx
+- id: net_hive_plot
+  name: 蜂巢网络图
+  category: network_flow
+  description: 把节点按角色分配到径向轴上，用弧线展示跨类型连接。
+  keywords:
+  - 蜂巢图
+  - 多类型节点
+  - 跨层连接
+  - 节点度
+  - 网络关系
+  synonyms:
+  - 蜂巢图
+  - hive图
+  - 径向轴网络图
+  use_cases:
+  - 比较大网络结构
+  - 展示多类型节点之间关系
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: hive_plot
+  preview: templates/06_NET_network_flow/06_NET_008/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_008/net_hive_plot.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: net_bipartite_links
+  name: 二分网络关联图
+  category: network_flow
+  description: 用左右两列节点和连线展示两类对象之间的对应关系。
+  keywords:
+  - 二分图
+  - 对应关系
+  - 连接强度
+  - 匹配关系
+  - 网络关系
+  synonyms:
+  - 二部图
+  - 双列连线图
+  - 对应关系图
+  use_cases:
+  - 展示植物与传粉者关系
+  - 展示供需匹配
+  negative_keywords:
+  - 时间趋势
+  - 分布检验
+  chart_type: bipartite_graph
+  preview: templates/06_NET_network_flow/06_NET_009/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_009/net_bipartite_links.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: net_upset_intersections
+  name: UpSet 集合交集图
+  category: network_flow
+  description: 用矩阵点线和条形展示四个以上集合的交集规模。
+  keywords:
+  - UpSet图
+  - 集合交集
+  - 多集合
+  - 重叠关系
+  - 网络关系
+  synonyms:
+  - UpSet图
+  - 多集合交集图
+  - 交集矩阵图
+  use_cases:
+  - 集合超过三个时替代韦恩图
+  - 比较特征集重叠
+  negative_keywords:
+  - 时间趋势
+  - 回归拟合
+  chart_type: upset_plot
+  preview: templates/06_NET_network_flow/06_NET_010/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_010/net_upset_intersections.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: net_edge_bundling
+  name: 层级边捆绑图
+  category: network_flow
+  description: 沿层级树捆绑连线，减少环形网络中的线条杂乱。
+  keywords:
+  - 边捆绑
+  - 环形网络
+  - 层级结构
+  - 模块依赖
+  - 网络关系
+  synonyms:
+  - 边捆绑图
+  - 环形捆绑图
+  - 层级连线图
+  use_cases:
+  - 展示脑区或模块间连接
+  - 大量连线的可视化
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: edge_bundling
+  preview: templates/06_NET_network_flow/06_NET_011/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_011/net_edge_bundling.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: net_radial_tree
+  name: 径向层级树图
+  category: network_flow
+  description: 用径向树展示指标体系、分类体系或传播路径的层级。
+  keywords:
+  - 层级树
+  - 指标体系
+  - 径向布局
+  - 分类体系
+  - 网络关系
+  synonyms:
+  - 径向树图
+  - 思维导图式树图
+  - 层级结构图
+  use_cases:
+  - 展示评价指标体系
+  - 展示分类或传播层级
+  negative_keywords:
+  - 时间趋势
+  - 分布检验
+  chart_type: radial_tree
+  preview: templates/06_NET_network_flow/06_NET_012/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_012/net_radial_tree.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: net_dag_layers
+  name: 分层有向流程图
+  category: network_flow
+  description: 用分层布局展示有向无环图、技术路线或建模流程。
+  keywords:
+  - 有向无环图
+  - 流程图
+  - 技术路线
+  - 分层布局
+  - 网络关系
+  synonyms:
+  - 技术路线图
+  - 流程图
+  - DAG图
+  use_cases:
+  - 展示建模技术路线
+  - 说明变量因果或任务依赖
+  negative_keywords:
+  - 分布检验
+  - 占比
+  chart_type: layered_dag
+  preview: templates/06_NET_network_flow/06_NET_013/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_013/net_dag_layers.py
+  dependencies:
+  - matplotlib
+  - pandas
+  - scikit-learn
+  - networkx
+- id: net_shortest_path
+  name: 最短路径高亮图
+  category: network_flow
+  description: 在加权网络上高亮最短路径并标注累计距离。
+  keywords:
+  - 最短路径
+  - Dijkstra
+  - 加权网络
+  - 路径规划
+  - 网络关系
+  synonyms:
+  - 最短路图
+  - 路径高亮图
+  - Dijkstra图
+  use_cases:
+  - 展示最短路求解结果
+  - 应急疏散或物流路径
+  negative_keywords:
+  - 分布检验
+  - 占比
+  chart_type: path_graph
+  preview: templates/06_NET_network_flow/06_NET_014/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_014/net_shortest_path.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - networkx
+- id: net_minimum_spanning_tree
+  name: 最小生成树图
+  category: network_flow
+  description: 展示连接全部节点的最小总长网络及被舍弃的备选边。
+  keywords:
+  - 最小生成树
+  - Kruskal
+  - 管网设计
+  - 网络优化
+  - 网络关系
+  synonyms:
+  - 最小生成树图
+  - MST图
+  - 管网布局图
+  use_cases:
+  - 管网或电网铺设方案
+  - 展示最小连通网络
+  negative_keywords:
+  - 分布检验
+  - 占比
+  chart_type: spanning_tree
+  preview: templates/06_NET_network_flow/06_NET_015/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_015/net_minimum_spanning_tree.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+  - networkx
+- id: net_degree_distribution
+  name: 度分布双对数图
+  category: network_flow
+  description: 用双对数互补累积分布检验网络是否具有无标度特征。
+  keywords:
+  - 度分布
+  - 无标度网络
+  - 幂律
+  - 复杂网络
+  - 网络关系
+  synonyms:
+  - 度分布图
+  - 幂律拟合图
+  - 无标度检验图
+  use_cases:
+  - 分析复杂网络拓扑特征
+  - 比较随机网络与无标度网络
+  negative_keywords:
+  - 占比
+  - 地图
+  chart_type: degree_distribution
+  preview: templates/06_NET_network_flow/06_NET_016/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_016/net_degree_distribution.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - networkx
+- id: net_markov_transition
+  name: 马尔可夫转移图
+  category: network_flow
+  description: 用状态节点、转移概率箭头和稳态分布展示马尔可夫链。
+  keywords:
+  - 马尔可夫链
+  - 状态转移
+  - 转移概率
+  - 稳态分布
+  - 网络关系
+  synonyms:
+  - 状态转移图
+  - 马尔可夫图
+  - 转移概率图
+  use_cases:
+  - 展示状态转移模型
+  - 预测长期稳态份额
+  negative_keywords:
+  - 分布检验
+  - 地图
+  chart_type: transition_graph
+  preview: templates/06_NET_network_flow/06_NET_017/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_017/net_markov_transition.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: net_centrality_comparison
+  name: 中心性指标比较图
+  category: network_flow
+  description: 比较度、介数、接近和特征向量中心性，识别关键节点。
+  keywords:
+  - 中心性
+  - 关键节点
+  - 介数中心性
+  - 节点排序
+  - 网络关系
+  synonyms:
+  - 中心性比较图
+  - 关键节点识别图
+  - 节点重要性图
+  use_cases:
+  - 识别网络关键节点
+  - 比较多种中心性指标
+  negative_keywords:
+  - 时间趋势
+  - 地图
+  chart_type: centrality_chart
+  preview: templates/06_NET_network_flow/06_NET_018/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_018/net_centrality_comparison.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - networkx
+- id: net_max_flow_capacity
+  name: 最大流最小割图
+  category: network_flow
+  description: 展示容量网络的最大流分配、饱和边与最小割。
+  keywords:
+  - 最大流
+  - 最小割
+  - 网络容量
+  - 瓶颈分析
+  - 网络关系
+  synonyms:
+  - 最大流图
+  - 最小割图
+  - 网络流图
+  use_cases:
+  - 分析运输或管网瓶颈
+  - 展示网络流求解结果
+  negative_keywords:
+  - 分布检验
+  - 占比
+  chart_type: flow_network
+  preview: templates/06_NET_network_flow/06_NET_019/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_019/net_max_flow_capacity.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - networkx
+- id: net_epidemic_spread
+  name: 网络传播扩散图
+  category: network_flow
+  description: 在接触网络上展示 SIR 传播的时间切片与感染曲线。
+  keywords:
+  - 传播模型
+  - SIR
+  - 接触网络
+  - 扩散过程
+  - 网络关系
+  synonyms:
+  - 网络传播图
+  - 疫情扩散图
+  - 级联传播图
+  use_cases:
+  - 模拟谣言或疫情网络传播
+  - 比较传播阶段
+  negative_keywords:
+  - 占比
+  - 分布检验
+  chart_type: diffusion_network
+  preview: templates/06_NET_network_flow/06_NET_020/assets/preview.png
+  code_path: templates/06_NET_network_flow/06_NET_020/net_epidemic_spread.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - networkx
 - id: opt_hants_parameter_selection
   name: HANTS最佳参数选择
   category: optimization_decision
@@ -1036,15 +4198,587 @@ templates:
   - 模型ROC对比
   chart_type: parameter_selection_scatter
   preview: templates/07_OPT_optimization_decision/07_OPT_001/assets/preview.png
-  code_path: templates/07_OPT_optimization_decision/07_OPT_001/HANTS最佳参数选择.py
+  code_path: templates/07_OPT_optimization_decision/07_OPT_001/opt_hants_parameter_selection.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
-  - GDAL
+  - pandas
+  - scikit-learn
+- id: opt_pareto_front
+  name: 双目标帕累托前沿图
+  category: optimization_decision
+  description: 展示双目标优化的非支配解集、理想点和折中解。
+  keywords:
+  - 帕累托前沿
+  - 多目标优化
+  - 折中解
+  - 非支配解
+  - 优化决策
+  synonyms:
+  - 帕累托前沿图
+  - Pareto图
+  - 非支配解图
+  use_cases:
+  - 展示多目标优化结果
+  - 选择折中方案
+  negative_keywords:
+  - 时间趋势
+  - 分布检验
+  chart_type: pareto_front
+  preview: templates/07_OPT_optimization_decision/07_OPT_002/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_002/opt_pareto_front.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: opt_pareto_front_3d
+  name: 三目标帕累托曲面图
+  category: optimization_decision
+  description: 用三维散点和投影展示三目标优化的帕累托曲面。
+  keywords:
+  - 帕累托前沿
+  - 三目标优化
+  - 三维
+  - 折中解
+  - 优化决策
+  synonyms:
+  - 三维帕累托图
+  - 3D Pareto图
+  - 三目标前沿图
+  use_cases:
+  - 展示三目标优化结果
+  - 观察目标间权衡
+  negative_keywords:
+  - 时间趋势
+  - 分布检验
+  chart_type: 3d_pareto_front
+  preview: templates/07_OPT_optimization_decision/07_OPT_003/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_003/opt_pareto_front_3d.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: opt_convergence_comparison
+  name: 多算法收敛曲线图
+  category: optimization_decision
+  description: 比较多种算法多次运行的中位收敛曲线与四分位带。
+  keywords:
+  - 收敛曲线
+  - 算法比较
+  - 智能优化
+  - 重复实验
+  - 优化决策
+  synonyms:
+  - 迭代收敛图
+  - 算法收敛对比图
+  - 适应度曲线
+  use_cases:
+  - 比较智能优化算法性能
+  - 展示算法稳定性
+  negative_keywords:
+  - 占比
+  - 地图
+  chart_type: convergence_curve
+  preview: templates/07_OPT_optimization_decision/07_OPT_004/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_004/opt_convergence_comparison.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: opt_ga_population
+  name: 遗传算法种群演化图
+  category: optimization_decision
+  description: 展示各代种群适应度分布、最优值与多样性变化。
+  keywords:
+  - 遗传算法
+  - 种群演化
+  - 适应度
+  - 多样性
+  - 优化决策
+  synonyms:
+  - 种群进化图
+  - 遗传算法迭代图
+  - 适应度分布图
+  use_cases:
+  - 展示遗传算法求解过程
+  - 分析早熟收敛
+  negative_keywords:
+  - 占比
+  - 地图
+  chart_type: population_evolution
+  preview: templates/07_OPT_optimization_decision/07_OPT_005/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_005/opt_ga_population.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: opt_simulated_annealing
+  name: 模拟退火轨迹图
+  category: optimization_decision
+  description: 展示温度下降过程中目标值、接受劣解与最优值的变化。
+  keywords:
+  - 模拟退火
+  - 接受概率
+  - 温度曲线
+  - 迭代过程
+  - 优化决策
+  synonyms:
+  - 退火过程图
+  - SA迭代图
+  - 模拟退火曲线
+  use_cases:
+  - 展示模拟退火求解过程
+  - 说明参数设置合理
+  negative_keywords:
+  - 占比
+  - 地图
+  chart_type: annealing_trace
+  preview: templates/07_OPT_optimization_decision/07_OPT_006/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_006/opt_simulated_annealing.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: opt_swarm_trajectory
+  name: 粒子群寻优轨迹图
+  category: optimization_decision
+  description: 在目标函数等高线上展示粒子群从分散到收敛的轨迹。
+  keywords:
+  - 粒子群算法
+  - PSO
+  - 寻优轨迹
+  - 等高线
+  - 优化决策
+  synonyms:
+  - 粒子群轨迹图
+  - PSO收敛图
+  - 粒子分布图
+  use_cases:
+  - 展示粒子群搜索过程
+  - 说明全局寻优能力
+  negative_keywords:
+  - 占比
+  - 时间序列预测
+  chart_type: swarm_contour
+  preview: templates/07_OPT_optimization_decision/07_OPT_007/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_007/opt_swarm_trajectory.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: opt_linear_programming_region
+  name: 线性规划可行域图
+  category: optimization_decision
+  description: 绘制二维线性规划的约束线、可行域、顶点与最优等值线。
+  keywords:
+  - 线性规划
+  - 可行域
+  - 约束条件
+  - 最优解
+  - 优化决策
+  synonyms:
+  - 可行域图
+  - 图解法图
+  - LP图
+  use_cases:
+  - 图解二元线性规划
+  - 说明约束与最优解关系
+  negative_keywords:
+  - 时间趋势
+  - 分布检验
+  chart_type: feasible_region
+  preview: templates/07_OPT_optimization_decision/07_OPT_008/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_008/opt_linear_programming_region.py
+  dependencies:
+  - matplotlib
+  - numpy
   - pandas
   - scipy
-  - tqdm
+- id: opt_gradient_descent_paths
+  name: 梯度下降路径比较图
+  category: optimization_decision
+  description: 在等高线上比较不同优化器从同一点出发的搜索路径。
+  keywords:
+  - 梯度下降
+  - 优化器比较
+  - 搜索路径
+  - 等高线
+  - 优化决策
+  synonyms:
+  - 梯度下降路径图
+  - 优化器轨迹图
+  - 寻优路径图
+  use_cases:
+  - 比较优化算法搜索路径
+  - 说明学习率影响
+  negative_keywords:
+  - 占比
+  - 时间序列预测
+  chart_type: contour_path
+  preview: templates/07_OPT_optimization_decision/07_OPT_009/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_009/opt_gradient_descent_paths.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: opt_gantt_schedule
+  name: 甘特排程图
+  category: optimization_decision
+  description: 按机器展示作业的加工时段、工期与空闲时间。
+  keywords:
+  - 甘特图
+  - 车间调度
+  - 作业排程
+  - 工期
+  - 优化决策
+  synonyms:
+  - 甘特图
+  - 调度图
+  - 排产图
+  use_cases:
+  - 展示车间调度结果
+  - 项目进度安排
+  negative_keywords:
+  - 分布检验
+  - 回归拟合
+  chart_type: gantt_chart
+  preview: templates/07_OPT_optimization_decision/07_OPT_010/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_010/opt_gantt_schedule.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: opt_tsp_route
+  name: 旅行商路径图
+  category: optimization_decision
+  description: 展示旅行商问题的初始路径、优化路径与改进过程。
+  keywords:
+  - 旅行商问题
+  - TSP
+  - 路径优化
+  - 2-opt
+  - 优化决策
+  synonyms:
+  - TSP路径图
+  - 巡回路线图
+  - 最优回路图
+  use_cases:
+  - 展示巡检或配送路线
+  - 比较优化前后路径
+  negative_keywords:
+  - 分布检验
+  - 占比
+  chart_type: route_map
+  preview: templates/07_OPT_optimization_decision/07_OPT_011/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_011/opt_tsp_route.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: opt_vrp_routes
+  name: 车辆路径规划图
+  category: optimization_decision
+  description: 展示多车辆配送路线、装载率与各线路里程。
+  keywords:
+  - 车辆路径问题
+  - VRP
+  - 配送优化
+  - 装载率
+  - 优化决策
+  synonyms:
+  - VRP路线图
+  - 配送路径图
+  - 多车路径图
+  use_cases:
+  - 物流配送方案展示
+  - 比较各车辆负载
+  negative_keywords:
+  - 分布检验
+  - 占比
+  chart_type: route_map
+  preview: templates/07_OPT_optimization_decision/07_OPT_012/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_012/opt_vrp_routes.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: opt_decision_tree_payoff
+  name: 决策树收益图
+  category: optimization_decision
+  description: 用决策节点、机会节点和期望收益展示风险决策过程。
+  keywords:
+  - 决策树
+  - 期望收益
+  - 风险决策
+  - 概率分支
+  - 优化决策
+  synonyms:
+  - 决策树图
+  - 风险决策图
+  - 期望值决策图
+  use_cases:
+  - 风险型决策分析
+  - 比较投资方案期望收益
+  negative_keywords:
+  - 时间趋势
+  - 地图
+  chart_type: decision_tree
+  preview: templates/07_OPT_optimization_decision/07_OPT_013/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_013/opt_decision_tree_payoff.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: opt_pareto_parallel
+  name: 多目标解平行坐标图
+  category: optimization_decision
+  description: 用平行坐标比较帕累托解集在多个目标上的取舍。
+  keywords:
+  - 多目标优化
+  - 平行坐标
+  - 帕累托解集
+  - 目标权衡
+  - 优化决策
+  synonyms:
+  - 多目标平行坐标图
+  - 解集轮廓图
+  - 目标取舍图
+  use_cases:
+  - 三个以上目标的解集展示
+  - 挑选偏好方案
+  negative_keywords:
+  - 地图
+  - 分布检验
+  chart_type: parallel_coordinates
+  preview: templates/07_OPT_optimization_decision/07_OPT_014/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_014/opt_pareto_parallel.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: opt_hyperparameter_grid
+  name: 超参数网格搜索热图
+  category: optimization_decision
+  description: 用交叉验证得分热图展示两个超参数的最优区域。
+  keywords:
+  - 超参数
+  - 网格搜索
+  - 交叉验证
+  - 参数选择
+  - 优化决策
+  synonyms:
+  - 网格搜索图
+  - 调参热图
+  - 参数寻优图
+  use_cases:
+  - 展示模型调参过程
+  - 选择稳健参数区间
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: parameter_heatmap
+  preview: templates/07_OPT_optimization_decision/07_OPT_015/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_015/opt_hyperparameter_grid.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: opt_bayesian_optimization
+  name: 贝叶斯优化过程图
+  category: optimization_decision
+  description: 展示高斯过程代理模型、置信带与采集函数。
+  keywords:
+  - 贝叶斯优化
+  - 高斯过程
+  - 采集函数
+  - 期望改进
+  - 优化决策
+  synonyms:
+  - 贝叶斯优化图
+  - 高斯过程代理图
+  - 采集函数图
+  use_cases:
+  - 说明昂贵实验的寻优过程
+  - 展示下一采样点
+  negative_keywords:
+  - 占比
+  - 地图
+  chart_type: bayesian_optimization
+  preview: templates/07_OPT_optimization_decision/07_OPT_016/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_016/opt_bayesian_optimization.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+- id: opt_portfolio_frontier
+  name: 投资组合有效前沿图
+  category: optimization_decision
+  description: 展示随机组合、有效前沿、最小方差与最大夏普组合。
+  keywords:
+  - 投资组合
+  - 有效前沿
+  - 夏普比率
+  - 风险收益
+  - 优化决策
+  synonyms:
+  - 有效前沿图
+  - 马科维茨图
+  - 风险收益图
+  use_cases:
+  - 资产配置优化
+  - 风险与收益权衡
+  negative_keywords:
+  - 地图
+  - 时间滞后
+  chart_type: efficient_frontier
+  preview: templates/07_OPT_optimization_decision/07_OPT_017/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_017/opt_portfolio_frontier.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: opt_assignment_matrix
+  name: 指派问题矩阵图
+  category: optimization_decision
+  description: 在成本矩阵上标注最优指派结果与总成本。
+  keywords:
+  - 指派问题
+  - 匈牙利算法
+  - 成本矩阵
+  - 任务分配
+  - 优化决策
+  synonyms:
+  - 任务分配图
+  - 指派矩阵图
+  - 匈牙利算法图
+  use_cases:
+  - 人员任务分配
+  - 展示最优匹配结果
+  negative_keywords:
+  - 时间趋势
+  - 分布检验
+  chart_type: assignment_matrix
+  preview: templates/07_OPT_optimization_decision/07_OPT_018/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_018/opt_assignment_matrix.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: opt_critical_path
+  name: 关键路径网络图
+  category: optimization_decision
+  description: 展示项目活动网络、最早最迟时间、时差与关键路径。
+  keywords:
+  - 关键路径
+  - CPM
+  - 项目管理
+  - 工期
+  - 优化决策
+  synonyms:
+  - 关键路径图
+  - 网络计划图
+  - PERT图
+  use_cases:
+  - 项目工期分析
+  - 识别关键活动
+  negative_keywords:
+  - 分布检验
+  - 地图
+  chart_type: critical_path
+  preview: templates/07_OPT_optimization_decision/07_OPT_019/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_019/opt_critical_path.py
+  dependencies:
+  - matplotlib
+  - pandas
+  - networkx
+- id: opt_inventory_eoq
+  name: 库存经济批量图
+  category: optimization_decision
+  description: 展示订货成本、持有成本、总成本曲线与库存变化。
+  keywords:
+  - 库存模型
+  - 经济批量
+  - EOQ
+  - 成本曲线
+  - 优化决策
+  synonyms:
+  - EOQ图
+  - 库存成本图
+  - 经济订货批量图
+  use_cases:
+  - 确定最优订货量
+  - 说明库存成本构成
+  negative_keywords:
+  - 地图
+  - 分布检验
+  chart_type: cost_curve
+  preview: templates/07_OPT_optimization_decision/07_OPT_020/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_020/opt_inventory_eoq.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: opt_dynamic_programming_grid
+  name: 动态规划网格路径图
+  category: optimization_decision
+  description: 展示动态规划的单元成本、累计最优值与回溯路径。
+  keywords:
+  - 动态规划
+  - 最优子结构
+  - 网格路径
+  - 状态转移
+  - 优化决策
+  synonyms:
+  - 动态规划图
+  - DP路径图
+  - 最小代价路径图
+  use_cases:
+  - 说明动态规划求解过程
+  - 栅格最小代价路径
+  negative_keywords:
+  - 分布检验
+  - 占比
+  chart_type: dp_path_grid
+  preview: templates/07_OPT_optimization_decision/07_OPT_021/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_021/opt_dynamic_programming_grid.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: opt_game_best_response
+  name: 博弈最优反应图
+  category: optimization_decision
+  description: 展示双方最优反应曲线、纳什均衡与逐步调整路径。
+  keywords:
+  - 博弈论
+  - 纳什均衡
+  - 最优反应
+  - 古诺模型
+  - 优化决策
+  synonyms:
+  - 反应函数图
+  - 纳什均衡图
+  - 博弈均衡图
+  use_cases:
+  - 双寡头竞争分析
+  - 说明均衡收敛过程
+  negative_keywords:
+  - 分布检验
+  - 地图
+  chart_type: best_response_plot
+  preview: templates/07_OPT_optimization_decision/07_OPT_022/assets/preview.png
+  code_path: templates/07_OPT_optimization_decision/07_OPT_022/opt_game_best_response.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
 - id: prd_multi_model_roc
   name: 多模型二分类ROC曲线
   category: prediction_evaluation
@@ -1068,10 +4802,10 @@ templates:
   - 组成比例图
   chart_type: roc_curve
   preview: templates/08_PRD_prediction_evaluation/08_PRD_001/assets/preview.png
-  code_path: templates/08_PRD_prediction_evaluation/08_PRD_001/多模型二分类ROC曲线.py
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_001/prd_multi_model_roc.py
   dependencies:
-  - pillow
   - matplotlib
+  - numpy
   - pandas
   - scikit-learn
 - id: prd_multi_model_regression_fit
@@ -1098,15 +4832,13 @@ templates:
   - 相关网络
   chart_type: regression_fit_grid
   preview: templates/08_PRD_prediction_evaluation/08_PRD_002/assets/preview.png
-  code_path: templates/08_PRD_prediction_evaluation/08_PRD_002/多模型回归拟合对比图.py
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_002/prd_multi_model_regression_fit.py
   dependencies:
-  - pillow
-  - joblib
   - matplotlib
   - numpy
   - pandas
+  - scipy
   - scikit-learn
-  - statsmodels
 - id: prd_regression_learning_curve
   name: 多模型回归学习曲线与预测评估
   category: prediction_evaluation
@@ -1131,16 +4863,12 @@ templates:
   - 单组箱线图
   chart_type: learning_curve
   preview: templates/08_PRD_prediction_evaluation/08_PRD_003/assets/preview.png
-  code_path: templates/08_PRD_prediction_evaluation/08_PRD_003/多模型回归学习曲线与预测评估.py
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_003/prd_regression_learning_curve.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - scipy
-  - shap
   - scikit-learn
-  - xgboost
 - id: prd_grouped_regression_fit
   name: 多组别回归拟合图
   category: prediction_evaluation
@@ -1164,12 +4892,12 @@ templates:
   - 集合交集
   chart_type: regression_fit_scatter
   preview: templates/08_PRD_prediction_evaluation/08_PRD_004/assets/preview.png
-  code_path: templates/08_PRD_prediction_evaluation/08_PRD_004/多组别回归拟合图.py
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_004/prd_grouped_regression_fit.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
+  - scipy
   - scikit-learn
 - id: prd_regression_evaluation_panels
   name: 回归预测评估多面板图
@@ -1194,10 +4922,8 @@ templates:
   - 环形占比
   chart_type: regression_diagnostic_grid
   preview: templates/08_PRD_prediction_evaluation/08_PRD_005/assets/preview.png
-  code_path: templates/08_PRD_prediction_evaluation/08_PRD_005/回归预测评估多面板图.py
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_005/prd_regression_evaluation_panels.py
   dependencies:
-  - pillow
-  - joblib
   - matplotlib
   - numpy
   - pandas
@@ -1227,14 +4953,11 @@ templates:
   - 空间驱动因子
   chart_type: taylor_diagram
   preview: templates/08_PRD_prediction_evaluation/08_PRD_006/assets/preview.png
-  code_path: templates/08_PRD_prediction_evaluation/08_PRD_006/泰勒图.py
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_006/prd_taylor_diagram.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - SkillMetrics
-  - scikit-learn
 - id: prd_voting_ensemble_learning_curve
   name: 投票集成学习验证图
   category: prediction_evaluation
@@ -1258,16 +4981,12 @@ templates:
   - 箱线分布
   chart_type: learning_curve
   preview: templates/08_PRD_prediction_evaluation/08_PRD_007/assets/preview.png
-  code_path: templates/08_PRD_prediction_evaluation/08_PRD_007/投票集成学习验证图.py
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_007/prd_voting_ensemble_learning_curve.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - scipy
-  - shap
   - scikit-learn
-  - xgboost
 - id: prd_xgboost_binary_shap
   name: XGBoost二分类评估图
   category: prediction_evaluation
@@ -1292,16 +5011,11 @@ templates:
   - 空间栅格
   chart_type: shap_waterfall
   preview: templates/08_PRD_prediction_evaluation/08_PRD_008/assets/preview.png
-  code_path: templates/08_PRD_prediction_evaluation/08_PRD_008/XGBoost二分类评估图.py
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_008/prd_xgboost_binary_shap.py
   dependencies:
-  - pillow
-  - joblib
   - matplotlib
   - numpy
   - pandas
-  - seaborn
-  - shap
-  - scikit-learn
   - xgboost
 - id: prd_xgboost_multiclass_shap
   name: XGBoost多分类评估图
@@ -1326,16 +5040,11 @@ templates:
   - 集合韦恩图
   chart_type: shap_dependence_scatter
   preview: templates/08_PRD_prediction_evaluation/08_PRD_009/assets/preview.png
-  code_path: templates/08_PRD_prediction_evaluation/08_PRD_009/XGBoost多分类评估图.py
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_009/prd_xgboost_multiclass_shap.py
   dependencies:
-  - pillow
-  - joblib
   - matplotlib
   - numpy
   - pandas
-  - seaborn
-  - shap
-  - scikit-learn
   - xgboost
 - id: prd_xgboost_regression_ale_heatmap
   name: XGBoost回归预测评估图
@@ -1361,18 +5070,564 @@ templates:
   - PCoA排序
   chart_type: ale_heatmap
   preview: templates/08_PRD_prediction_evaluation/08_PRD_010/assets/preview.png
-  code_path: templates/08_PRD_prediction_evaluation/08_PRD_010/XGBoost回归预测评估图.py
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_010/prd_xgboost_regression_ale_heatmap.py
   dependencies:
-  - pillow
-  - PyALE
-  - joblib
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+  - xgboost
+- id: prd_precision_recall
+  name: 精确率—召回率曲线图
+  category: prediction_evaluation
+  description: 用 PR 曲线和等 F1 线比较类别不平衡下的分类模型。
+  keywords:
+  - PR曲线
+  - 精确率
+  - 召回率
+  - 类别不平衡
+  - 分类评估
+  synonyms:
+  - PR曲线图
+  - 查准查全图
+  - 精确率召回率图
+  use_cases:
+  - 正样本稀少时评价分类器
+  - 比较多个检测模型
+  negative_keywords:
+  - 空间栅格
+  - 时间趋势
+  chart_type: precision_recall_curve
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_011/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_011/prd_precision_recall.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: prd_confusion_matrix
+  name: 多分类混淆矩阵图
+  category: prediction_evaluation
+  description: 用行归一化混淆矩阵和各类精确率、召回率评价多分类模型。
+  keywords:
+  - 混淆矩阵
+  - 多分类
+  - 召回率
+  - 精确率
+  - 分类评估
+  synonyms:
+  - 混淆矩阵图
+  - 误判矩阵图
+  - 分类矩阵图
+  use_cases:
+  - 展示多分类误判来源
+  - 模型分类精度评价
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: confusion_matrix
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_012/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_012/prd_confusion_matrix.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: prd_calibration_curve
+  name: 概率校准曲线图
+  category: prediction_evaluation
+  description: 用可靠性曲线、预测概率分布和 Brier 分数评价概率可信度。
+  keywords:
+  - 概率校准
+  - 可靠性曲线
+  - Brier分数
+  - 概率预测
+  - 分类评估
+  synonyms:
+  - 校准曲线图
+  - 可靠性图
+  - reliability图
+  use_cases:
+  - 检验预测概率是否可信
+  - 比较校准前后模型
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: calibration_curve
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_013/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_013/prd_calibration_curve.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: prd_lift_gain
+  name: 累计增益与提升图
+  category: prediction_evaluation
+  description: 用累计增益曲线和分组提升度衡量模型的排序营销价值。
+  keywords:
+  - 累计增益
+  - 提升度
+  - 客户排序
+  - 营销模型
+  - 分类评估
+  synonyms:
+  - 增益曲线图
+  - Lift图
+  - 洛伦兹增益图
+  use_cases:
+  - 评估营销响应模型
+  - 确定触达人群比例
+  negative_keywords:
+  - 空间栅格
+  - 时间趋势
+  chart_type: gain_chart
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_014/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_014/prd_lift_gain.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: prd_threshold_tradeoff
+  name: 分类阈值权衡图
+  category: prediction_evaluation
+  description: 展示精确率、召回率、F1 与期望成本随分类阈值的变化。
+  keywords:
+  - 分类阈值
+  - F1
+  - 成本敏感
+  - 参数选择
+  - 分类评估
+  synonyms:
+  - 阈值选择图
+  - 阈值曲线图
+  - 代价曲线图
+  use_cases:
+  - 确定分类阈值
+  - 误判代价不对称的决策
+  negative_keywords:
+  - 空间栅格
+  - 时间趋势
+  chart_type: threshold_curve
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_015/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_015/prd_threshold_tradeoff.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: prd_residual_influence
+  name: 残差杠杆影响图
+  category: prediction_evaluation
+  description: 用学生化残差、杠杆值和 Cook 距离识别强影响点。
+  keywords:
+  - 残差分析
+  - 杠杆值
+  - Cook距离
+  - 异常点
+  - 回归
+  synonyms:
+  - 影响点图
+  - 杠杆残差图
+  - Cook距离图
+  use_cases:
+  - 回归诊断识别异常样本
+  - 检验模型稳健性
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: influence_plot
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_016/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_016/prd_residual_influence.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: prd_forecast_fan
+  name: 预测扇形图
+  category: prediction_evaluation
+  description: 用逐级置信带展示未来预测的不确定性扩散。
+  keywords:
+  - 预测区间
+  - 扇形图
+  - 时间序列
+  - 不确定性
+  - 预测
+  synonyms:
+  - 预测扇形图
+  - fan chart
+  - 未来预测区间图
+  use_cases:
+  - 展示时间序列外推结果
+  - 给出预测不确定性
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: fan_chart
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_017/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_017/prd_forecast_fan.py
+  dependencies:
   - matplotlib
   - numpy
   - pandas
   - scipy
-  - shap
+- id: prd_forecast_actual_error
+  name: 预测—实测时序误差图
+  category: prediction_evaluation
+  description: 上下布局展示预测与实测曲线及逐时误差条。
+  keywords:
+  - 预测实测
+  - 误差条
+  - 时间序列
+  - 模型预测评估
+  - 预测
+  synonyms:
+  - 预测对比时序图
+  - 误差时序图
+  - 预测残差图
+  use_cases:
+  - 展示负荷或水位预测结果
+  - 定位误差大的时段
+  negative_keywords:
+  - 占比
+  - 空间栅格
+  chart_type: forecast_error_chart
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_018/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_018/prd_forecast_actual_error.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: prd_cv_score_distribution
+  name: 交叉验证得分分布图
+  category: prediction_evaluation
+  description: 用重复交叉验证得分分布与配对比较评价模型差异。
+  keywords:
+  - 交叉验证
+  - 模型比较
+  - 得分分布
+  - 配对检验
+  - 预测评估
+  synonyms:
+  - 交叉验证箱线图
+  - CV得分图
+  - 模型稳定性图
+  use_cases:
+  - 比较模型平均性能与稳定性
+  - 说明差异是否显著
+  negative_keywords:
+  - 空间栅格
+  - 时间趋势
+  chart_type: cv_distribution
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_019/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_019/prd_cv_score_distribution.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
   - scikit-learn
-  - xgboost
+- id: prd_error_horizon_heatmap
+  name: 预测步长误差热图
+  category: prediction_evaluation
+  description: 用热图展示多个模型在不同预测步长上的误差及最优模型。
+  keywords:
+  - 预测步长
+  - 误差热图
+  - 多模型比较
+  - RMSE
+  - 预测
+  synonyms:
+  - 多步预测误差图
+  - 步长误差热图
+  - 模型步长对比图
+  use_cases:
+  - 多步预测模型比较
+  - 为不同提前期选择模型
+  negative_keywords:
+  - 占比
+  - 地图
+  chart_type: error_heatmap
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_020/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_020/prd_error_horizon_heatmap.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: prd_multiclass_roc
+  name: 多分类 ROC 曲线图
+  category: prediction_evaluation
+  description: 用一对多 ROC 曲线与宏平均、微平均 AUC 评价多分类模型。
+  keywords:
+  - ROC曲线
+  - 多分类
+  - 宏平均
+  - AUC
+  - 分类评估
+  synonyms:
+  - 多分类ROC图
+  - 一对多ROC图
+  - 宏平均ROC图
+  use_cases:
+  - 多分类模型逐类评价
+  - 比较类别识别难度
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: roc_curve
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_021/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_021/prd_multiclass_roc.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: prd_decision_boundary
+  name: 分类决策边界图
+  category: prediction_evaluation
+  description: 用概率底色与边界线比较不同分类器在二维特征上的划分。
+  keywords:
+  - 决策边界
+  - 分类器比较
+  - 概率面
+  - 二维特征
+  - 分类评估
+  synonyms:
+  - 决策边界图
+  - 分类边界图
+  - 分类区域图
+  use_cases:
+  - 直观比较分类器
+  - 说明模型复杂度
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: decision_boundary
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_022/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_022/prd_decision_boundary.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: prd_feature_count_curve
+  name: 特征数量—性能曲线图
+  category: prediction_evaluation
+  description: 展示逐步加入特征时交叉验证得分的变化与最优特征数。
+  keywords:
+  - 特征选择
+  - 变量筛选
+  - 交叉验证
+  - 递归消除
+  - 预测评估
+  synonyms:
+  - 特征数量曲线图
+  - RFE曲线图
+  - 变量筛选曲线
+  use_cases:
+  - 确定最优特征子集
+  - 说明模型精简依据
+  negative_keywords:
+  - 地图
+  - 占比
+  chart_type: feature_selection_curve
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_023/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_023/prd_feature_count_curve.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: prd_survival_curve
+  name: 生存分析曲线图
+  category: prediction_evaluation
+  description: 用 Kaplan-Meier 曲线、置信带和风险表比较组间生存差异。
+  keywords:
+  - 生存分析
+  - Kaplan-Meier
+  - 对数秩检验
+  - 风险表
+  - 预测评估
+  synonyms:
+  - 生存曲线图
+  - KM曲线图
+  - 可靠度曲线图
+  use_cases:
+  - 比较处理组生存率
+  - 设备寿命可靠性分析
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: survival_curve
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_024/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_024/prd_survival_curve.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: prd_interval_coverage
+  name: 预测区间覆盖检验图
+  category: prediction_evaluation
+  description: 按样本排序展示预测区间覆盖情况及名义—实际覆盖率。
+  keywords:
+  - 预测区间
+  - 覆盖率
+  - 区间预测
+  - 不确定性
+  - 预测评估
+  synonyms:
+  - 区间覆盖图
+  - PICP图
+  - 预测区间检验图
+  use_cases:
+  - 评价区间预测可靠性
+  - 检验不确定性估计
+  negative_keywords:
+  - 占比
+  - 地图
+  chart_type: interval_coverage
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_025/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_025/prd_interval_coverage.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: prd_target_diagram
+  name: 目标图偏差分解
+  category: prediction_evaluation
+  description: 用偏差与中心化均方根误差的二维位置评价多模型。
+  keywords:
+  - 目标图
+  - 偏差分解
+  - 模型比较
+  - 中心化误差
+  - 预测评估
+  synonyms:
+  - 目标图
+  - target diagram
+  - 偏差误差分解图
+  use_cases:
+  - 同时比较系统偏差与随机误差
+  - 多模型评价
+  negative_keywords:
+  - 占比
+  - 时间趋势
+  chart_type: target_diagram
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_026/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_026/prd_target_diagram.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: prd_rec_curve
+  name: 回归误差特征曲线 REC
+  category: prediction_evaluation
+  description: 用误差容忍度—准确率曲线比较回归模型整体表现。
+  keywords:
+  - REC曲线
+  - 误差容忍度
+  - 回归评估
+  - 模型比较
+  - 预测评估
+  synonyms:
+  - REC曲线图
+  - 回归误差特征图
+  - 误差累积曲线
+  use_cases:
+  - 按容忍误差比较回归模型
+  - 替代单一 RMSE
+  negative_keywords:
+  - 占比
+  - 地图
+  chart_type: rec_curve
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_027/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_027/prd_rec_curve.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: prd_decision_curve
+  name: 临床决策曲线图 DCA
+  category: prediction_evaluation
+  description: 用净获益随阈值概率的变化评价预测模型的实用价值。
+  keywords:
+  - 决策曲线
+  - 净获益
+  - 阈值概率
+  - 临床预测模型
+  - 分类评估
+  synonyms:
+  - DCA图
+  - 决策曲线分析图
+  - 净获益曲线图
+  use_cases:
+  - 评价预测模型临床效用
+  - 比较干预策略
+  negative_keywords:
+  - 地图
+  - 占比
+  chart_type: decision_curve
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_028/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_028/prd_decision_curve.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: prd_rolling_backtest
+  name: 滚动回测评估图
+  category: prediction_evaluation
+  description: 展示滚动起点回测的预测轨迹与各折误差。
+  keywords:
+  - 滚动预测
+  - 回测
+  - 时间序列交叉验证
+  - 模型稳定性
+  - 预测
+  synonyms:
+  - 滚动回测图
+  - 滚动窗口预测图
+  - 时序交叉验证图
+  use_cases:
+  - 检验时间序列模型稳定性
+  - 避免未来信息泄露
+  negative_keywords:
+  - 占比
+  - 地图
+  chart_type: backtest_chart
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_029/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_029/prd_rolling_backtest.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: prd_model_score_matrix
+  name: 多模型多指标评分矩阵图
+  category: prediction_evaluation
+  description: 用点阵矩阵与综合名次汇总多模型在多项误差指标上的表现。
+  keywords:
+  - 多模型比较
+  - 多指标评价
+  - 模型排名
+  - 回归评估
+  - 预测评估
+  synonyms:
+  - 模型评分矩阵
+  - 模型对比表图
+  - 多指标模型图
+  use_cases:
+  - 汇总模型对比表
+  - 论文中展示模型选优
+  negative_keywords:
+  - 时间趋势
+  - 地图
+  chart_type: model_metric_matrix
+  preview: templates/08_PRD_prediction_evaluation/08_PRD_030/assets/preview.png
+  code_path: templates/08_PRD_prediction_evaluation/08_PRD_030/prd_model_score_matrix.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
 - id: rel_lollipop_bubble_coefficients
   name: 棒棒糖气泡图
   category: relationship_correlation
@@ -1396,11 +5651,12 @@ templates:
   - 组成占比
   chart_type: lollipop_bubble_chart
   preview: templates/09_REL_relationship_correlation/09_REL_001/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_001/棒棒糖气泡图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_001/rel_lollipop_bubble_coefficients.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
+  - pandas
+  - scipy
 - id: rel_radial_effect_chart
   name: 环形效应图
   category: relationship_correlation
@@ -1424,11 +5680,11 @@ templates:
   - 空间地图
   chart_type: radial_effect_chart
   preview: templates/09_REL_relationship_correlation/09_REL_002/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_002/环形效应图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_002/rel_radial_effect_chart.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
+  - pandas
 - id: rel_multilayer_encoded_correlation_heatmap
   name: 多层编码相关性热图
   category: relationship_correlation
@@ -1452,9 +5708,8 @@ templates:
   - 集合交集
   chart_type: encoded_heatmap
   preview: templates/09_REL_relationship_correlation/09_REL_003/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_003/多层编码相关性热图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_003/rel_multilayer_encoded_correlation_heatmap.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
@@ -1482,10 +5737,10 @@ templates:
   - 三元比例
   chart_type: correlation_network_heatmap
   preview: templates/09_REL_relationship_correlation/09_REL_004/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_004/组合式相关性网络热力图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_004/rel_network_correlation_heatmap.py
   dependencies:
-  - pillow
   - matplotlib
+  - numpy
   - pandas
   - scipy
 - id: rel_diagonal_split_triangular_heatmap
@@ -1511,12 +5766,12 @@ templates:
   - 组成饼图
   chart_type: split_triangular_heatmap
   preview: templates/09_REL_relationship_correlation/09_REL_005/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_005/图双变量对角线分割组合三角热图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_005/rel_diagonal_split_triangular_heatmap.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
+  - scipy
 - id: rel_scatter_error_colormap_regression
   name: 带有误差棒、颜色映射和线性回归线的散点图
   category: relationship_correlation
@@ -1540,9 +5795,8 @@ templates:
   - 三维柱状图
   chart_type: scatter_regression
   preview: templates/09_REL_relationship_correlation/09_REL_006/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_006/带有误差棒、颜色映射和线性回归线的散点图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_006/rel_scatter_error_colormap_regression.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
@@ -1570,15 +5824,12 @@ templates:
   - 组成占比
   chart_type: correlation_heatmap
   preview: templates/09_REL_relationship_correlation/09_REL_007/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_007/FDR校正相关性分析图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_007/rel_fdr_correlation_heatmap.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
   - scipy
-  - seaborn
-  - statsmodels
 - id: rel_circular_grouped_correlation_heatmap
   name: 环状相关性热图-带有分组标注
   category: relationship_correlation
@@ -1602,9 +5853,8 @@ templates:
   - ROC曲线
   chart_type: circular_heatmap
   preview: templates/09_REL_relationship_correlation/09_REL_008/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_008/环状相关性热图-带有分组标注.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_008/rel_circular_grouped_correlation_heatmap.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
@@ -1632,14 +5882,11 @@ templates:
   - 集合交集
   chart_type: grouped_heatmap
   preview: templates/09_REL_relationship_correlation/09_REL_009/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_009/分组相关性热图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_009/rel_grouped_correlation_heatmap.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - scipy
-  - seaborn
 - id: rel_grouped_correlation_bubble_matrix
   name: 分组相关性气泡矩阵
   category: relationship_correlation
@@ -1663,14 +5910,12 @@ templates:
   - 模型学习曲线
   chart_type: bubble_matrix
   preview: templates/09_REL_relationship_correlation/09_REL_010/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_010/分组相关性气泡矩阵.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_010/rel_grouped_correlation_bubble_matrix.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
   - scipy
-  - statsmodels
 - id: rel_bar_association_matrix
   name: 横向条形图与关联矩阵组合图
   category: relationship_correlation
@@ -1694,9 +5939,8 @@ templates:
   - ROC曲线
   chart_type: bar_matrix_report
   preview: templates/09_REL_relationship_correlation/09_REL_011/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_011/横向条形图与关联矩阵组合图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_011/rel_bar_association_matrix.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
@@ -1724,11 +5968,11 @@ templates:
   - 集合韦恩图
   chart_type: interaction_bubble_matrix
   preview: templates/09_REL_relationship_correlation/09_REL_012/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_012/交互作用气泡图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_012/rel_interaction_bubble_matrix.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
+  - pandas
 - id: rel_mantel_network_heatmap
   name: Mantel网络相关热图
   category: relationship_correlation
@@ -1752,14 +5996,12 @@ templates:
   - 分类ROC
   chart_type: mantel_network_heatmap
   preview: templates/09_REL_relationship_correlation/09_REL_013/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_013/Mantel网络相关热图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_013/rel_mantel_network_heatmap.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
   - scipy
-  - scikit-bio
 - id: rel_multiclass_scatter_matrix
   name: 多类别散点图矩阵
   category: relationship_correlation
@@ -1783,14 +6025,12 @@ templates:
   - 组成饼图
   chart_type: scatter_matrix
   preview: templates/09_REL_relationship_correlation/09_REL_014/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_014/多类别散点图矩阵.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_014/rel_multiclass_scatter_matrix.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
   - scipy
-  - seaborn
 - id: rel_pearson_correlation_heatmap
   name: Pearson相关性热图
   category: relationship_correlation
@@ -1814,9 +6054,8 @@ templates:
   - 三元比例
   chart_type: correlation_heatmap
   preview: templates/09_REL_relationship_correlation/09_REL_015/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_015/Pearson相关性热图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_015/rel_pearson_correlation_heatmap.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
@@ -1844,9 +6083,8 @@ templates:
   - 箱线图
   chart_type: petal_heatmap
   preview: templates/09_REL_relationship_correlation/09_REL_016/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_016/花瓣状相关性热图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_016/rel_petal_correlation_heatmap.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
@@ -1874,15 +6112,12 @@ templates:
   - 分类ROC
   chart_type: joint_regression_plot
   preview: templates/09_REL_relationship_correlation/09_REL_017/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_017/带有边缘分布的多组回归拟合散点图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_017/rel_grouped_regression_marginal_scatter.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
   - scipy
-  - seaborn
-  - scikit-learn
 - id: rel_scatter_matrix_network
   name: 散点矩阵与相关性网络图
   category: relationship_correlation
@@ -1906,14 +6141,12 @@ templates:
   - 时间双轴图
   chart_type: scatter_network_report
   preview: templates/09_REL_relationship_correlation/09_REL_018/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_018/散点矩阵与相关性网络图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_018/rel_scatter_matrix_network.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
   - scipy
-  - seaborn
 - id: rel_pairplot_seamless_heatmap
   name: 散点图矩阵与无缝相关性热图
   category: relationship_correlation
@@ -1937,13 +6170,12 @@ templates:
   - 组成占比
   chart_type: scatter_heatmap_matrix
   preview: templates/09_REL_relationship_correlation/09_REL_019/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_019/散点图矩阵与无缝相关性热图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_019/rel_pairplot_seamless_heatmap.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - seaborn
+  - scipy
 - id: rel_sem_effect_decomposition
   name: 结构方程模型效应分解图
   category: relationship_correlation
@@ -1968,11 +6200,11 @@ templates:
   - 二分类ROC
   chart_type: effect_decomposition_bar_chart
   preview: templates/09_REL_relationship_correlation/09_REL_020/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_020/结构方程模型效应分解图.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_020/rel_sem_effect_decomposition.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
+  - pandas
 - id: rel_network_radar_report
   name: 相关性网络与雷达报告
   category: relationship_correlation
@@ -1996,14 +6228,319 @@ templates:
   - ROC曲线
   chart_type: network_radar_report
   preview: templates/09_REL_relationship_correlation/09_REL_021/assets/preview.png
-  code_path: templates/09_REL_relationship_correlation/09_REL_021/相关性网络与雷达报告.py
+  code_path: templates/09_REL_relationship_correlation/09_REL_021/rel_network_radar_report.py
   dependencies:
-  - pillow
+  - matplotlib
+  - numpy
+  - pandas
+- id: rel_bubble_scatter
+  name: 多维气泡散点图
+  category: relationship_correlation
+  description: 用位置、面积和颜色同时表达四个变量之间的关系。
+  keywords:
+  - 气泡图
+  - 多变量关系
+  - 对数坐标
+  - 发展水平
+  - 相关分析
+  synonyms:
+  - 气泡散点图
+  - 四维散点图
+  - gapminder图
+  use_cases:
+  - 比较国家或城市的发展水平
+  - 同时展示规模与关系
+  negative_keywords:
+  - 时间趋势
+  - 显著性矩阵
+  chart_type: bubble_chart
+  preview: templates/09_REL_relationship_correlation/09_REL_022/assets/preview.png
+  code_path: templates/09_REL_relationship_correlation/09_REL_022/rel_bubble_scatter.py
+  dependencies:
   - matplotlib
   - numpy
   - pandas
   - scipy
-  - statsmodels
+- id: rel_connected_scatter
+  name: 连接散点轨迹图
+  category: relationship_correlation
+  description: 用按时间连接的散点轨迹展示两个变量的协同演变。
+  keywords:
+  - 连接散点
+  - 演变轨迹
+  - 双变量
+  - 时间路径
+  - 脱钩分析
+  synonyms:
+  - 轨迹散点图
+  - 相位轨迹图
+  - 时间路径图
+  use_cases:
+  - 展示经济与排放脱钩
+  - 双指标演化路径
+  negative_keywords:
+  - 显著性矩阵
+  - 占比
+  chart_type: connected_scatter
+  preview: templates/09_REL_relationship_correlation/09_REL_023/assets/preview.png
+  code_path: templates/09_REL_relationship_correlation/09_REL_023/rel_connected_scatter.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: rel_quantile_regression
+  name: 分位数回归图
+  category: relationship_correlation
+  description: 展示不同分位数下的回归线及系数随分位数的变化。
+  keywords:
+  - 分位数回归
+  - 条件分布
+  - 异质效应
+  - 回归系数
+  - 相关分析
+  synonyms:
+  - 分位数回归图
+  - 分位数系数图
+  - quantile regression
+  use_cases:
+  - 揭示变量对高低分位的不同影响
+  - 异方差数据回归
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: quantile_regression
+  preview: templates/09_REL_relationship_correlation/09_REL_024/assets/preview.png
+  code_path: templates/09_REL_relationship_correlation/09_REL_024/rel_quantile_regression.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+- id: rel_mosaic_association
+  name: 马赛克关联残差图
+  category: relationship_correlation
+  description: 用马赛克面积与标准化残差颜色展示两个分类变量的关联。
+  keywords:
+  - 列联表
+  - 卡方检验
+  - 分类变量
+  - 马赛克图
+  - 标准化残差
+  synonyms:
+  - 马赛克图
+  - 列联表图
+  - 分类关联图
+  use_cases:
+  - 分析问卷分类变量关联
+  - 展示卡方检验结果
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: mosaic_plot
+  preview: templates/09_REL_relationship_correlation/09_REL_025/assets/preview.png
+  code_path: templates/09_REL_relationship_correlation/09_REL_025/rel_mosaic_association.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: rel_partial_vs_raw_correlation
+  name: 偏相关对比图
+  category: relationship_correlation
+  description: 对比控制混杂变量前后的相关系数变化。
+  keywords:
+  - 偏相关
+  - 控制变量
+  - 混杂因素
+  - 虚假相关
+  - 相关分析
+  synonyms:
+  - 偏相关图
+  - 控制变量对比图
+  - 相关变化图
+  use_cases:
+  - 识别虚假相关
+  - 说明控制变量的作用
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: partial_correlation_chart
+  preview: templates/09_REL_relationship_correlation/09_REL_026/assets/preview.png
+  code_path: templates/09_REL_relationship_correlation/09_REL_026/rel_partial_vs_raw_correlation.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: rel_distance_correlation
+  name: 距离相关与非线性关系图
+  category: relationship_correlation
+  description: 对比 Pearson 与距离相关系数识别非线性依赖关系。
+  keywords:
+  - 距离相关
+  - 非线性关系
+  - dCor
+  - 变量依赖
+  - 相关分析
+  synonyms:
+  - 距离相关图
+  - 非线性依赖图
+  - dCor对比图
+  use_cases:
+  - 发现线性相关漏掉的关系
+  - 变量筛选
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: distance_correlation
+  preview: templates/09_REL_relationship_correlation/09_REL_027/assets/preview.png
+  code_path: templates/09_REL_relationship_correlation/09_REL_027/rel_distance_correlation.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: rel_canonical_correlation
+  name: 典型相关分析图 CCA
+  category: relationship_correlation
+  description: 展示两组变量典型变量得分的相关与载荷结构。
+  keywords:
+  - 典型相关
+  - CCA
+  - 两组变量
+  - 载荷
+  - 相关分析
+  synonyms:
+  - 典型相关图
+  - CCA图
+  - 典型变量载荷图
+  use_cases:
+  - 分析两组指标整体关系
+  - 环境与生物变量关联
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: canonical_correlation
+  preview: templates/09_REL_relationship_correlation/09_REL_028/assets/preview.png
+  code_path: templates/09_REL_relationship_correlation/09_REL_028/rel_canonical_correlation.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+- id: rel_polynomial_fit_comparison
+  name: 多项式拟合对比图
+  category: relationship_correlation
+  description: 比较不同阶数拟合曲线并用交叉验证和 AIC 选择模型。
+  keywords:
+  - 多项式拟合
+  - 曲线拟合
+  - AIC
+  - 模型阶数
+  - 回归
+  synonyms:
+  - 曲线拟合图
+  - 拟合阶数对比图
+  - 非线性拟合图
+  use_cases:
+  - 选择经验公式阶数
+  - 说明过拟合
+  negative_keywords:
+  - 占比
+  - 空间栅格
+  chart_type: polynomial_fit
+  preview: templates/09_REL_relationship_correlation/09_REL_029/assets/preview.png
+  code_path: templates/09_REL_relationship_correlation/09_REL_029/rel_polynomial_fit_comparison.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: rel_added_variable
+  name: 偏回归图 Added Variable
+  category: relationship_correlation
+  description: 剔除其他自变量影响后展示每个变量与因变量的净关系。
+  keywords:
+  - 偏回归
+  - 多元回归
+  - 净效应
+  - 控制变量
+  - 回归系数
+  synonyms:
+  - 偏回归图
+  - added variable图
+  - 净效应散点图
+  use_cases:
+  - 展示多元回归单变量净效应
+  - 检查线性与离群点
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: partial_regression_plot
+  preview: templates/09_REL_relationship_correlation/09_REL_030/assets/preview.png
+  code_path: templates/09_REL_relationship_correlation/09_REL_030/rel_added_variable.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: rel_coefficient_forest
+  name: 分组回归系数森林图
+  category: relationship_correlation
+  description: 用森林图并排比较多个模型或子样本的回归系数与置信区间。
+  keywords:
+  - 回归系数
+  - 置信区间
+  - 异质性分析
+  - 分组回归
+  - 稳健性检验
+  synonyms:
+  - 系数森林图
+  - 系数对比图
+  - coefplot
+  use_cases:
+  - 展示异质性回归结果
+  - 比较多个模型设定
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: coefficient_forest
+  preview: templates/09_REL_relationship_correlation/09_REL_031/assets/preview.png
+  code_path: templates/09_REL_relationship_correlation/09_REL_031/rel_coefficient_forest.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: rel_sem_path_diagram
+  name: 结构方程路径图
+  category: relationship_correlation
+  description: 绘制路径模型的标准化系数、显著性与内生变量 R²。
+  keywords:
+  - 结构方程模型
+  - 路径分析
+  - SEM
+  - 中介效应
+  - 标准化系数
+  synonyms:
+  - SEM路径图
+  - 结构方程图
+  - 路径系数图
+  use_cases:
+  - 展示变量间因果路径
+  - 汇报 SEM 或路径分析结果
+  negative_keywords:
+  - 时间趋势
+  - 空间栅格
+  chart_type: path_diagram
+  preview: templates/09_REL_relationship_correlation/09_REL_032/assets/preview.png
+  code_path: templates/09_REL_relationship_correlation/09_REL_032/rel_sem_path_diagram.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
 - id: sen_grouped_rf_shap
   name: 按指标分组的随机森林SHAP分析图
   category: sensitivity_robustness
@@ -2027,13 +6564,11 @@ templates:
   - 三元比例
   chart_type: shap_summary_plot
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_001/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_001/按指标分组的随机森林SHAP分析图.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_001/sen_grouped_rf_shap.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - shap
   - scikit-learn
 - id: sen_grouped_shap_top_features
   name: 分组SHAP重要性与头部特征图
@@ -2058,14 +6593,11 @@ templates:
   - 集合交集
   chart_type: shap_bar_chart
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_002/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_002/分组SHAP重要性与头部特征图.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_002/sen_grouped_shap_top_features.py
   dependencies:
-  - pillow
-  - lightgbm
   - matplotlib
   - numpy
   - pandas
-  - shap
   - scikit-learn
 - id: sen_shap_importance_dependence
   name: SHAP特征重要性与依赖组合图
@@ -2090,14 +6622,11 @@ templates:
   - 空间栅格
   chart_type: shap_multi_panel_report
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_003/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_003/SHAP特征重要性与依赖组合图.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_003/sen_shap_importance_dependence.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - scipy
-  - shap
   - scikit-learn
 - id: sen_shap_importance_rose
   name: SHAP重要性玫瑰图
@@ -2122,15 +6651,13 @@ templates:
   - 空间地图
   chart_type: shap_rose_chart
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_004/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_004/SHAP重要性玫瑰图.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_004/sen_shap_importance_rose.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - shap
+  - scipy
   - scikit-learn
-  - xgboost
 - id: sen_gam_contour_heatmap
   name: GAM非线性影响等高线热力图
   category: sensitivity_robustness
@@ -2154,13 +6681,11 @@ templates:
   - 组成饼图
   chart_type: contour_heatmap_grid
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_005/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_005/GAM非线性影响等高线热力图.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_005/sen_gam_contour_heatmap.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - pygam
   - scikit-learn
 - id: sen_gam_partial_residual
   name: GAM偏依赖与残差分析图
@@ -2185,13 +6710,11 @@ templates:
   - 韦恩图
   chart_type: partial_dependence_grid
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_006/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_006/GAM偏依赖与残差分析图.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_006/sen_gam_partial_residual.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - pygam
   - scipy
   - scikit-learn
 - id: sen_shap_dependence_distribution_threshold
@@ -2217,15 +6740,11 @@ templates:
   - 空间移动窗口
   chart_type: shap_dependence_grid
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_007/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_007/SHAP依赖、分布与阈值效应图.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_007/sen_shap_dependence_distribution_threshold.py
   dependencies:
-  - pillow
-  - joblib
-  - lightgbm
   - matplotlib
   - numpy
   - pandas
-  - shap
   - scikit-learn
 - id: sen_shap_gam_feature_effects
   name: SHAP–GAM特征效应图
@@ -2250,17 +6769,12 @@ templates:
   - 空间栅格
   chart_type: shap_gam_effect_grid
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_008/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_008/SHAP–GAM特征效应图.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_008/sen_shap_gam_feature_effects.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - pygam
-  - scipy
-  - shap
   - scikit-learn
-  - xgboost
 - id: sen_shap_interaction_dependence
   name: SHAP重要性、依赖与交互效应图
   category: sensitivity_robustness
@@ -2284,16 +6798,12 @@ templates:
   - 组成占比
   chart_type: shap_interaction_scatter
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_009/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_009/SHAP重要性、依赖与交互效应图.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_009/sen_shap_interaction_dependence.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - shap
   - scikit-learn
-  - statsmodels
-  - xgboost
 - id: sen_shap_top_dependence_grid
   name: SHAP重要性与头部依赖图
   category: sensitivity_robustness
@@ -2317,16 +6827,12 @@ templates:
   - 时间双轴图
   chart_type: shap_dependence_grid
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_010/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_010/SHAP重要性与头部依赖图.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_010/sen_shap_top_dependence_grid.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - scipy
-  - shap
   - scikit-learn
-  - xgboost
 - id: sen_shap_interaction_network
   name: SHAP交互特征网络图
   category: sensitivity_robustness
@@ -2350,16 +6856,13 @@ templates:
   - ROC曲线
   chart_type: interaction_network
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_011/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_011/SHAP交互特征网络图.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_011/sen_shap_interaction_network.py
   dependencies:
-  - pillow
   - matplotlib
-  - networkx
   - numpy
   - pandas
-  - shap
+  - scipy
   - scikit-learn
-  - xgboost
 - id: sen_shap_interaction_matrix_heatmap
   name: SHAP交互作用矩阵热图
   category: sensitivity_robustness
@@ -2383,15 +6886,12 @@ templates:
   - 空间地图
   chart_type: interaction_matrix_heatmap
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_012/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_012/SHAP交互作用矩阵热图.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_012/sen_shap_interaction_matrix_heatmap.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - shap
   - scikit-learn
-  - xgboost
 - id: sen_shap_pdp_combo
   name: SHAP与PDP组合图
   category: sensitivity_robustness
@@ -2415,13 +6915,11 @@ templates:
   - 集合韦恩图
   chart_type: shap_pdp_report
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_013/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_013/SHAP与PDP组合图.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_013/sen_shap_pdp_combo.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - shap
   - scikit-learn
 - id: sen_multi_target_shap_polynomial_fit
   name: 多目标SHAP多项式拟合图
@@ -2446,18 +6944,12 @@ templates:
   - 分类ROC
   chart_type: shap_polynomial_fit
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_014/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_014/多目标SHAP多项式拟合图.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_014/sen_multi_target_shap_polynomial_fit.py
   dependencies:
-  - pillow
-  - catboost
-  - joblib
   - matplotlib
   - numpy
   - pandas
-  - seaborn
-  - shap
   - scikit-learn
-  - statsmodels
 - id: sen_2d_pdp_contour
   name: 2维PDP
   category: sensitivity_robustness
@@ -2481,15 +6973,485 @@ templates:
   - 空间栅格批处理
   chart_type: 2d_partial_dependence_contour
   preview: templates/10_SEN_sensitivity_robustness/10_SEN_015/assets/preview.png
-  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_015/2维PDP.py
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_015/sen_2d_pdp_contour.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
-  - shap
+  - scipy
   - scikit-learn
-  - xgboost
+- id: sen_tornado
+  name: 龙卷风敏感性图
+  category: sensitivity_robustness
+  description: 用龙卷风图展示各参数取高低值时模型输出的变化幅度。
+  keywords:
+  - 敏感性分析
+  - 龙卷风图
+  - 单因素
+  - 参数影响
+  - 决策模型
+  synonyms:
+  - 龙卷风图
+  - tornado图
+  - 单因素敏感性图
+  use_cases:
+  - 经济评价敏感性分析
+  - 识别关键参数
+  negative_keywords:
+  - 空间栅格
+  - 显著性矩阵
+  chart_type: tornado_chart
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_016/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_016/sen_tornado.py
+  dependencies:
+  - matplotlib
+  - pandas
+- id: sen_morris_screening
+  name: Morris 筛选散点图
+  category: sensitivity_robustness
+  description: 用 Morris 基本效应均值与标准差区分线性、非线性和交互影响的参数。
+  keywords:
+  - Morris
+  - 全局敏感性
+  - 基本效应
+  - 参数筛选
+  - 敏感性分析
+  synonyms:
+  - Morris图
+  - 参数筛选图
+  - 基本效应散点图
+  use_cases:
+  - 参数较多时快速筛选
+  - 高耗时模型的敏感性分析
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: morris_plot
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_017/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_017/sen_morris_screening.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: sen_sobol_indices
+  name: Sobol 一阶与总效应指数图
+  category: sensitivity_robustness
+  description: 用 Sobol 一阶与总效应指数及置信区间量化参数对方差的贡献。
+  keywords:
+  - Sobol
+  - 全局敏感性
+  - 方差分解
+  - 总效应指数
+  - 敏感性分析
+  synonyms:
+  - Sobol指数图
+  - 方差分解图
+  - 全局敏感性图
+  use_cases:
+  - 量化参数及其交互贡献
+  - 机理模型不确定性分析
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: sobol_bar_chart
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_018/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_018/sen_sobol_indices.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: sen_sobol_second_order
+  name: Sobol 二阶交互矩阵图
+  category: sensitivity_robustness
+  description: 用矩阵展示参数两两之间的 Sobol 二阶交互指数。
+  keywords:
+  - Sobol
+  - 二阶指数
+  - 参数交互
+  - 全局敏感性
+  - 敏感性分析
+  synonyms:
+  - 二阶敏感性图
+  - Sobol交互图
+  - 参数交互矩阵
+  use_cases:
+  - 识别参数协同作用
+  - 解释总效应与一阶效应差异
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: sobol_interaction_matrix
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_019/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_019/sen_sobol_second_order.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: sen_spider_plot
+  name: 蛛网敏感性曲线图
+  category: sensitivity_robustness
+  description: 用多条曲线展示各参数按比例变化时输出的相对变化。
+  keywords:
+  - 单因素敏感性
+  - 蛛网图
+  - 弹性
+  - 参数变化
+  - 敏感性分析
+  synonyms:
+  - 敏感性蛛网图
+  - spider plot
+  - 参数变动曲线
+  use_cases:
+  - 展示参数变化率与输出变化率关系
+  - 工程经济评价
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: spider_plot
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_020/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_020/sen_spider_plot.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: sen_oat_heatmap
+  name: 单因素变动热图 OAT
+  category: sensitivity_robustness
+  description: 用热图展示多个输出指标对各参数扰动的响应百分比。
+  keywords:
+  - OAT
+  - 多输出
+  - 参数扰动
+  - 敏感性系数
+  - 敏感性分析
+  synonyms:
+  - 参数扰动热图
+  - OAT敏感性图
+  - 多指标响应图
+  use_cases:
+  - 多输出模型参数敏感性汇总
+  - 模型校准前参数筛选
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: oat_heatmap
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_021/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_021/sen_oat_heatmap.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: sen_ice_curves
+  name: 个体条件期望曲线 ICE
+  category: sensitivity_robustness
+  description: 用居中的个体条件期望曲线揭示平均效应掩盖的异质性。
+  keywords:
+  - ICE
+  - 个体条件期望
+  - 异质效应
+  - 模型解释
+  - 敏感性分析
+  synonyms:
+  - ICE曲线图
+  - 个体效应曲线
+  - 居中ICE图
+  use_cases:
+  - 检验特征效应是否因样本而异
+  - 补充部分依赖图
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: ice_plot
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_022/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_022/sen_ice_curves.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+- id: sen_ale_curves
+  name: 一维累积局部效应图 ALE
+  category: sensitivity_robustness
+  description: 用 ALE 曲线展示特征相关情形下各特征的无偏主效应。
+  keywords:
+  - ALE
+  - 累积局部效应
+  - 特征相关
+  - 模型解释
+  - 敏感性分析
+  synonyms:
+  - ALE曲线图
+  - 累积局部效应图
+  - 一阶ALE图
+  use_cases:
+  - 特征高度相关时解释模型
+  - 替代部分依赖图
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: ale_plot
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_023/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_023/sen_ale_curves.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: sen_permutation_importance
+  name: 置换重要性箱线图
+  category: sensitivity_robustness
+  description: 用重复打乱特征后的性能下降分布评价特征重要性。
+  keywords:
+  - 置换重要性
+  - 特征重要性
+  - 稳健性
+  - 模型解释
+  - 敏感性分析
+  synonyms:
+  - 置换重要性图
+  - 打乱重要性图
+  - 特征重要性箱线图
+  use_cases:
+  - 模型无关的重要性评价
+  - 剔除无效特征
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: permutation_importance_chart
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_024/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_024/sen_permutation_importance.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: sen_monte_carlo_output
+  name: 蒙特卡洛输出不确定性图
+  category: sensitivity_robustness
+  description: 用蒙特卡洛模拟的输出分布、累积概率与参数贡献展示不确定性。
+  keywords:
+  - 蒙特卡洛
+  - 不确定性分析
+  - 概率分布
+  - 风险
+  - 敏感性分析
+  synonyms:
+  - 蒙特卡洛模拟图
+  - 输出不确定性图
+  - 风险概率图
+  use_cases:
+  - 评估方案失败概率
+  - 不确定性传播分析
+  negative_keywords:
+  - 空间栅格
+  - 分组比较
+  chart_type: monte_carlo_distribution
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_025/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_025/sen_monte_carlo_output.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: sen_robustness_band
+  name: 参数扰动稳健性带图
+  category: sensitivity_robustness
+  description: 展示参数随机扰动不同幅度时模型轨迹的包络带。
+  keywords:
+  - 稳健性分析
+  - 参数扰动
+  - 动态模型
+  - 不确定带
+  - 敏感性分析
+  synonyms:
+  - 稳健性带图
+  - 参数扰动曲线图
+  - 模型鲁棒性图
+  use_cases:
+  - 检验动态模型对参数误差的稳健性
+  - 竞赛论文稳健性分析
+  negative_keywords:
+  - 空间栅格
+  - 分组比较
+  chart_type: robustness_band
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_026/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_026/sen_robustness_band.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: sen_break_even_heatmap
+  name: 双参数盈亏平衡热图
+  category: sensitivity_robustness
+  description: 用二维情景热图与临界线展示两个参数联合变化时的结论翻转。
+  keywords:
+  - 双因素敏感性
+  - 盈亏平衡
+  - 情景分析
+  - 临界线
+  - 敏感性分析
+  synonyms:
+  - 双因素敏感性图
+  - 情景热图
+  - 盈亏平衡图
+  use_cases:
+  - 两个参数联合变化的决策分析
+  - 寻找方案翻转阈值
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: break_even_heatmap
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_027/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_027/sen_break_even_heatmap.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: sen_response_surface
+  name: 响应曲面图 RSM
+  category: sensitivity_robustness
+  description: 用三维曲面和投影等高线展示两因素二次响应模型。
+  keywords:
+  - 响应曲面
+  - RSM
+  - 二次模型
+  - 试验设计
+  - 三维曲面
+  synonyms:
+  - 响应曲面图
+  - RSM图
+  - 三维响应面图
+  use_cases:
+  - 工艺参数优化
+  - 展示二因素交互作用
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: response_surface_3d
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_028/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_028/sen_response_surface.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: sen_shap_force_comparison
+  name: 样本贡献对比图
+  category: sensitivity_robustness
+  description: 并排对比多个样本的特征贡献，解释预测差异来源。
+  keywords:
+  - 局部解释
+  - SHAP
+  - 样本对比
+  - 特征贡献
+  - 敏感性分析
+  synonyms:
+  - 样本贡献对比图
+  - 局部解释对比图
+  - 力图对比
+  use_cases:
+  - 解释两个样本预测为何不同
+  - 个案分析
+  negative_keywords:
+  - 空间栅格
+  - 时间趋势
+  chart_type: contribution_comparison
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_029/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_029/sen_shap_force_comparison.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scikit-learn
+- id: sen_leave_one_out
+  name: 逐一剔除稳健性图
+  category: sensitivity_robustness
+  description: 展示逐一剔除样本后估计系数的变化以识别强影响样本。
+  keywords:
+  - 留一法
+  - 稳健性检验
+  - 影响样本
+  - 回归系数
+  - 敏感性分析
+  synonyms:
+  - 留一法敏感性图
+  - jackknife图
+  - 逐一剔除图
+  use_cases:
+  - 检验结论是否依赖个别样本
+  - 元分析与回归稳健性
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: leave_one_out_chart
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_030/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_030/sen_leave_one_out.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: sen_sobol_convergence
+  name: 敏感性指数收敛图
+  category: sensitivity_robustness
+  description: 展示敏感性指数随样本量增加的收敛过程与置信带。
+  keywords:
+  - 收敛性
+  - 样本量
+  - Sobol
+  - 全局敏感性
+  - 敏感性分析
+  synonyms:
+  - 收敛曲线图
+  - 样本量敏感性图
+  - 指数收敛图
+  use_cases:
+  - 证明采样规模足够
+  - 确定模拟次数
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: convergence_chart
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_031/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_031/sen_sobol_convergence.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: sen_regional_cdf
+  name: 区域敏感性分布对比图 RSA
+  category: sensitivity_robustness
+  description: 对比行为样本与非行为样本的参数累积分布识别敏感参数。
+  keywords:
+  - 区域敏感性
+  - RSA
+  - GLUE
+  - 行为参数
+  - 参数识别
+  synonyms:
+  - 区域敏感性图
+  - RSA图
+  - 参数识别性图
+  use_cases:
+  - 水文模型参数识别
+  - 模型校准参数可辨识性
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: regional_sensitivity
+  preview: templates/10_SEN_sensitivity_robustness/10_SEN_032/assets/preview.png
+  code_path: templates/10_SEN_sensitivity_robustness/10_SEN_032/sen_regional_cdf.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
 - id: spa_pixelwise_standardized_regression
   name: 逐像元标准化与多元线性回归
   category: spatial_geographic
@@ -2514,13 +7476,12 @@ templates:
   - 组成比例图
   chart_type: geospatial_raster_analysis
   preview: templates/11_SPA_spatial_geographic/11_SPA_001/assets/preview.png
-  code_path: templates/11_SPA_spatial_geographic/11_SPA_001/逐像元标准化与多元线性回归.py
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_001/spa_pixelwise_standardized_regression.py
   dependencies:
-  - pillow
+  - matplotlib
   - numpy
-  - rasterio
-  - scikit-learn
-  - tqdm
+  - pandas
+  - scipy
 - id: spa_moving_window_partial_correlation
   name: 空间移动窗口偏相关栅格
   category: spatial_geographic
@@ -2544,15 +7505,12 @@ templates:
   - 三元图
   chart_type: geospatial_moving_window_analysis
   preview: templates/11_SPA_spatial_geographic/11_SPA_002/assets/preview.png
-  code_path: templates/11_SPA_spatial_geographic/11_SPA_002/空间移动窗口偏相关栅格.py
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_002/spa_moving_window_partial_correlation.py
   dependencies:
-  - pillow
-  - joblib
+  - matplotlib
   - numpy
-  - GDAL
   - pandas
-  - pingouin
-  - tqdm
+  - scipy
 - id: spa_moving_window_rf_shap_drivers
   name: 空间移动窗口随机森林与SHAP驱动因子分析
   category: spatial_geographic
@@ -2577,15 +7535,13 @@ templates:
   - 集合韦恩图
   chart_type: geospatial_ml_shap_analysis
   preview: templates/11_SPA_spatial_geographic/11_SPA_003/assets/preview.png
-  code_path: templates/11_SPA_spatial_geographic/11_SPA_003/空间移动窗口随机森林与SHAP驱动因子分析.py
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_003/spa_moving_window_rf_shap_drivers.py
   dependencies:
-  - pillow
+  - matplotlib
   - numpy
   - pandas
-  - rasterio
-  - shap
+  - scipy
   - scikit-learn
-  - tqdm
 - id: spa_xgboost_geoshapley
   name: XGBoost与GeoShapley解释图
   category: spatial_geographic
@@ -2610,16 +7566,346 @@ templates:
   - 占比饼图
   chart_type: geoshapley_explanation_plot
   preview: templates/11_SPA_spatial_geographic/11_SPA_004/assets/preview.png
-  code_path: templates/11_SPA_spatial_geographic/11_SPA_004/XGBoost与GeoShapley解释图.py
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_004/spa_xgboost_geoshapley.py
   dependencies:
-  - pillow
-  - geoshapley
   - matplotlib
   - numpy
   - pandas
-  - shap
+  - scipy
   - scikit-learn
   - xgboost
+- id: spa_kriging_map
+  name: 克里金插值与方差图
+  category: spatial_geographic
+  description: 用普通克里金给出空间插值面及其预测标准差。
+  keywords:
+  - 克里金
+  - 空间插值
+  - 预测方差
+  - 变差函数
+  - 空间分析
+  synonyms:
+  - 克里金插值图
+  - Kriging图
+  - 空间插值图
+  use_cases:
+  - 由站点数据生成空间分布
+  - 评价插值不确定性
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: kriging_map
+  preview: templates/11_SPA_spatial_geographic/11_SPA_005/assets/preview.png
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_005/spa_kriging_map.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: spa_variogram
+  name: 变差函数拟合图
+  category: spatial_geographic
+  description: 用经验变差函数散点与理论模型曲线描述空间自相关尺度。
+  keywords:
+  - 变差函数
+  - 半变异函数
+  - 块金效应
+  - 变程
+  - 空间分析
+  synonyms:
+  - 半变异函数图
+  - variogram图
+  - 变异函数图
+  use_cases:
+  - 确定克里金参数
+  - 分析空间自相关范围
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: variogram_plot
+  preview: templates/11_SPA_spatial_geographic/11_SPA_006/assets/preview.png
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_006/spa_variogram.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: spa_moran_scatter
+  name: Moran 散点图
+  category: spatial_geographic
+  description: 用 Moran 散点图与置换检验评价全局空间自相关。
+  keywords:
+  - Moran指数
+  - 空间自相关
+  - 空间滞后
+  - 置换检验
+  - 空间分析
+  synonyms:
+  - 莫兰散点图
+  - Moran's I图
+  - 空间自相关图
+  use_cases:
+  - 检验空间集聚
+  - 空间计量模型前的诊断
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: moran_scatter
+  preview: templates/11_SPA_spatial_geographic/11_SPA_007/assets/preview.png
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_007/spa_moran_scatter.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: spa_lisa_cluster_map
+  name: LISA 局部聚类地图
+  category: spatial_geographic
+  description: 用局部 Moran 指数识别高高、低低聚集区和空间异常区。
+  keywords:
+  - LISA
+  - 局部Moran
+  - 空间聚类
+  - 热点分析
+  - 空间分析
+  synonyms:
+  - LISA聚类图
+  - 局部莫兰图
+  - 冷热点地图
+  use_cases:
+  - 识别冷热点区域
+  - 疾病或犯罪集聚分析
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: lisa_map
+  preview: templates/11_SPA_spatial_geographic/11_SPA_008/assets/preview.png
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_008/spa_lisa_cluster_map.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: spa_hexbin_density
+  name: 六边形密度地图
+  category: spatial_geographic
+  description: 用六边形分箱展示大量空间点的密度与核心区域。
+  keywords:
+  - 六边形分箱
+  - 点密度
+  - 空间分布
+  - 热点
+  - 空间分析
+  synonyms:
+  - 六边形地图
+  - 蜂窝密度图
+  - hexbin图
+  use_cases:
+  - 展示出行或事件点的空间密度
+  - 避免散点重叠
+  negative_keywords:
+  - 时间趋势
+  - 显著性矩阵
+  chart_type: hexbin_map
+  preview: templates/11_SPA_spatial_geographic/11_SPA_009/assets/preview.png
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_009/spa_hexbin_density.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: spa_proportional_bubble_map
+  name: 比例气泡地图
+  category: spatial_geographic
+  description: 用气泡面积与颜色在空间位置上展示城市规模及增长率。
+  keywords:
+  - 气泡地图
+  - 空间分布
+  - 城市规模
+  - 增长率
+  - 空间分析
+  synonyms:
+  - 比例符号地图
+  - 气泡分布图
+  - 城市气泡图
+  use_cases:
+  - 展示城市或站点的规模差异
+  - 选址基础数据展示
+  negative_keywords:
+  - 时间趋势
+  - 显著性矩阵
+  chart_type: bubble_map
+  preview: templates/11_SPA_spatial_geographic/11_SPA_010/assets/preview.png
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_010/spa_proportional_bubble_map.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: spa_terrain_profile
+  name: 地形等高线与剖面图
+  category: spatial_geographic
+  description: 用晕渲地形、等高线与剖面线展示高程及坡度变化。
+  keywords:
+  - 地形图
+  - 等高线
+  - 高程剖面
+  - 晕渲
+  - 空间分析
+  synonyms:
+  - 等高线地形图
+  - DEM图
+  - 高程剖面图
+  use_cases:
+  - 展示研究区地形
+  - 路径规划剖面分析
+  negative_keywords:
+  - 时间趋势
+  - 占比
+  chart_type: terrain_contour
+  preview: templates/11_SPA_spatial_geographic/11_SPA_011/assets/preview.png
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_011/spa_terrain_profile.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: spa_od_flow_map
+  name: OD 流向地图
+  category: spatial_geographic
+  description: 用弧线宽度和方向展示起讫点之间的流量。
+  keywords:
+  - OD流
+  - 迁徙
+  - 物流
+  - 流向
+  - 空间分析
+  synonyms:
+  - OD流向图
+  - 迁徙图
+  - 空间流动图
+  use_cases:
+  - 展示人口迁移或货运流向
+  - 交通需求分析
+  negative_keywords:
+  - 时间趋势
+  - 显著性矩阵
+  chart_type: flow_map
+  preview: templates/11_SPA_spatial_geographic/11_SPA_012/assets/preview.png
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_012/spa_od_flow_map.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: spa_wind_vector_field
+  name: 风场矢量图
+  category: spatial_geographic
+  description: 用流线、箭头和风速底色展示矢量场空间结构。
+  keywords:
+  - 风场
+  - 矢量场
+  - 流线
+  - 箭头图
+  - 空间分析
+  synonyms:
+  - 风矢量图
+  - 流场图
+  - 流线图
+  use_cases:
+  - 展示风场或洋流
+  - 水动力与气象模拟结果
+  negative_keywords:
+  - 占比
+  - 显著性矩阵
+  chart_type: vector_field_map
+  preview: templates/11_SPA_spatial_geographic/11_SPA_013/assets/preview.png
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_013/spa_wind_vector_field.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: spa_tile_grid_choropleth
+  name: 瓦片网格分级统计图
+  category: spatial_geographic
+  description: 用等面积方格代表行政单元展示分级数值与趋势。
+  keywords:
+  - 瓦片地图
+  - 分级设色
+  - 行政区
+  - 迷你折线
+  - 空间分析
+  synonyms:
+  - 瓦片网格地图
+  - 方格地图
+  - 等面积统计地图
+  use_cases:
+  - 比较各省份指标
+  - 避免面积造成的视觉偏差
+  negative_keywords:
+  - 显著性矩阵
+  - 占比
+  chart_type: tile_grid_map
+  preview: templates/11_SPA_spatial_geographic/11_SPA_014/assets/preview.png
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_014/spa_tile_grid_choropleth.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: spa_zonal_profile
+  name: 纬向均值剖面图
+  category: spatial_geographic
+  description: 将栅格地图与纬向、经向均值剖面联合展示空间梯度。
+  keywords:
+  - 纬向均值
+  - 空间梯度
+  - 栅格数据
+  - 剖面
+  - 空间分析
+  synonyms:
+  - 纬度剖面图
+  - 纬向分布图
+  - 经纬向均值图
+  use_cases:
+  - 展示全球或区域变量的纬向格局
+  - 比较两期空间变化
+  negative_keywords:
+  - 占比
+  - 显著性矩阵
+  chart_type: zonal_profile
+  preview: templates/11_SPA_spatial_geographic/11_SPA_015/assets/preview.png
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_015/spa_zonal_profile.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: spa_voronoi_service_area
+  name: 泰森多边形服务区图
+  category: spatial_geographic
+  description: 用泰森多边形划分设施服务范围并展示需求负荷。
+  keywords:
+  - 泰森多边形
+  - Voronoi
+  - 服务范围
+  - 设施选址
+  - 空间分析
+  synonyms:
+  - 泰森多边形图
+  - 服务区划分图
+  - Voronoi图
+  use_cases:
+  - 设施服务范围划分
+  - 评估设施负荷与可达性
+  negative_keywords:
+  - 时间趋势
+  - 显著性矩阵
+  chart_type: voronoi_map
+  preview: templates/11_SPA_spatial_geographic/11_SPA_016/assets/preview.png
+  code_path: templates/11_SPA_spatial_geographic/11_SPA_016/spa_voronoi_service_area.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
 - id: trd_dual_axis_bar_line
   name: 双Y轴柱状折线时间序列图
   category: trend_time_series
@@ -2643,11 +7929,11 @@ templates:
   - SHAP解释
   chart_type: dual_axis_bar_line_chart
   preview: templates/12_TRD_trend_time_series/12_TRD_001/assets/preview.png
-  code_path: templates/12_TRD_trend_time_series/12_TRD_001/双Y轴柱状折线时间序列图.py
+  code_path: templates/12_TRD_trend_time_series/12_TRD_001/trd_dual_axis_bar_line.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
+  - pandas
 - id: trd_lag_correlation_analysis
   name: 滞后相关性分析图
   category: trend_time_series
@@ -2671,12 +7957,12 @@ templates:
   - 组成占比
   chart_type: lag_correlation_line_chart
   preview: templates/12_TRD_trend_time_series/12_TRD_002/assets/preview.png
-  code_path: templates/12_TRD_trend_time_series/12_TRD_002/滞后相关性分析图.py
+  code_path: templates/12_TRD_trend_time_series/12_TRD_002/trd_lag_correlation_analysis.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
   - pandas
+  - scipy
 - id: trd_smoothed_trend_curves
   name: 平滑趋势曲线
   category: trend_time_series
@@ -2700,11 +7986,11 @@ templates:
   - 模型ROC
   chart_type: smoothed_line_chart_grid
   preview: templates/12_TRD_trend_time_series/12_TRD_003/assets/preview.png
-  code_path: templates/12_TRD_trend_time_series/12_TRD_003/平滑趋势曲线.py
+  code_path: templates/12_TRD_trend_time_series/12_TRD_003/trd_smoothed_trend_curves.py
   dependencies:
-  - pillow
   - matplotlib
   - numpy
+  - pandas
   - scipy
 - id: trd_composite_line_bar_dual_axis
   name: 折线图、条形图和双Y轴的复合时间序列图
@@ -2730,9 +8016,396 @@ templates:
   - 空间移动窗口
   chart_type: composite_time_series_chart
   preview: templates/12_TRD_trend_time_series/12_TRD_004/assets/preview.png
-  code_path: templates/12_TRD_trend_time_series/12_TRD_004/折线图、条形图和双Y轴的复合时间序列图.py
+  code_path: templates/12_TRD_trend_time_series/12_TRD_004/trd_composite_line_bar_dual_axis.py
   dependencies:
-  - pillow
   - matplotlib
+  - numpy
   - pandas
   - scipy
+- id: trd_calendar_heatmap
+  name: 日历热图
+  category: trend_time_series
+  description: 按周与星期排布的日历热图展示日尺度数据的全年变化。
+  keywords:
+  - 日历热图
+  - 日尺度数据
+  - 季节性
+  - 时间序列
+  - 空气质量
+  synonyms:
+  - 日历图
+  - 全年热力日历
+  - calendar heatmap
+  use_cases:
+  - 展示全年空气质量或用电量
+  - 发现周内与季节规律
+  negative_keywords:
+  - 空间栅格
+  - 相关矩阵
+  chart_type: calendar_heatmap
+  preview: templates/12_TRD_trend_time_series/12_TRD_005/assets/preview.png
+  code_path: templates/12_TRD_trend_time_series/12_TRD_005/trd_calendar_heatmap.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: trd_seasonal_subseries
+  name: 季节子序列图
+  category: trend_time_series
+  description: 按月份拆分时间序列，展示各月均值与年际变化趋势。
+  keywords:
+  - 季节性
+  - 子序列
+  - 月度数据
+  - 年际变化
+  - 时间序列
+  synonyms:
+  - 季节子序列图
+  - 月度循环图
+  - cycle plot
+  use_cases:
+  - 分析各月长期变化
+  - 识别季节模式改变
+  negative_keywords:
+  - 空间栅格
+  - 相关矩阵
+  chart_type: seasonal_subseries
+  preview: templates/12_TRD_trend_time_series/12_TRD_006/assets/preview.png
+  code_path: templates/12_TRD_trend_time_series/12_TRD_006/trd_seasonal_subseries.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: trd_stl_decomposition
+  name: 时间序列分解图
+  category: trend_time_series
+  description: 将时间序列分解为趋势、季节与残差并标注异常。
+  keywords:
+  - 时间序列分解
+  - 趋势
+  - 季节性
+  - 残差
+  - STL
+  synonyms:
+  - 时序分解图
+  - STL分解图
+  - 趋势季节分解图
+  use_cases:
+  - 分离趋势和季节成分
+  - 预测建模前的数据分析
+  negative_keywords:
+  - 空间栅格
+  - 相关矩阵
+  chart_type: decomposition_chart
+  preview: templates/12_TRD_trend_time_series/12_TRD_007/assets/preview.png
+  code_path: templates/12_TRD_trend_time_series/12_TRD_007/trd_stl_decomposition.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: trd_acf_pacf
+  name: 自相关与偏自相关图
+  category: trend_time_series
+  description: 展示时间序列的 ACF 与 PACF 及显著性界限以确定模型阶数。
+  keywords:
+  - 自相关
+  - 偏自相关
+  - ARIMA
+  - 阶数识别
+  - 时间序列
+  synonyms:
+  - ACF图
+  - PACF图
+  - 自相关图
+  use_cases:
+  - ARIMA 模型定阶
+  - 检验序列平稳性与残差白噪声
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: acf_pacf_plot
+  preview: templates/12_TRD_trend_time_series/12_TRD_008/assets/preview.png
+  code_path: templates/12_TRD_trend_time_series/12_TRD_008/trd_acf_pacf.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: trd_stream_graph
+  name: 主题河流图
+  category: trend_time_series
+  description: 用中心对称的流动面积展示多类别构成随时间的消长。
+  keywords:
+  - 河流图
+  - 主题演化
+  - 构成变化
+  - 堆叠面积
+  - 时间序列
+  synonyms:
+  - 主题河流图
+  - streamgraph
+  - 流图
+  use_cases:
+  - 展示研究热点演化
+  - 类别构成随时间变化
+  negative_keywords:
+  - 空间栅格
+  - 相关矩阵
+  chart_type: stream_graph
+  preview: templates/12_TRD_trend_time_series/12_TRD_009/assets/preview.png
+  code_path: templates/12_TRD_trend_time_series/12_TRD_009/trd_stream_graph.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: trd_horizon_chart
+  name: 地平线图
+  category: trend_time_series
+  description: 用折叠着色的地平线图在有限高度内比较多条时间序列。
+  keywords:
+  - 地平线图
+  - 多序列比较
+  - 异常值
+  - 时间序列
+  - 紧凑可视化
+  synonyms:
+  - 地平线图
+  - horizon图
+  - 折叠面积图
+  use_cases:
+  - 同时比较多站点长序列
+  - 监测数据概览
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: horizon_chart
+  preview: templates/12_TRD_trend_time_series/12_TRD_010/assets/preview.png
+  code_path: templates/12_TRD_trend_time_series/12_TRD_010/trd_horizon_chart.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: trd_anomaly_detection
+  name: 时序异常检测图
+  category: trend_time_series
+  description: 用稳健控制带标记时间序列中的异常点并展示偏离得分。
+  keywords:
+  - 异常检测
+  - 控制图
+  - 稳健统计
+  - 残差得分
+  - 时间序列
+  synonyms:
+  - 异常检测图
+  - 离群点时序图
+  - 异常标记图
+  use_cases:
+  - 传感器或流量异常识别
+  - 数据清洗说明
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: anomaly_chart
+  preview: templates/12_TRD_trend_time_series/12_TRD_011/assets/preview.png
+  code_path: templates/12_TRD_trend_time_series/12_TRD_011/trd_anomaly_detection.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: trd_changepoint
+  name: 突变点检测图
+  category: trend_time_series
+  description: 用最优分段检测时间序列均值突变并标注各阶段水平。
+  keywords:
+  - 突变点
+  - 分段
+  - 结构断点
+  - 均值变化
+  - 时间序列
+  synonyms:
+  - 变点检测图
+  - 突变检验图
+  - 结构断点图
+  use_cases:
+  - 识别气候或政策突变年份
+  - 分阶段分析
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: changepoint_chart
+  preview: templates/12_TRD_trend_time_series/12_TRD_012/assets/preview.png
+  code_path: templates/12_TRD_trend_time_series/12_TRD_012/trd_changepoint.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: trd_stacked_area
+  name: 堆叠面积构成图
+  category: trend_time_series
+  description: 用总量与占比双面板堆叠面积图展示构成随时间的变化。
+  keywords:
+  - 堆叠面积
+  - 能源结构
+  - 构成变化
+  - 占比
+  - 时间序列
+  synonyms:
+  - 堆叠面积图
+  - 面积构成图
+  - 百分比面积图
+  use_cases:
+  - 展示能源或产业结构变迁
+  - 总量与份额同时呈现
+  negative_keywords:
+  - 空间栅格
+  - 相关矩阵
+  chart_type: stacked_area_chart
+  preview: templates/12_TRD_trend_time_series/12_TRD_013/assets/preview.png
+  code_path: templates/12_TRD_trend_time_series/12_TRD_013/trd_stacked_area.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+- id: trd_spiral_timeline
+  name: 螺旋时间序列图
+  category: trend_time_series
+  description: 将长序列沿年度螺旋展开，突出周期性与长期漂移。
+  keywords:
+  - 螺旋图
+  - 周期性
+  - 气候变暖
+  - 极坐标
+  - 时间序列
+  synonyms:
+  - 螺旋时间图
+  - 气候螺旋图
+  - spiral plot
+  use_cases:
+  - 展示气温长期变暖与季节循环
+  - 强周期数据可视化
+  negative_keywords:
+  - 空间栅格
+  - 相关矩阵
+  chart_type: spiral_chart
+  preview: templates/12_TRD_trend_time_series/12_TRD_014/assets/preview.png
+  code_path: templates/12_TRD_trend_time_series/12_TRD_014/trd_spiral_timeline.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: trd_phase_portrait
+  name: 微分方程相图
+  category: trend_time_series
+  description: 用向量场、零增长线和轨线展示动力系统的演化与平衡点。
+  keywords:
+  - 相图
+  - 微分方程
+  - 平衡点
+  - 零增长线
+  - 动力系统
+  synonyms:
+  - 相平面图
+  - 相轨线图
+  - 动力系统相图
+  use_cases:
+  - 种群竞争或捕食模型分析
+  - 平衡点稳定性判断
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: phase_portrait
+  preview: templates/12_TRD_trend_time_series/12_TRD_015/assets/preview.png
+  code_path: templates/12_TRD_trend_time_series/12_TRD_015/trd_phase_portrait.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: trd_epidemic_sir
+  name: 传染病 SEIR 模型曲线图
+  category: trend_time_series
+  description: 展示 SEIR 模型各人群变化、峰值及干预措施的削峰效果。
+  keywords:
+  - SEIR
+  - 传染病模型
+  - 微分方程
+  - 干预效果
+  - 时间演化
+  synonyms:
+  - SIR曲线图
+  - 疫情模型图
+  - 仓室模型图
+  use_cases:
+  - 传染病建模结果展示
+  - 比较防控措施效果
+  negative_keywords:
+  - 空间栅格
+  - 相关矩阵
+  chart_type: epidemic_curve
+  preview: templates/12_TRD_trend_time_series/12_TRD_016/assets/preview.png
+  code_path: templates/12_TRD_trend_time_series/12_TRD_016/trd_epidemic_sir.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: trd_wavelet_power
+  name: 小波功率谱图
+  category: trend_time_series
+  description: 用 Morlet 小波功率谱展示周期成分随时间的变化。
+  keywords:
+  - 小波分析
+  - 功率谱
+  - 周期识别
+  - 非平稳
+  - 时间序列
+  synonyms:
+  - 小波功率谱图
+  - 小波分析图
+  - 时频图
+  use_cases:
+  - 识别水文气候序列多尺度周期
+  - 非平稳信号分析
+  negative_keywords:
+  - 空间栅格
+  - 占比
+  chart_type: wavelet_power_spectrum
+  preview: templates/12_TRD_trend_time_series/12_TRD_017/assets/preview.png
+  code_path: templates/12_TRD_trend_time_series/12_TRD_017/trd_wavelet_power.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+- id: trd_polar_seasonal
+  name: 极坐标季节变化图
+  category: trend_time_series
+  description: 用极坐标曲线叠加多年季节循环，突出最近年份的偏离。
+  keywords:
+  - 极坐标
+  - 季节循环
+  - 年际对比
+  - 海冰
+  - 时间序列
+  synonyms:
+  - 极坐标季节图
+  - 环形季节图
+  - 年度循环图
+  use_cases:
+  - 展示海冰或气温年循环变化
+  - 多年同期对比
+  negative_keywords:
+  - 空间栅格
+  - 相关矩阵
+  chart_type: polar_seasonal_chart
+  preview: templates/12_TRD_trend_time_series/12_TRD_018/assets/preview.png
+  code_path: templates/12_TRD_trend_time_series/12_TRD_018/trd_polar_seasonal.py
+  dependencies:
+  - matplotlib
+  - numpy
+  - pandas

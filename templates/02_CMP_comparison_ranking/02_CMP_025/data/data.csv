@@ -1,0 +1,13 @@
+group,item,value
+Energy,Coal,34
+Energy,Oil,21
+Energy,Gas,13
+Energy,Wind,9
+Transport,Road,26
+Transport,Rail,8
+Transport,Air,7
+Industry,Steel,18
+Industry,Cement,14
+Industry,Glass,4
+Buildings,Heating,11
+Buildings,Cooling,7

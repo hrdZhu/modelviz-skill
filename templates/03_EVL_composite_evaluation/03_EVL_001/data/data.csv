@@ -1,0 +1,65 @@
+block,metric,model,score
+Classification,Accuracy,Logit,0.722
+Classification,Accuracy,KNN,0.709
+Classification,Accuracy,SVM,0.792
+Classification,Accuracy,Tree,0.654
+Classification,Accuracy,Forest,0.882
+Classification,Accuracy,Boosting,0.896
+Classification,Accuracy,MLP,0.811
+Classification,Accuracy,Stack,0.92
+Classification,F1,Logit,0.683
+Classification,F1,KNN,0.65
+Classification,F1,SVM,0.741
+Classification,F1,Tree,0.679
+Classification,F1,Forest,0.784
+Classification,F1,Boosting,0.834
+Classification,F1,MLP,0.773
+Classification,F1,Stack,0.881
+Classification,AUC,Logit,0.631
+Classification,AUC,KNN,0.59
+Classification,AUC,SVM,0.673
+Classification,AUC,Tree,0.611
+Classification,AUC,Forest,0.77
+Classification,AUC,Boosting,0.79
+Classification,AUC,MLP,0.795
+Classification,AUC,Stack,0.855
+Regression,R2,Logit,0.615
+Regression,R2,KNN,0.614
+Regression,R2,SVM,0.774
+Regression,R2,Tree,0.685
+Regression,R2,Forest,0.857
+Regression,R2,Boosting,0.888
+Regression,R2,MLP,0.904
+Regression,R2,Stack,0.861
+Regression,1-RMSE,Logit,0.657
+Regression,1-RMSE,KNN,0.711
+Regression,1-RMSE,SVM,0.763
+Regression,1-RMSE,Tree,0.683
+Regression,1-RMSE,Forest,0.792
+Regression,1-RMSE,Boosting,0.782
+Regression,1-RMSE,MLP,0.796
+Regression,1-RMSE,Stack,0.864
+Regression,1-MAE,Logit,0.587
+Regression,1-MAE,KNN,0.576
+Regression,1-MAE,SVM,0.697
+Regression,1-MAE,Tree,0.587
+Regression,1-MAE,Forest,0.767
+Regression,1-MAE,Boosting,0.803
+Regression,1-MAE,MLP,0.751
+Regression,1-MAE,Stack,0.802
+Shapley share,Top 3,Logit,0.731
+Shapley share,Top 3,KNN,0.711
+Shapley share,Top 3,SVM,0.791
+Shapley share,Top 3,Tree,0.671
+Shapley share,Top 3,Forest,0.876
+Shapley share,Top 3,Boosting,0.862
+Shapley share,Top 3,MLP,0.861
+Shapley share,Top 3,Stack,0.862
+Shapley share,Top 5,Logit,0.702
+Shapley share,Top 5,KNN,0.639
+Shapley share,Top 5,SVM,0.696
+Shapley share,Top 5,Tree,0.649
+Shapley share,Top 5,Forest,0.812
+Shapley share,Top 5,Boosting,0.85
+Shapley share,Top 5,MLP,0.756
+Shapley share,Top 5,Stack,0.821

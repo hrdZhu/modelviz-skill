@@ -1,0 +1,5 @@
+name,a,b,limit
+Machine,2,1,100.0
+Labour,1,2,90.0
+Material,3,2,165.0
+Objective,40,50,

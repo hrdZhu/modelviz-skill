@@ -1,0 +1,37 @@
+zone,factor,effect,se
+Humid,Rain,0.646,0.092
+Humid,Heat,-0.458,0.084
+Humid,Wind,0.132,0.109
+Humid,Soil N,0.404,0.082
+Humid,Soil P,0.339,0.106
+Humid,pH,-0.043,0.086
+Humid,Clay,0.054,0.107
+Humid,Slope,-0.286,0.105
+Humid,Roads,-0.204,0.107
+Humid,Farmland,0.238,0.087
+Humid,Grazing,-0.432,0.1
+Humid,Income,0.206,0.111
+Semi-arid,Rain,0.478,0.117
+Semi-arid,Heat,-0.112,0.108
+Semi-arid,Wind,-0.362,0.084
+Semi-arid,Soil N,0.568,0.115
+Semi-arid,Soil P,0.451,0.114
+Semi-arid,pH,-0.151,0.096
+Semi-arid,Clay,0.076,0.104
+Semi-arid,Slope,-0.508,0.098
+Semi-arid,Roads,-0.246,0.105
+Semi-arid,Farmland,0.113,0.1
+Semi-arid,Grazing,-0.629,0.094
+Semi-arid,Income,0.127,0.089
+Arid,Rain,0.358,0.082
+Arid,Heat,-0.255,0.098
+Arid,Wind,-0.098,0.113
+Arid,Soil N,0.462,0.119
+Arid,Soil P,0.632,0.111
+Arid,pH,-0.219,0.088
+Arid,Clay,0.191,0.087
+Arid,Slope,-0.375,0.081
+Arid,Roads,-0.189,0.084
+Arid,Farmland,0.006,0.1
+Arid,Grazing,-0.382,0.1
+Arid,Income,0.371,0.11

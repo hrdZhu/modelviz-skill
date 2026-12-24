@@ -1,0 +1,6 @@
+parameter,value
+growth,0.9
+capacity,100.0
+predation,0.05
+conversion,0.5
+mortality,0.45

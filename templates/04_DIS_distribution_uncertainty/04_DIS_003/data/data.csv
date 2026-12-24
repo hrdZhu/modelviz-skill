@@ -1,0 +1,901 @@
+panel,week,value
+Drug A,0,46.94
+Drug A,0,31.31
+Drug A,0,41.42
+Drug A,0,38.07
+Drug A,0,38.46
+Drug A,0,39.27
+Drug A,0,33.13
+Drug A,0,39.21
+Drug A,0,37.06
+Drug A,0,51.3
+Drug A,0,40.77
+Drug A,0,38.8
+Drug A,0,39.04
+Drug A,0,37.73
+Drug A,0,36.41
+Drug A,0,38.67
+Drug A,0,41.64
+Drug A,0,39.19
+Drug A,0,43.26
+Drug A,0,39.32
+Drug A,0,40.08
+Drug A,0,45.26
+Drug A,0,41.85
+Drug A,0,38.28
+Drug A,0,39.38
+Drug A,0,41.84
+Drug A,0,46.58
+Drug A,0,39.08
+Drug A,0,39.17
+Drug A,0,43.41
+Drug A,0,36.99
+Drug A,0,39.01
+Drug A,0,43.0
+Drug A,0,41.97
+Drug A,0,40.31
+Drug A,0,42.28
+Drug A,0,30.38
+Drug A,0,43.47
+Drug A,0,36.74
+Drug A,0,34.33
+Drug A,0,40.94
+Drug A,0,42.38
+Drug A,0,38.49
+Drug A,0,36.34
+Drug A,0,40.09
+Drug A,0,39.82
+Drug A,0,44.78
+Drug A,0,42.54
+Drug A,0,40.66
+Drug A,0,43.78
+Drug A,0,39.3
+Drug A,0,36.85
+Drug A,0,41.99
+Drug A,0,41.98
+Drug A,0,39.27
+Drug A,0,37.34
+Drug A,0,40.78
+Drug A,0,31.52
+Drug A,0,42.35
+Drug A,0,41.67
+Drug A,2,33.86
+Drug A,2,39.64
+Drug A,2,36.16
+Drug A,2,42.01
+Drug A,2,32.52
+Drug A,2,36.32
+Drug A,2,41.85
+Drug A,2,43.36
+Drug A,2,32.1
+Drug A,2,37.74
+Drug A,2,40.55
+Drug A,2,37.36
+Drug A,2,44.84
+Drug A,2,35.38
+Drug A,2,40.64
+Drug A,2,35.87
+Drug A,2,44.21
+Drug A,2,39.36
+Drug A,2,38.17
+Drug A,2,33.59
+Drug A,2,45.15
+Drug A,2,41.99
+Drug A,2,42.0
+Drug A,2,43.3
+Drug A,2,40.62
+Drug A,2,37.26
+Drug A,2,36.71
+Drug A,2,36.71
+Drug A,2,44.09
+Drug A,2,34.47
+Drug A,2,37.41
+Drug A,2,38.34
+Drug A,2,40.2
+Drug A,2,41.39
+Drug A,2,35.19
+Drug A,2,33.55
+Drug A,2,39.42
+Drug A,2,43.56
+Drug A,2,42.01
+Drug A,2,40.17
+Drug A,2,38.35
+Drug A,2,40.43
+Drug A,2,38.61
+Drug A,2,42.21
+Drug A,2,36.73
+Drug A,2,39.89
+Drug A,2,39.06
+Drug A,2,41.28
+Drug A,2,40.2
+Drug A,2,48.1
+Drug A,2,44.53
+Drug A,2,44.52
+Drug A,2,32.5
+Drug A,2,38.28
+Drug A,2,37.36
+Drug A,2,41.24
+Drug A,2,31.68
+Drug A,2,43.43
+Drug A,2,43.06
+Drug A,2,35.01
+Drug A,4,33.99
+Drug A,4,34.59
+Drug A,4,37.47
+Drug A,4,39.5
+Drug A,4,44.28
+Drug A,4,36.65
+Drug A,4,39.93
+Drug A,4,37.85
+Drug A,4,43.3
+Drug A,4,39.84
+Drug A,4,41.97
+Drug A,4,33.65
+Drug A,4,36.66
+Drug A,4,34.55
+Drug A,4,42.44
+Drug A,4,39.55
+Drug A,4,36.28
+Drug A,4,35.78
+Drug A,4,38.97
+Drug A,4,34.93
+Drug A,4,34.15
+Drug A,4,38.95
+Drug A,4,45.69
+Drug A,4,36.48
+Drug A,4,35.43
+Drug A,4,33.34
+Drug A,4,32.78
+Drug A,4,39.1
+Drug A,4,40.21
+Drug A,4,37.35
+Drug A,4,38.45
+Drug A,4,37.71
+Drug A,4,37.79
+Drug A,4,32.13
+Drug A,4,35.76
+Drug A,4,37.7
+Drug A,4,34.66
+Drug A,4,35.7
+Drug A,4,34.53
+Drug A,4,36.18
+Drug A,4,40.22
+Drug A,4,35.94
+Drug A,4,36.8
+Drug A,4,40.09
+Drug A,4,39.51
+Drug A,4,43.08
+Drug A,4,30.21
+Drug A,4,40.23
+Drug A,4,35.68
+Drug A,4,37.78
+Drug A,4,40.17
+Drug A,4,41.0
+Drug A,4,40.85
+Drug A,4,37.85
+Drug A,4,42.79
+Drug A,4,36.36
+Drug A,4,36.84
+Drug A,4,40.04
+Drug A,4,35.44
+Drug A,4,44.67
+Drug A,8,32.95
+Drug A,8,36.88
+Drug A,8,29.4
+Drug A,8,28.18
+Drug A,8,30.05
+Drug A,8,31.98
+Drug A,8,27.49
+Drug A,8,30.78
+Drug A,8,29.43
+Drug A,8,34.98
+Drug A,8,27.23
+Drug A,8,33.04
+Drug A,8,27.3
+Drug A,8,26.22
+Drug A,8,27.07
+Drug A,8,25.44
+Drug A,8,29.98
+Drug A,8,32.99
+Drug A,8,30.05
+Drug A,8,31.61
+Drug A,8,35.04
+Drug A,8,30.4
+Drug A,8,30.15
+Drug A,8,28.55
+Drug A,8,24.02
+Drug A,8,32.07
+Drug A,8,23.51
+Drug A,8,31.71
+Drug A,8,29.44
+Drug A,8,33.32
+Drug A,8,29.26
+Drug A,8,26.69
+Drug A,8,30.7
+Drug A,8,27.58
+Drug A,8,28.87
+Drug A,8,29.63
+Drug A,8,29.03
+Drug A,8,28.84
+Drug A,8,26.66
+Drug A,8,28.84
+Drug A,8,22.22
+Drug A,8,28.95
+Drug A,8,25.41
+Drug A,8,33.3
+Drug A,8,33.8
+Drug A,8,22.85
+Drug A,8,29.98
+Drug A,8,29.06
+Drug A,8,25.93
+Drug A,8,31.29
+Drug A,8,27.92
+Drug A,8,23.48
+Drug A,8,28.58
+Drug A,8,28.98
+Drug A,8,29.85
+Drug A,8,25.3
+Drug A,8,31.58
+Drug A,8,31.99
+Drug A,8,25.59
+Drug A,8,27.25
+Drug A,12,25.67
+Drug A,12,24.02
+Drug A,12,31.87
+Drug A,12,26.65
+Drug A,12,22.51
+Drug A,12,23.26
+Drug A,12,25.75
+Drug A,12,33.75
+Drug A,12,25.34
+Drug A,12,26.37
+Drug A,12,27.69
+Drug A,12,25.8
+Drug A,12,33.7
+Drug A,12,24.13
+Drug A,12,28.47
+Drug A,12,26.49
+Drug A,12,28.05
+Drug A,12,21.94
+Drug A,12,31.95
+Drug A,12,25.53
+Drug A,12,26.06
+Drug A,12,22.76
+Drug A,12,23.46
+Drug A,12,27.86
+Drug A,12,29.3
+Drug A,12,28.5
+Drug A,12,30.05
+Drug A,12,28.37
+Drug A,12,26.04
+Drug A,12,28.79
+Drug A,12,27.96
+Drug A,12,25.6
+Drug A,12,28.41
+Drug A,12,30.31
+Drug A,12,26.74
+Drug A,12,24.73
+Drug A,12,28.38
+Drug A,12,32.4
+Drug A,12,25.23
+Drug A,12,25.63
+Drug A,12,25.48
+Drug A,12,30.1
+Drug A,12,19.69
+Drug A,12,27.19
+Drug A,12,29.99
+Drug A,12,23.18
+Drug A,12,31.0
+Drug A,12,27.76
+Drug A,12,24.07
+Drug A,12,26.64
+Drug A,12,20.72
+Drug A,12,24.02
+Drug A,12,32.15
+Drug A,12,22.9
+Drug A,12,32.21
+Drug A,12,25.66
+Drug A,12,29.32
+Drug A,12,26.09
+Drug A,12,18.32
+Drug A,12,23.99
+Drug B,0,40.65
+Drug B,0,36.09
+Drug B,0,35.42
+Drug B,0,41.25
+Drug B,0,37.79
+Drug B,0,34.23
+Drug B,0,37.67
+Drug B,0,42.93
+Drug B,0,38.39
+Drug B,0,43.18
+Drug B,0,45.19
+Drug B,0,40.11
+Drug B,0,36.16
+Drug B,0,35.57
+Drug B,0,39.91
+Drug B,0,43.0
+Drug B,0,40.91
+Drug B,0,41.86
+Drug B,0,38.49
+Drug B,0,41.02
+Drug B,0,38.4
+Drug B,0,38.89
+Drug B,0,35.61
+Drug B,0,34.65
+Drug B,0,38.36
+Drug B,0,36.23
+Drug B,0,36.74
+Drug B,0,42.28
+Drug B,0,39.64
+Drug B,0,49.91
+Drug B,0,43.15
+Drug B,0,37.85
+Drug B,0,42.65
+Drug B,0,41.21
+Drug B,0,37.67
+Drug B,0,43.75
+Drug B,0,37.36
+Drug B,0,29.6
+Drug B,0,42.7
+Drug B,0,37.9
+Drug B,0,45.05
+Drug B,0,37.79
+Drug B,0,35.98
+Drug B,0,45.26
+Drug B,0,36.34
+Drug B,0,40.69
+Drug B,0,44.93
+Drug B,0,40.39
+Drug B,0,39.73
+Drug B,0,40.35
+Drug B,0,42.85
+Drug B,0,37.26
+Drug B,0,42.08
+Drug B,0,41.96
+Drug B,0,47.93
+Drug B,0,38.86
+Drug B,0,36.89
+Drug B,0,42.5
+Drug B,0,38.65
+Drug B,0,40.98
+Drug B,2,41.13
+Drug B,2,44.66
+Drug B,2,38.45
+Drug B,2,40.37
+Drug B,2,32.01
+Drug B,2,37.66
+Drug B,2,45.91
+Drug B,2,38.37
+Drug B,2,38.3
+Drug B,2,36.54
+Drug B,2,42.65
+Drug B,2,41.29
+Drug B,2,36.65
+Drug B,2,42.95
+Drug B,2,41.57
+Drug B,2,43.25
+Drug B,2,38.5
+Drug B,2,46.59
+Drug B,2,42.08
+Drug B,2,40.29
+Drug B,2,38.92
+Drug B,2,39.85
+Drug B,2,43.6
+Drug B,2,39.77
+Drug B,2,44.35
+Drug B,2,42.66
+Drug B,2,45.26
+Drug B,2,43.45
+Drug B,2,40.47
+Drug B,2,34.19
+Drug B,2,41.7
+Drug B,2,43.37
+Drug B,2,41.24
+Drug B,2,42.57
+Drug B,2,39.08
+Drug B,2,39.39
+Drug B,2,37.48
+Drug B,2,45.31
+Drug B,2,41.22
+Drug B,2,39.01
+Drug B,2,36.15
+Drug B,2,40.16
+Drug B,2,45.59
+Drug B,2,42.25
+Drug B,2,38.22
+Drug B,2,45.54
+Drug B,2,45.54
+Drug B,2,44.02
+Drug B,2,43.36
+Drug B,2,44.61
+Drug B,2,42.53
+Drug B,2,43.32
+Drug B,2,38.03
+Drug B,2,45.78
+Drug B,2,41.47
+Drug B,2,47.57
+Drug B,2,33.74
+Drug B,2,43.08
+Drug B,2,44.02
+Drug B,2,39.52
+Drug B,4,41.36
+Drug B,4,42.36
+Drug B,4,41.78
+Drug B,4,37.98
+Drug B,4,39.34
+Drug B,4,43.28
+Drug B,4,44.16
+Drug B,4,40.16
+Drug B,4,40.08
+Drug B,4,40.5
+Drug B,4,43.35
+Drug B,4,36.23
+Drug B,4,35.3
+Drug B,4,40.24
+Drug B,4,36.06
+Drug B,4,37.82
+Drug B,4,40.11
+Drug B,4,41.46
+Drug B,4,36.17
+Drug B,4,42.54
+Drug B,4,33.79
+Drug B,4,41.67
+Drug B,4,34.45
+Drug B,4,35.48
+Drug B,4,42.0
+Drug B,4,38.44
+Drug B,4,37.11
+Drug B,4,38.31
+Drug B,4,41.4
+Drug B,4,39.63
+Drug B,4,39.72
+Drug B,4,43.4
+Drug B,4,37.38
+Drug B,4,38.21
+Drug B,4,38.04
+Drug B,4,43.79
+Drug B,4,43.19
+Drug B,4,44.19
+Drug B,4,39.7
+Drug B,4,39.29
+Drug B,4,42.72
+Drug B,4,38.48
+Drug B,4,42.64
+Drug B,4,42.28
+Drug B,4,37.44
+Drug B,4,39.54
+Drug B,4,39.41
+Drug B,4,45.71
+Drug B,4,48.62
+Drug B,4,39.48
+Drug B,4,39.87
+Drug B,4,32.06
+Drug B,4,40.54
+Drug B,4,39.79
+Drug B,4,36.17
+Drug B,4,42.49
+Drug B,4,34.5
+Drug B,4,39.09
+Drug B,4,40.29
+Drug B,4,35.57
+Drug B,8,37.4
+Drug B,8,38.08
+Drug B,8,29.77
+Drug B,8,29.7
+Drug B,8,36.53
+Drug B,8,34.38
+Drug B,8,30.37
+Drug B,8,33.48
+Drug B,8,34.12
+Drug B,8,34.0
+Drug B,8,37.3
+Drug B,8,35.79
+Drug B,8,40.5
+Drug B,8,39.16
+Drug B,8,36.79
+Drug B,8,38.15
+Drug B,8,38.99
+Drug B,8,36.89
+Drug B,8,30.32
+Drug B,8,37.41
+Drug B,8,34.73
+Drug B,8,39.99
+Drug B,8,34.8
+Drug B,8,36.27
+Drug B,8,35.61
+Drug B,8,40.2
+Drug B,8,35.09
+Drug B,8,33.57
+Drug B,8,35.54
+Drug B,8,32.99
+Drug B,8,35.04
+Drug B,8,34.46
+Drug B,8,35.41
+Drug B,8,41.03
+Drug B,8,33.11
+Drug B,8,34.61
+Drug B,8,33.81
+Drug B,8,36.77
+Drug B,8,30.47
+Drug B,8,32.13
+Drug B,8,34.35
+Drug B,8,36.34
+Drug B,8,34.33
+Drug B,8,32.79
+Drug B,8,31.54
+Drug B,8,36.23
+Drug B,8,39.39
+Drug B,8,35.58
+Drug B,8,35.13
+Drug B,8,36.0
+Drug B,8,31.28
+Drug B,8,33.43
+Drug B,8,33.58
+Drug B,8,35.49
+Drug B,8,34.38
+Drug B,8,30.35
+Drug B,8,38.31
+Drug B,8,40.24
+Drug B,8,33.59
+Drug B,8,35.84
+Drug B,12,34.35
+Drug B,12,36.11
+Drug B,12,28.41
+Drug B,12,38.93
+Drug B,12,31.85
+Drug B,12,37.74
+Drug B,12,33.72
+Drug B,12,32.12
+Drug B,12,32.96
+Drug B,12,36.49
+Drug B,12,30.51
+Drug B,12,32.17
+Drug B,12,31.8
+Drug B,12,27.61
+Drug B,12,37.86
+Drug B,12,35.41
+Drug B,12,33.37
+Drug B,12,37.4
+Drug B,12,30.19
+Drug B,12,33.19
+Drug B,12,39.31
+Drug B,12,36.77
+Drug B,12,25.87
+Drug B,12,22.11
+Drug B,12,29.91
+Drug B,12,37.05
+Drug B,12,31.83
+Drug B,12,32.7
+Drug B,12,35.51
+Drug B,12,30.43
+Drug B,12,34.16
+Drug B,12,36.13
+Drug B,12,35.03
+Drug B,12,34.79
+Drug B,12,31.39
+Drug B,12,35.19
+Drug B,12,31.99
+Drug B,12,37.88
+Drug B,12,42.18
+Drug B,12,30.93
+Drug B,12,26.05
+Drug B,12,31.99
+Drug B,12,34.72
+Drug B,12,37.01
+Drug B,12,37.11
+Drug B,12,30.78
+Drug B,12,30.74
+Drug B,12,37.75
+Drug B,12,29.73
+Drug B,12,37.15
+Drug B,12,32.67
+Drug B,12,36.05
+Drug B,12,35.84
+Drug B,12,36.08
+Drug B,12,36.23
+Drug B,12,30.08
+Drug B,12,34.45
+Drug B,12,33.49
+Drug B,12,34.49
+Drug B,12,37.63
+Placebo,0,39.08
+Placebo,0,37.58
+Placebo,0,37.52
+Placebo,0,38.94
+Placebo,0,42.56
+Placebo,0,37.23
+Placebo,0,43.94
+Placebo,0,40.99
+Placebo,0,39.23
+Placebo,0,35.47
+Placebo,0,40.83
+Placebo,0,42.35
+Placebo,0,34.0
+Placebo,0,44.05
+Placebo,0,45.6
+Placebo,0,41.15
+Placebo,0,41.67
+Placebo,0,48.21
+Placebo,0,44.19
+Placebo,0,36.95
+Placebo,0,39.94
+Placebo,0,39.47
+Placebo,0,39.49
+Placebo,0,31.96
+Placebo,0,42.57
+Placebo,0,37.84
+Placebo,0,40.56
+Placebo,0,39.54
+Placebo,0,42.96
+Placebo,0,38.99
+Placebo,0,37.3
+Placebo,0,41.81
+Placebo,0,44.78
+Placebo,0,38.91
+Placebo,0,44.66
+Placebo,0,40.89
+Placebo,0,38.19
+Placebo,0,45.19
+Placebo,0,37.22
+Placebo,0,43.45
+Placebo,0,38.31
+Placebo,0,41.53
+Placebo,0,35.8
+Placebo,0,37.15
+Placebo,0,43.62
+Placebo,0,40.64
+Placebo,0,40.13
+Placebo,0,38.5
+Placebo,0,41.52
+Placebo,0,35.25
+Placebo,0,36.19
+Placebo,0,39.46
+Placebo,0,37.16
+Placebo,0,37.62
+Placebo,0,39.76
+Placebo,0,39.53
+Placebo,0,39.24
+Placebo,0,45.66
+Placebo,0,43.44
+Placebo,0,44.18
+Placebo,2,41.39
+Placebo,2,39.77
+Placebo,2,36.54
+Placebo,2,40.3
+Placebo,2,34.39
+Placebo,2,39.5
+Placebo,2,44.08
+Placebo,2,47.0
+Placebo,2,44.77
+Placebo,2,38.55
+Placebo,2,43.16
+Placebo,2,38.8
+Placebo,2,44.28
+Placebo,2,41.1
+Placebo,2,44.4
+Placebo,2,50.23
+Placebo,2,44.62
+Placebo,2,49.41
+Placebo,2,42.09
+Placebo,2,40.36
+Placebo,2,46.02
+Placebo,2,47.35
+Placebo,2,39.6
+Placebo,2,41.74
+Placebo,2,36.61
+Placebo,2,40.8
+Placebo,2,44.5
+Placebo,2,41.19
+Placebo,2,39.55
+Placebo,2,36.7
+Placebo,2,42.74
+Placebo,2,44.19
+Placebo,2,43.51
+Placebo,2,42.35
+Placebo,2,37.15
+Placebo,2,47.47
+Placebo,2,41.29
+Placebo,2,40.99
+Placebo,2,43.97
+Placebo,2,34.13
+Placebo,2,41.26
+Placebo,2,41.02
+Placebo,2,42.75
+Placebo,2,46.06
+Placebo,2,43.09
+Placebo,2,35.25
+Placebo,2,40.33
+Placebo,2,42.18
+Placebo,2,41.98
+Placebo,2,37.13
+Placebo,2,35.83
+Placebo,2,43.35
+Placebo,2,42.65
+Placebo,2,41.41
+Placebo,2,35.62
+Placebo,2,47.51
+Placebo,2,31.62
+Placebo,2,40.25
+Placebo,2,48.59
+Placebo,2,40.95
+Placebo,4,42.21
+Placebo,4,37.41
+Placebo,4,46.04
+Placebo,4,37.02
+Placebo,4,42.28
+Placebo,4,41.88
+Placebo,4,37.85
+Placebo,4,44.43
+Placebo,4,36.6
+Placebo,4,39.09
+Placebo,4,41.32
+Placebo,4,40.02
+Placebo,4,43.01
+Placebo,4,44.56
+Placebo,4,40.42
+Placebo,4,39.58
+Placebo,4,39.66
+Placebo,4,40.18
+Placebo,4,44.17
+Placebo,4,40.68
+Placebo,4,42.8
+Placebo,4,41.11
+Placebo,4,38.55
+Placebo,4,44.36
+Placebo,4,37.89
+Placebo,4,41.44
+Placebo,4,46.47
+Placebo,4,37.7
+Placebo,4,41.23
+Placebo,4,36.03
+Placebo,4,39.69
+Placebo,4,36.34
+Placebo,4,40.19
+Placebo,4,39.59
+Placebo,4,41.87
+Placebo,4,46.81
+Placebo,4,42.38
+Placebo,4,43.66
+Placebo,4,41.25
+Placebo,4,40.59
+Placebo,4,38.58
+Placebo,4,35.3
+Placebo,4,41.65
+Placebo,4,46.96
+Placebo,4,43.04
+Placebo,4,39.6
+Placebo,4,47.03
+Placebo,4,39.95
+Placebo,4,39.31
+Placebo,4,37.3
+Placebo,4,38.15
+Placebo,4,40.58
+Placebo,4,48.22
+Placebo,4,40.72
+Placebo,4,37.91
+Placebo,4,39.36
+Placebo,4,40.66
+Placebo,4,35.6
+Placebo,4,41.85
+Placebo,4,43.8
+Placebo,8,38.78
+Placebo,8,39.73
+Placebo,8,33.3
+Placebo,8,31.91
+Placebo,8,42.06
+Placebo,8,41.41
+Placebo,8,32.45
+Placebo,8,38.39
+Placebo,8,37.77
+Placebo,8,39.54
+Placebo,8,38.4
+Placebo,8,35.98
+Placebo,8,38.35
+Placebo,8,38.22
+Placebo,8,37.52
+Placebo,8,31.39
+Placebo,8,27.5
+Placebo,8,35.0
+Placebo,8,32.13
+Placebo,8,38.55
+Placebo,8,40.12
+Placebo,8,38.58
+Placebo,8,36.43
+Placebo,8,37.93
+Placebo,8,41.66
+Placebo,8,35.21
+Placebo,8,40.82
+Placebo,8,40.09
+Placebo,8,38.58
+Placebo,8,42.62
+Placebo,8,35.25
+Placebo,8,40.89
+Placebo,8,34.53
+Placebo,8,35.08
+Placebo,8,34.08
+Placebo,8,39.2
+Placebo,8,34.49
+Placebo,8,37.86
+Placebo,8,33.82
+Placebo,8,41.31
+Placebo,8,43.93
+Placebo,8,38.46
+Placebo,8,43.27
+Placebo,8,39.59
+Placebo,8,45.06
+Placebo,8,38.03
+Placebo,8,32.35
+Placebo,8,42.75
+Placebo,8,37.26
+Placebo,8,34.16
+Placebo,8,35.46
+Placebo,8,32.16
+Placebo,8,37.12
+Placebo,8,34.04
+Placebo,8,42.73
+Placebo,8,39.95
+Placebo,8,32.04
+Placebo,8,32.55
+Placebo,8,35.76
+Placebo,8,31.14
+Placebo,12,37.87
+Placebo,12,38.09
+Placebo,12,35.61
+Placebo,12,36.38
+Placebo,12,39.94
+Placebo,12,43.07
+Placebo,12,43.33
+Placebo,12,38.36
+Placebo,12,41.15
+Placebo,12,35.73
+Placebo,12,39.64
+Placebo,12,34.98
+Placebo,12,40.72
+Placebo,12,34.03
+Placebo,12,34.96
+Placebo,12,38.21
+Placebo,12,40.13
+Placebo,12,33.35
+Placebo,12,36.42
+Placebo,12,38.7
+Placebo,12,39.02
+Placebo,12,35.39
+Placebo,12,38.57
+Placebo,12,37.33
+Placebo,12,43.01
+Placebo,12,40.13
+Placebo,12,33.74
+Placebo,12,30.76
+Placebo,12,38.58
+Placebo,12,42.26
+Placebo,12,38.83
+Placebo,12,41.24
+Placebo,12,36.59
+Placebo,12,33.6
+Placebo,12,40.79
+Placebo,12,38.58
+Placebo,12,40.57
+Placebo,12,33.54
+Placebo,12,38.86
+Placebo,12,36.11
+Placebo,12,40.98
+Placebo,12,36.27
+Placebo,12,36.18
+Placebo,12,36.25
+Placebo,12,42.54
+Placebo,12,38.34
+Placebo,12,35.66
+Placebo,12,34.76
+Placebo,12,34.69
+Placebo,12,43.21
+Placebo,12,32.07
+Placebo,12,35.35
+Placebo,12,40.41
+Placebo,12,42.25
+Placebo,12,37.74
+Placebo,12,40.91
+Placebo,12,40.82
+Placebo,12,41.59
+Placebo,12,38.4
+Placebo,12,43.87

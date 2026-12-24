@@ -1,0 +1,6 @@
+Economy,Ecology,Society,Technology,Policy,criterion
+1.0,2.0,3.0,5.0,4.0,Economy
+0.5,1.0,2.0,4.0,3.0,Ecology
+0.333333,0.5,1.0,3.0,2.0,Society
+0.2,0.25,0.333333,1.0,0.5,Technology
+0.25,0.333333,0.5,2.0,1.0,Policy

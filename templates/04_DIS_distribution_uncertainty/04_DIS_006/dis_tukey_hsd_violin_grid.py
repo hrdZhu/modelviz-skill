@@ -1,0 +1,109 @@
+"""Tukey HSD检验小提琴图
+
+用多面板小提琴图展示 Tukey HSD 多重比较后的组间差异。
+
+数据列（data/data.csv，示例为模拟数据）：trait, group, value
+替换数据时保持列名，或在 draw() 开头重命名。
+"""
+from pathlib import Path
+
+import matplotlib
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib import font_manager
+from scipy import stats
+
+matplotlib.use("Agg")
+
+HERE = Path(__file__).resolve().parent
+DATA_FILE = HERE / "data" / "data.csv"
+OUTPUT_FILE = HERE / "output" / "preview.png"
+
+PALETTE = ["#23609E", "#E39A2D", "#138D7D", "#CF5440", "#7C62B8", "#5C9E31", "#C95F93", "#3AA0C9"]
+INK, MUTED, HAIR = "#1E2A36", "#6B7785", "#E3E8ED"
+_fonts = {f.name for f in font_manager.fontManager.ttflist}
+_wanted = ["Arial", "Liberation Sans", "Microsoft YaHei", "PingFang SC", "SimHei",
+           "WenQuanYi Zen Hei", "DejaVu Sans"]
+plt.rcParams.update({
+    "font.family": [name for name in _wanted if name in _fonts],
+    "font.size": 9, "text.color": INK, "axes.labelcolor": INK, "axes.edgecolor": "#9AA5B1",
+    "axes.linewidth": 0.8, "axes.spines.top": False, "axes.spines.right": False,
+    "axes.axisbelow": True, "axes.unicode_minus": False, "grid.color": HAIR, "grid.linewidth": 0.8,
+    "xtick.color": MUTED, "ytick.color": MUTED, "xtick.major.size": 3, "ytick.major.size": 3,
+    "legend.frameon": False, "legend.fontsize": 8, "lines.linewidth": 1.8,
+    "axes.prop_cycle": plt.cycler(color=PALETTE), "pdf.fonttype": 42, "svg.fonttype": "none",
+})
+
+
+def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
+    """Figure with a left-aligned headline; axes come from ``mosaic`` or ``subplots`` kwargs."""
+    fig = plt.figure(figsize=size, layout="constrained")
+    head = 0.66 / size[1]
+    fig.get_layout_engine().set(rect=(0.012, 0.012, 0.976, 0.985 - head), w_pad=0.07, h_pad=0.07)
+    fig.text(0.16 / size[0], 1 - 0.14 / size[1], title, size=13, weight="bold", va="top")
+    fig.text(0.16 / size[0], 1 - 0.41 / size[1], subtitle, size=8.8, color=MUTED, va="top")
+    return fig, fig.subplot_mosaic(mosaic, **grid) if mosaic else fig.subplots(**grid)
+
+
+def panel(ax, text):
+    ax.set_title(text, loc="left", size=9.5, weight="bold", pad=7)
+
+
+def demo_data():
+    rng = np.random.default_rng(6)
+    shift = {"Yield": (0, 3, 6, 6.5), "Protein": (0, .5, 1, 4), "Starch": (0, -2, 1, 2), "Oil": (0, 0, 3.5, 4)}
+    rows = [[m, g, rng.normal(30 + d, 2.6)] for m, ds in shift.items() for g, d in zip(["CK", "T1", "T2", "T3"], ds) for _ in range(26)]
+    return pd.DataFrame(rows, columns=["trait", "group", "value"]).round(2)
+
+
+def letters(p, order, alpha=.05):
+    """Compact letter display from a pairwise p-value matrix (groups sharing a letter do not differ)."""
+    n, cliques = len(order), []
+    for i in range(n):
+        j = i
+        while j + 1 < n and all(p[order[k], order[j + 1]] >= alpha for k in range(i, j + 1)):
+            j += 1
+        if not cliques or j > cliques[-1][1]:
+            cliques.append((i, j))
+    label = [""] * n
+    for c, (i, j) in enumerate(cliques):
+        for k in range(i, j + 1):
+            label[order[k]] += "abcdefgh"[c]
+    return label
+
+
+def draw(data):
+    traits, groups = data["trait"].unique(), data["group"].unique()
+    fig, axes = canvas("Treatment T3 differs from control in every trait", "Groups sharing a letter are not different (Tukey HSD, α = 0.05); dot = mean, bar = 95% CI",
+                       (7.6, 5.6), nrows=2, ncols=2)
+    for ax, trait in zip(axes.flat, traits):
+        part = [data.query("trait == @trait and group == @g")["value"].to_numpy() for g in groups]
+        test = stats.tukey_hsd(*part)
+        mark = letters(test.pvalue, np.argsort([-v.mean() for v in part]))
+        for k, value in enumerate(part):
+            for shape in ax.violinplot([value], positions=[k], widths=.8, showextrema=False)["bodies"]:
+                shape.set(facecolor=PALETTE[k], alpha=.32, edgecolor=PALETTE[k], lw=1)
+            half = stats.t.ppf(.975, len(value) - 1) * stats.sem(value)
+            ax.plot([k, k], [value.mean() - half, value.mean() + half], color=INK, lw=2)
+            ax.scatter(k, value.mean(), s=34, color=INK, zorder=3)
+            ax.text(k, value.max() + 1.3, mark[k], ha="center", weight="bold")
+        ax.set(xticks=range(len(groups)), xticklabels=groups)
+        ax.margins(y=.12)
+        ax.grid(axis="y")
+        panel(ax, trait)
+    return fig
+
+
+def main():
+    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    if not DATA_FILE.exists():
+        demo_data().to_csv(DATA_FILE, index=False)
+    figure = draw(pd.read_csv(DATA_FILE))
+    figure.savefig(OUTPUT_FILE, dpi=180, facecolor="white")
+    plt.close(figure)
+
+
+if __name__ == "__main__":
+    main()

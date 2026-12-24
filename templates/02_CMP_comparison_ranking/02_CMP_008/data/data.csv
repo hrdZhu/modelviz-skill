@@ -1,0 +1,8 @@
+metric,Plan A,Plan B,Plan C
+Cost,0.82,0.45,0.66
+Safety,0.55,0.88,0.62
+Capacity,0.64,0.72,0.9
+Speed,0.71,0.58,0.86
+Comfort,0.48,0.83,0.57
+Emission,0.6,0.79,0.38
+Reliability,0.75,0.66,0.52

@@ -1,0 +1,16 @@
+region,sector,value
+East,Agriculture,3.214
+East,Industry,8.776
+East,Services,26.01
+South,Agriculture,4.375
+South,Industry,8.837
+South,Services,10.788
+North,Agriculture,1.726
+North,Industry,8.247
+North,Services,7.028
+West,Agriculture,2.978
+West,Industry,2.658
+West,Services,7.364
+Northeast,Agriculture,1.669
+Northeast,Industry,1.969
+Northeast,Services,4.362

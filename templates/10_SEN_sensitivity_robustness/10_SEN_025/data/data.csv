@@ -1,0 +1,6 @@
+parameter,low,mode,high
+Demand,700.0,1000.0,1250.0
+Price,42.0,50.0,55.0
+Unit cost,22.0,28.0,39.0
+Fixed cost,5500.0,7500.0,11000.0
+Yield loss,0.02,0.05,0.15

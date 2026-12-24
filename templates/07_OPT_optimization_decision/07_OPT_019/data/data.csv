@@ -1,0 +1,9 @@
+id,activity,days,after
+A,Survey,4,
+B,Design,6,A
+C,Permits,9,A
+D,Order steel,7,B
+E,Foundation,8,B;C
+F,Structure,10,D;E
+G,Electrics,6,E
+H,Fit-out,5,F;G

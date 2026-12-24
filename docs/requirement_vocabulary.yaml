@@ -65,7 +65,7 @@ functional_keywords:
   预测评估:
     synonyms: [预测实测, 回归评估, 学习曲线, 泰勒图, 模型预测评估]
   敏感性:
-    synonyms: [敏感性分析, 阈值效应, 特征响应, 非线性效应, 边际影响]
+    synonyms: [敏感性分析, 阈值效应, 特征响应, 非线性效应, 边际影响, 全局敏感性, 稳健性检验, 蒙特卡洛]
   模型解释:
     synonyms: [SHAP, 特征重要性, 特征贡献, 依赖图, 交互效应, PDP, ALE, GeoShapley]
   聚类降维:
@@ -73,83 +73,251 @@ functional_keywords:
   组成占比:
     synonyms: [组成比例, 百分比组成, 贡献比例, 类别组成, 占比, 饼图矩阵]
   网络关系:
-    synonyms: [网络图, 相关性网络, 特征关系, 关系和弦, 集合交集, 韦恩图]
+    synonyms: [网络图, 相关性网络, 特征关系, 关系和弦, 集合交集, 韦恩图, 流向, 社区结构, 最短路径]
   空间分析:
     synonyms: [栅格分析, 空间回归, 空间解释, 空间异质性, 移动窗口, 遥感回归制图]
   优化决策:
-    synonyms: [参数选择, 最佳参数, 决策评价, 参数敏感性]
+    synonyms: [参数选择, 最佳参数, 决策评价, 多目标优化, 路径规划, 调度, 智能优化算法]
   多面板:
     synonyms: [组合图, 综合报告, 多图拼版, 小图矩阵, 分面图]
   三维:
     synonyms: [3D, 三维趋势, 三维曲面, 立体, 空间层叠]
   环形径向:
     synonyms: [环形, 环状, 极坐标, 径向, 玫瑰图, 南丁格尔玫瑰图]
+  综合评价:
+    synonyms: [TOPSIS, AHP, 熵权法, 灰色关联, 模糊评价, 权重计算, 多准则决策]
+  动力系统:
+    synonyms: [微分方程, 种群模型, 传染病模型, 相图, 平衡点]
 
 # 图表类型：catalog_chart_types 保留 catalog 中的程序检索值；groups 用于口语归一化。
 chart_types:
   catalog_chart_types:
     - 2d_partial_dependence_contour
     - 3d_bar_chart
+    - 3d_pareto_front
     - 3d_ribbon_chart
     - 3d_stacked_surface
     - 3d_surface_report
     - 3d_waterfall_plot
+    - acf_pacf_plot
+    - adjacency_matrix
+    - agreement_plot
+    - ahp_chart
     - ale_heatmap
+    - ale_plot
+    - alluvial_diagram
+    - annealing_trace
+    - annotated_boxplot
+    - annotated_heatmap_report
+    - anomaly_chart
+    - arc_diagram
+    - arrow_scatter
+    - assignment_matrix
+    - backtest_chart
+    - bar_line_chart
     - bar_matrix_report
+    - bayesian_optimization
+    - beeswarm_plot
+    - best_response_plot
+    - bipartite_graph
+    - bootstrap_histogram
     - boxplot_grid
+    - break_even_heatmap
+    - bubble_chart
+    - bubble_map
     - bubble_matrix
+    - bubble_table
+    - bullet_chart
+    - bump_chart
+    - calendar_heatmap
+    - calibration_curve
+    - canonical_correlation
+    - centrality_chart
+    - changepoint_chart
     - chord_diagram
+    - circle_packing
     - circular_bar_chart
     - circular_dashboard
+    - circular_dendrogram
     - circular_heatmap
+    - cluster_scatter
     - clustered_heatmap
+    - coefficient_forest
     - composite_heatmap_network
     - composite_time_series_chart
+    - confidence_ellipse
+    - confusion_matrix
+    - connected_scatter
+    - consensus_heatmap
     - contour_heatmap_grid
+    - contour_path
+    - contour_scatter
+    - contribution_comparison
+    - convergence_chart
+    - convergence_curve
+    - convergence_plot
+    - correlation_circle
     - correlation_heatmap
     - correlation_network_heatmap
+    - cost_curve
+    - coupling_chart
+    - critic_weight_chart
+    - critical_path
+    - cv_distribution
+    - decision_boundary
+    - decision_curve
+    - decision_tree
+    - decomposition_chart
+    - degree_distribution
+    - dendrogram
+    - density_contour
+    - density_strip
+    - diagnostic_scatter
+    - diffusion_network
+    - distance_correlation
+    - distribution_fit
+    - diverging_bar_chart
     - donut_chart_grid
+    - dot_plot
+    - dp_path_grid
     - dual_axis_bar_line_chart
+    - dumbbell_chart
+    - ecdf_plot
+    - edge_bundling
     - effect_decomposition_bar_chart
+    - efficiency_frontier
+    - efficient_frontier
+    - embedding_scatter
     - encoded_heatmap
+    - entropy_weight_chart
+    - epidemic_curve
+    - error_heatmap
+    - estimation_plot
+    - exceedance_curve
+    - factorization_heatmap
+    - fan_chart
+    - feasible_region
+    - feature_selection_curve
+    - flow_map
+    - flow_network
+    - forecast_error_chart
+    - forest_plot
+    - funnel_chart
+    - fuzzy_evaluation
+    - gain_chart
+    - gantt_chart
+    - gauge_chart
     - geoshapley_explanation_plot
     - geospatial_ml_shap_analysis
     - geospatial_moving_window_analysis
     - geospatial_raster_analysis
+    - gradient_interval
+    - grey_relation_chart
+    - grouped_bar_chart
     - grouped_heatmap
+    - hexbin_map
+    - hexbin_plot
+    - histogram
+    - hive_plot
+    - horizon_chart
     - horizontal_stacked_bar_chart
+    - ice_plot
+    - icicle_chart
     - image_grid_postprocessing
+    - indexed_line_chart
+    - influence_plot
+    - inset_plot
     - interaction_bubble_matrix
     - interaction_matrix_heatmap
     - interaction_network
+    - interval_coverage
+    - interval_plot
     - joint_regression_plot
+    - kpi_cards
+    - kriging_map
     - lag_correlation_line_chart
+    - layered_dag
     - learning_curve
+    - leave_one_out_chart
+    - letter_value_plot
+    - likert_chart
+    - line_chart
+    - lisa_map
     - lollipop_bubble_chart
+    - lollipop_chart
     - mantel_network_heatmap
+    - map_profile_report
+    - marimekko_chart
+    - membership_function
+    - model_metric_matrix
+    - monte_carlo_distribution
+    - moran_scatter
+    - morris_plot
+    - mosaic_plot
     - multi_panel_report
+    - network_graph
     - network_radar_report
+    - oat_heatmap
     - ordination_biplot
     - ordination_scatter
+    - outranking_flow
+    - parallel_coordinates
+    - parameter_heatmap
     - parameter_selection_scatter
+    - pareto_chart
+    - pareto_front
+    - partial_correlation_chart
     - partial_dependence_grid
+    - partial_regression_plot
+    - path_diagram
+    - path_graph
     - percentage_stacked_area
+    - permutation_importance_chart
     - petal_heatmap
+    - phase_portrait
+    - polar_score_chart
+    - polar_seasonal_chart
+    - polynomial_fit
+    - population_evolution
+    - posterior_plot
+    - pp_plot
+    - precision_recall_curve
+    - profile_heatmap
+    - projection_scatter
+    - pyramid_chart
+    - qq_plot
+    - quadrant_scatter
+    - quantile_dotplot
+    - quantile_regression
     - radar_chart
     - radial_bar_error_chart
     - radial_effect_chart
+    - radial_lollipop
     - radial_stacked_bar_chart
+    - radial_tree
+    - raincloud_plot
+    - rank_consistency_chart
+    - rec_curve
+    - regional_sensitivity
     - regression_diagnostic_grid
     - regression_fit_grid
     - regression_fit_scatter
+    - response_surface_3d
     - ridgeline_plot
+    - robustness_band
     - roc_curve
     - rose_chart_grid
+    - route_map
+    - rsr_chart
+    - sankey_diagram
     - scatter_heatmap_matrix
     - scatter_matrix
     - scatter_matrix_report
     - scatter_network_report
     - scatter_regression
+    - scorecard_heatmap
+    - seasonal_subseries
+    - sensitivity_report
     - shap_bar_chart
     - shap_dependence_grid
     - shap_dependence_scatter
@@ -161,58 +329,150 @@ chart_types:
     - shap_rose_chart
     - shap_summary_plot
     - shap_waterfall
+    - silhouette_plot
+    - slope_chart
     - small_multiple_bar_chart
     - smoothed_line_chart_grid
+    - sobol_bar_chart
+    - sobol_interaction_matrix
+    - spanning_tree
+    - spider_plot
+    - spiral_chart
     - split_triangular_heatmap
+    - split_violin
+    - stacked_area_chart
     - stacked_bar_chart
+    - statistical_report
+    - stream_graph
+    - sunburst_chart
+    - survival_curve
+    - swarm_contour
+    - tail_risk_plot
+    - target_diagram
     - taylor_diagram
     - ternary_scatter
+    - terrain_contour
+    - threshold_curve
+    - tile_grid_map
+    - topsis_chart
+    - tornado_chart
+    - transition_graph
+    - treemap
+    - upset_plot
+    - variogram_plot
+    - vector_field_map
     - venn_diagram_grid
+    - vikor_chart
     - violin_boxplot
     - violin_plot_grid
+    - voronoi_map
+    - waffle_chart
+    - waterfall_chart
+    - wavelet_power_spectrum
+    - zonal_profile
   groups:
     折线图:
       synonyms: [线图, 曲线图, 趋势线, 趋势曲线, 平滑折线]
-      chart_type_ids: [smoothed_line_chart_grid, lag_correlation_line_chart, learning_curve]
+      chart_type_ids: [smoothed_line_chart_grid, lag_correlation_line_chart, learning_curve, line_chart, indexed_line_chart, convergence_curve, connected_scatter]
     柱状图:
       synonyms: [柱形图, 条形图, bar, 条形比较]
-      chart_type_ids: [stacked_bar_chart, horizontal_stacked_bar_chart, small_multiple_bar_chart, 3d_bar_chart]
+      chart_type_ids: [stacked_bar_chart, horizontal_stacked_bar_chart, small_multiple_bar_chart, 3d_bar_chart, grouped_bar_chart, diverging_bar_chart, bar_line_chart, pareto_chart]
     热图:
       synonyms: [热力图, 相关性热图, 矩阵热图, 环形热图]
-      chart_type_ids: [correlation_heatmap, clustered_heatmap, circular_heatmap, grouped_heatmap, encoded_heatmap]
+      chart_type_ids: [correlation_heatmap, clustered_heatmap, circular_heatmap, grouped_heatmap, encoded_heatmap, parameter_heatmap, profile_heatmap, calendar_heatmap, error_heatmap, oat_heatmap, confusion_matrix]
     散点图:
       synonyms: [散点, 气泡图, 回归散点, 散点矩阵]
-      chart_type_ids: [scatter_regression, regression_fit_scatter, scatter_matrix, bubble_matrix]
+      chart_type_ids: [scatter_regression, regression_fit_scatter, scatter_matrix, bubble_matrix, bubble_chart, hexbin_plot, cluster_scatter, quadrant_scatter]
     箱线图:
       synonyms: [箱型图, boxplot, 盒须图]
-      chart_type_ids: [boxplot_grid, violin_boxplot]
+      chart_type_ids: [boxplot_grid, violin_boxplot, letter_value_plot, annotated_boxplot, raincloud_plot]
     小提琴图:
       synonyms: [violin plot, 小提琴箱线图, 分布小提琴]
-      chart_type_ids: [violin_plot_grid, violin_boxplot]
+      chart_type_ids: [violin_plot_grid, violin_boxplot, split_violin, raincloud_plot]
     雷达图:
       synonyms: [蛛网图, 能力画像, 多维对比图]
-      chart_type_ids: [radar_chart, network_radar_report]
+      chart_type_ids: [radar_chart, network_radar_report, polar_score_chart]
     环形图:
       synonyms: [甜甜圈图, 圆环图, 环状图, 多组环形图]
-      chart_type_ids: [donut_chart_grid, circular_dashboard, circular_heatmap]
+      chart_type_ids: [donut_chart_grid, circular_dashboard, circular_heatmap, sunburst_chart, gauge_chart]
     玫瑰图:
       synonyms: [南丁格尔玫瑰图, 极区图, 扇形柱状图]
       chart_type_ids: [rose_chart_grid, shap_rose_chart]
     网络图:
       synonyms: [关系网络, 相关网络, 交互网络, 和弦图]
-      chart_type_ids: [chord_diagram, interaction_network, correlation_network_heatmap, scatter_network_report]
+      chart_type_ids: [chord_diagram, interaction_network, correlation_network_heatmap, scatter_network_report, network_graph, arc_diagram, hive_plot, bipartite_graph, transition_graph, edge_bundling]
     ROC曲线:
       synonyms: [ROC, AUC曲线, 二分类ROC, 多模型ROC]
-      chart_type_ids: [roc_curve]
+      chart_type_ids: [roc_curve, precision_recall_curve, gain_chart]
     SHAP图:
       synonyms: [SHAP分析图, 特征贡献图, 解释性图, SHAP综合图]
       chart_type_ids: [shap_summary_plot, shap_bar_chart, shap_dependence_grid, shap_multi_panel_report, shap_waterfall]
     地图栅格:
       synonyms: [空间地图, 遥感栅格, 栅格制图, 地理分析图]
-      chart_type_ids: [geospatial_raster_analysis, geospatial_moving_window_analysis, geospatial_ml_shap_analysis]
+      chart_type_ids: [geospatial_raster_analysis, geospatial_moving_window_analysis, geospatial_ml_shap_analysis, kriging_map, lisa_map, hexbin_map, tile_grid_map, terrain_contour, bubble_map, flow_map, vector_field_map, voronoi_map]
     三维图:
       synonyms: [3D图, 立体图, 三维柱状图, 三维瀑布图, 三维曲面]
-      chart_type_ids: [3d_bar_chart, 3d_waterfall_plot, 3d_stacked_surface, 3d_surface_report]
+      chart_type_ids: [3d_bar_chart, 3d_waterfall_plot, 3d_stacked_surface, 3d_surface_report, 3d_pareto_front, response_surface_3d]
+    流向图:
+      synonyms: [桑基图, 冲积图, 流量图, sankey]
+      chart_type_ids: [sankey_diagram, alluvial_diagram, flow_map, flow_network]
+    集合图:
+      synonyms: [UpSet图, 集合交集图, 韦恩图]
+      chart_type_ids: [upset_plot, venn_diagram_grid]
+    层级结构图:
+      synonyms: [矩形树图, 旭日图, 冰柱图, 树状图, treemap]
+      chart_type_ids: [treemap, sunburst_chart, icicle_chart, circle_packing, radial_tree, dendrogram, circular_dendrogram]
+    对比变化图:
+      synonyms: [哑铃图, 斜率图, 凹凸图, 棒棒糖图]
+      chart_type_ids: [dumbbell_chart, slope_chart, bump_chart, lollipop_chart, dot_plot, arrow_scatter]
+    增减分解图:
+      synonyms: [瀑布图, 漏斗图, 子弹图]
+      chart_type_ids: [waterfall_chart, funnel_chart, bullet_chart]
+    占比图:
+      synonyms: [堆叠图, 不等宽堆叠图, 华夫饼图, 李克特图]
+      chart_type_ids: [marimekko_chart, waffle_chart, likert_chart, stacked_area_chart, percentage_stacked_area]
+    分布图:
+      synonyms: [直方图, 蜂群图, 累积分布图, QQ图, 密度图, 雨云图]
+      chart_type_ids: [histogram, beeswarm_plot, ecdf_plot, qq_plot, pp_plot, density_contour, density_strip, distribution_fit, raincloud_plot]
+    区间估计图:
+      synonyms: [置信区间图, 森林图, 误差区间图]
+      chart_type_ids: [interval_plot, forest_plot, coefficient_forest, gradient_interval, estimation_plot, posterior_plot]
+    综合评价图:
+      synonyms: [TOPSIS图, AHP图, 熵权图, 灰色关联图, 模糊评价图, VIKOR图]
+      chart_type_ids: [topsis_chart, ahp_chart, entropy_weight_chart, grey_relation_chart, fuzzy_evaluation, critic_weight_chart, vikor_chart, rsr_chart, scorecard_heatmap]
+    帕累托前沿图:
+      synonyms: [Pareto前沿, 多目标优化图, 有效前沿]
+      chart_type_ids: [pareto_front, 3d_pareto_front, efficient_frontier, efficiency_frontier]
+    寻优过程图:
+      synonyms: [收敛图, 迭代曲线, 粒子群图, 遗传算法图, 模拟退火图]
+      chart_type_ids: [convergence_curve, population_evolution, annealing_trace, swarm_contour, contour_path, bayesian_optimization]
+    调度路径图:
+      synonyms: [甘特图, 路径规划图, 旅行商图, 关键路径图]
+      chart_type_ids: [gantt_chart, route_map, critical_path, path_graph, spanning_tree, dp_path_grid]
+    分类评估图:
+      synonyms: [PR曲线, 混淆矩阵, 校准曲线, 决策边界]
+      chart_type_ids: [precision_recall_curve, confusion_matrix, calibration_curve, threshold_curve, decision_curve, decision_boundary]
+    预测区间图:
+      synonyms: [扇形图, 预测曲线图, 回测图]
+      chart_type_ids: [fan_chart, forecast_error_chart, interval_coverage, backtest_chart]
+    全局敏感性图:
+      synonyms: [龙卷风图, Sobol图, Morris图, 蛛网敏感性图]
+      chart_type_ids: [tornado_chart, sobol_bar_chart, sobol_interaction_matrix, morris_plot, spider_plot, regional_sensitivity]
+    响应曲面图:
+      synonyms: [RSM, 响应面, 三维响应面]
+      chart_type_ids: [response_surface_3d, 3d_surface_report]
+    空间统计图:
+      synonyms: [变差函数, 莫兰散点图, 冷热点图]
+      chart_type_ids: [variogram_plot, moran_scatter, lisa_map, kriging_map]
+    时序分析图:
+      synonyms: [时序分解, 自相关图, 突变检验, 小波分析, 日历热图]
+      chart_type_ids: [decomposition_chart, acf_pacf_plot, changepoint_chart, wavelet_power_spectrum, anomaly_chart, calendar_heatmap, horizon_chart, stream_graph, seasonal_subseries]
+    动力系统图:
+      synonyms: [相图, 传染病模型图, 微分方程图]
+      chart_type_ids: [phase_portrait, epidemic_curve, robustness_band]
+    生存曲线图:
+      synonyms: [KM曲线, Kaplan-Meier, 可靠度曲线]
+      chart_type_ids: [survival_curve]
 
 # 风格关键词：catalog 中主要描述功能，风格词较少，这里补充常见用户表达。
 style_keywords:

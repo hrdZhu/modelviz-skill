@@ -1,0 +1,10 @@
+parameter,low,high
+Infection,0.2,0.6
+Recovery,0.05,0.2
+Contact,1.5,2.4
+Mobility,0.0,1.0
+Immunity,0.0,0.5
+Birth,0.01,0.03
+Death,0.005,0.015
+Season,0.0,0.4
+Delay,1.0,10.0

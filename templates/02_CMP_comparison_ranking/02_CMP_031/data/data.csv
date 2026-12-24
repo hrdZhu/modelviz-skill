@@ -1,0 +1,73 @@
+season,treatment,yield
+Spring,Control,17.71
+Spring,Control,19.19
+Spring,Control,23.18
+Spring,Control,20.43
+Spring,Control,23.58
+Spring,Control,24.42
+Spring,Control,17.67
+Spring,Control,25.05
+Spring,Low N,26.21
+Spring,Low N,34.28
+Spring,Low N,30.19
+Spring,Low N,26.38
+Spring,Low N,28.6
+Spring,Low N,28.64
+Spring,Low N,28.99
+Spring,Low N,32.18
+Spring,High N,35.6
+Spring,High N,38.98
+Spring,High N,35.9
+Spring,High N,33.47
+Spring,High N,29.43
+Spring,High N,29.32
+Spring,High N,34.61
+Spring,High N,36.07
+Summer,Control,39.33
+Summer,Control,33.16
+Summer,Control,35.23
+Summer,Control,32.56
+Summer,Control,33.73
+Summer,Control,28.16
+Summer,Control,37.22
+Summer,Control,32.83
+Summer,Low N,40.78
+Summer,Low N,42.34
+Summer,Low N,42.02
+Summer,Low N,37.06
+Summer,Low N,45.55
+Summer,Low N,43.27
+Summer,Low N,42.5
+Summer,Low N,39.02
+Summer,High N,42.19
+Summer,High N,42.11
+Summer,High N,46.37
+Summer,High N,47.48
+Summer,High N,44.89
+Summer,High N,52.49
+Summer,High N,47.9
+Summer,High N,50.0
+Autumn,Control,30.72
+Autumn,Control,24.79
+Autumn,Control,30.98
+Autumn,Control,29.35
+Autumn,Control,24.19
+Autumn,Control,30.17
+Autumn,Control,31.22
+Autumn,Control,30.93
+Autumn,Low N,37.16
+Autumn,Low N,29.77
+Autumn,Low N,33.26
+Autumn,Low N,32.36
+Autumn,Low N,34.16
+Autumn,Low N,34.32
+Autumn,Low N,37.38
+Autumn,Low N,36.26
+Autumn,High N,37.51
+Autumn,High N,42.7
+Autumn,High N,44.88
+Autumn,High N,40.92
+Autumn,High N,35.48
+Autumn,High N,38.07
+Autumn,High N,39.46
+Autumn,High N,35.13

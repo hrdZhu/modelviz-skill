@@ -1,0 +1,16 @@
+source,target,capacity
+S,A,16
+S,B,13
+S,C,10
+A,D,12
+A,E,6
+B,D,5
+B,E,9
+C,E,4
+C,F,8
+D,G,11
+E,G,7
+E,H,8
+F,H,9
+G,T,17
+H,T,14

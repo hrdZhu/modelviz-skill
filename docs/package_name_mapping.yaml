@@ -22,3 +22,10 @@ pingouin: pingouin
 pygam: pygam
 pyCirclize: pyCirclize
 ternary: python-ternary
+skbio: scikit-bio
+matplotlib_venn: matplotlib-venn
+skill_metrics: SkillMetrics
+factor_analyzer: factor_analyzer
+statsmodels: statsmodels
+upsetplot: UpSetPlot
+openpyxl: openpyxl

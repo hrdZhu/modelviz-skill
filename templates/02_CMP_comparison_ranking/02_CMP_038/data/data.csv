@@ -1,0 +1,11 @@
+level_1,level_2,level_3,value
+Capital,Equipment,Turbine,26
+Capital,Equipment,Tower,14
+Capital,Civil,Foundation,9
+Capital,Civil,Roads,5
+Operation,Labour,Crew,11
+Operation,Labour,Training,3
+Operation,Parts,Gearbox,8
+Operation,Parts,Blades,6
+Finance,Interest,Loans,13
+Finance,Tax,Levies,5

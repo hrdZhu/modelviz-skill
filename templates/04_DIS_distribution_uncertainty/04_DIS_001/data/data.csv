@@ -1,0 +1,841 @@
+indicator,group,value
+Nitrogen,CK,53.34
+Nitrogen,CK,41.98
+Nitrogen,CK,58.52
+Nitrogen,CK,55.72
+Nitrogen,CK,54.35
+Nitrogen,CK,54.52
+Nitrogen,CK,49.49
+Nitrogen,CK,54.58
+Nitrogen,CK,49.34
+Nitrogen,CK,56.15
+Nitrogen,CK,50.77
+Nitrogen,CK,63.14
+Nitrogen,CK,37.76
+Nitrogen,CK,47.52
+Nitrogen,CK,52.23
+Nitrogen,CK,47.92
+Nitrogen,CK,69.7
+Nitrogen,CK,58.71
+Nitrogen,CK,38.64
+Nitrogen,CK,62.03
+Nitrogen,CK,46.91
+Nitrogen,CK,46.89
+Nitrogen,CK,51.47
+Nitrogen,CK,50.78
+Nitrogen,CK,62.96
+Nitrogen,CK,45.31
+Nitrogen,CK,46.57
+Nitrogen,CK,45.12
+Nitrogen,CK,51.97
+Nitrogen,CK,47.82
+Nitrogen,CK,53.47
+Nitrogen,CK,43.08
+Nitrogen,CK,47.68
+Nitrogen,CK,72.32
+Nitrogen,CK,60.83
+Nitrogen,Low,44.74
+Nitrogen,Low,55.89
+Nitrogen,Low,49.83
+Nitrogen,Low,50.77
+Nitrogen,Low,62.22
+Nitrogen,Low,42.42
+Nitrogen,Low,63.3
+Nitrogen,Low,49.77
+Nitrogen,Low,53.46
+Nitrogen,Low,58.35
+Nitrogen,Low,50.06
+Nitrogen,Low,59.45
+Nitrogen,Low,50.15
+Nitrogen,Low,45.95
+Nitrogen,Low,45.94
+Nitrogen,Low,56.41
+Nitrogen,Low,61.42
+Nitrogen,Low,48.28
+Nitrogen,Low,50.11
+Nitrogen,Low,62.32
+Nitrogen,Low,57.08
+Nitrogen,Low,51.16
+Nitrogen,Low,54.36
+Nitrogen,Low,63.11
+Nitrogen,Low,46.42
+Nitrogen,Low,55.72
+Nitrogen,Low,43.94
+Nitrogen,Low,56.38
+Nitrogen,Low,48.72
+Nitrogen,Low,59.59
+Nitrogen,Low,65.34
+Nitrogen,Low,47.81
+Nitrogen,Low,46.4
+Nitrogen,Low,48.04
+Nitrogen,Low,60.45
+Nitrogen,Mid,52.39
+Nitrogen,Mid,50.43
+Nitrogen,Mid,53.47
+Nitrogen,Mid,45.12
+Nitrogen,Mid,49.5
+Nitrogen,Mid,44.79
+Nitrogen,Mid,67.43
+Nitrogen,Mid,55.9
+Nitrogen,Mid,50.82
+Nitrogen,Mid,49.67
+Nitrogen,Mid,56.77
+Nitrogen,Mid,60.6
+Nitrogen,Mid,53.78
+Nitrogen,Mid,51.81
+Nitrogen,Mid,56.62
+Nitrogen,Mid,52.43
+Nitrogen,Mid,57.97
+Nitrogen,Mid,43.18
+Nitrogen,Mid,64.63
+Nitrogen,Mid,52.57
+Nitrogen,Mid,72.74
+Nitrogen,Mid,43.98
+Nitrogen,Mid,53.25
+Nitrogen,Mid,51.31
+Nitrogen,Mid,61.73
+Nitrogen,Mid,31.78
+Nitrogen,Mid,39.56
+Nitrogen,Mid,53.89
+Nitrogen,Mid,45.66
+Nitrogen,Mid,66.7
+Nitrogen,Mid,56.44
+Nitrogen,Mid,50.41
+Nitrogen,Mid,64.59
+Nitrogen,Mid,49.86
+Nitrogen,Mid,45.85
+Nitrogen,High,53.36
+Nitrogen,High,42.51
+Nitrogen,High,48.9
+Nitrogen,High,51.07
+Nitrogen,High,58.99
+Nitrogen,High,49.71
+Nitrogen,High,49.7
+Nitrogen,High,60.31
+Nitrogen,High,47.53
+Nitrogen,High,54.18
+Nitrogen,High,38.66
+Nitrogen,High,52.34
+Nitrogen,High,55.58
+Nitrogen,High,43.51
+Nitrogen,High,50.22
+Nitrogen,High,46.07
+Nitrogen,High,47.27
+Nitrogen,High,57.11
+Nitrogen,High,53.36
+Nitrogen,High,49.65
+Nitrogen,High,44.9
+Nitrogen,High,49.87
+Nitrogen,High,50.7
+Nitrogen,High,58.97
+Nitrogen,High,54.59
+Nitrogen,High,46.97
+Nitrogen,High,40.5
+Nitrogen,High,66.33
+Nitrogen,High,46.33
+Nitrogen,High,57.2
+Nitrogen,High,72.43
+Nitrogen,High,45.69
+Nitrogen,High,51.28
+Nitrogen,High,57.23
+Nitrogen,High,50.53
+Phosphorus,CK,61.06
+Phosphorus,CK,59.14
+Phosphorus,CK,55.75
+Phosphorus,CK,61.12
+Phosphorus,CK,71.1
+Phosphorus,CK,62.31
+Phosphorus,CK,61.95
+Phosphorus,CK,65.46
+Phosphorus,CK,57.64
+Phosphorus,CK,60.28
+Phosphorus,CK,54.68
+Phosphorus,CK,57.44
+Phosphorus,CK,56.5
+Phosphorus,CK,71.39
+Phosphorus,CK,66.86
+Phosphorus,CK,50.73
+Phosphorus,CK,62.26
+Phosphorus,CK,56.66
+Phosphorus,CK,69.86
+Phosphorus,CK,51.81
+Phosphorus,CK,54.47
+Phosphorus,CK,61.55
+Phosphorus,CK,59.09
+Phosphorus,CK,64.92
+Phosphorus,CK,58.59
+Phosphorus,CK,46.85
+Phosphorus,CK,56.37
+Phosphorus,CK,68.55
+Phosphorus,CK,61.14
+Phosphorus,CK,63.3
+Phosphorus,CK,53.98
+Phosphorus,CK,61.78
+Phosphorus,CK,51.2
+Phosphorus,CK,63.67
+Phosphorus,CK,48.37
+Phosphorus,Low,61.58
+Phosphorus,Low,54.45
+Phosphorus,Low,49.56
+Phosphorus,Low,52.82
+Phosphorus,Low,64.96
+Phosphorus,Low,55.8
+Phosphorus,Low,64.96
+Phosphorus,Low,50.44
+Phosphorus,Low,61.4
+Phosphorus,Low,48.82
+Phosphorus,Low,66.92
+Phosphorus,Low,50.1
+Phosphorus,Low,64.46
+Phosphorus,Low,61.89
+Phosphorus,Low,68.26
+Phosphorus,Low,63.92
+Phosphorus,Low,59.55
+Phosphorus,Low,65.48
+Phosphorus,Low,51.53
+Phosphorus,Low,62.47
+Phosphorus,Low,60.2
+Phosphorus,Low,49.7
+Phosphorus,Low,59.16
+Phosphorus,Low,66.88
+Phosphorus,Low,55.22
+Phosphorus,Low,85.05
+Phosphorus,Low,60.37
+Phosphorus,Low,58.75
+Phosphorus,Low,54.94
+Phosphorus,Low,59.08
+Phosphorus,Low,64.94
+Phosphorus,Low,52.78
+Phosphorus,Low,58.01
+Phosphorus,Low,57.41
+Phosphorus,Low,60.61
+Phosphorus,Mid,55.07
+Phosphorus,Mid,58.06
+Phosphorus,Mid,63.86
+Phosphorus,Mid,53.08
+Phosphorus,Mid,57.58
+Phosphorus,Mid,51.66
+Phosphorus,Mid,65.81
+Phosphorus,Mid,51.08
+Phosphorus,Mid,52.06
+Phosphorus,Mid,67.37
+Phosphorus,Mid,59.21
+Phosphorus,Mid,57.47
+Phosphorus,Mid,76.49
+Phosphorus,Mid,54.04
+Phosphorus,Mid,60.99
+Phosphorus,Mid,56.17
+Phosphorus,Mid,70.98
+Phosphorus,Mid,67.08
+Phosphorus,Mid,60.89
+Phosphorus,Mid,66.3
+Phosphorus,Mid,61.44
+Phosphorus,Mid,56.59
+Phosphorus,Mid,62.3
+Phosphorus,Mid,52.26
+Phosphorus,Mid,54.14
+Phosphorus,Mid,61.83
+Phosphorus,Mid,60.82
+Phosphorus,Mid,51.61
+Phosphorus,Mid,60.04
+Phosphorus,Mid,61.03
+Phosphorus,Mid,57.26
+Phosphorus,Mid,66.28
+Phosphorus,Mid,53.92
+Phosphorus,Mid,60.19
+Phosphorus,Mid,59.1
+Phosphorus,High,53.55
+Phosphorus,High,43.57
+Phosphorus,High,59.43
+Phosphorus,High,71.64
+Phosphorus,High,49.99
+Phosphorus,High,66.05
+Phosphorus,High,62.6
+Phosphorus,High,63.01
+Phosphorus,High,54.57
+Phosphorus,High,50.47
+Phosphorus,High,56.4
+Phosphorus,High,61.75
+Phosphorus,High,52.72
+Phosphorus,High,63.4
+Phosphorus,High,70.54
+Phosphorus,High,50.73
+Phosphorus,High,84.14
+Phosphorus,High,46.37
+Phosphorus,High,52.77
+Phosphorus,High,68.04
+Phosphorus,High,67.43
+Phosphorus,High,67.42
+Phosphorus,High,56.34
+Phosphorus,High,54.91
+Phosphorus,High,55.69
+Phosphorus,High,60.74
+Phosphorus,High,60.13
+Phosphorus,High,48.49
+Phosphorus,High,51.2
+Phosphorus,High,63.05
+Phosphorus,High,64.58
+Phosphorus,High,56.06
+Phosphorus,High,55.05
+Phosphorus,High,63.95
+Phosphorus,High,54.18
+Potassium,CK,62.72
+Potassium,CK,72.29
+Potassium,CK,69.17
+Potassium,CK,65.32
+Potassium,CK,68.36
+Potassium,CK,74.84
+Potassium,CK,62.69
+Potassium,CK,68.75
+Potassium,CK,70.7
+Potassium,CK,58.89
+Potassium,CK,56.21
+Potassium,CK,54.94
+Potassium,CK,40.68
+Potassium,CK,62.23
+Potassium,CK,52.34
+Potassium,CK,58.98
+Potassium,CK,67.29
+Potassium,CK,65.61
+Potassium,CK,83.14
+Potassium,CK,70.36
+Potassium,CK,61.92
+Potassium,CK,62.29
+Potassium,CK,87.24
+Potassium,CK,63.07
+Potassium,CK,63.9
+Potassium,CK,62.06
+Potassium,CK,69.48
+Potassium,CK,79.09
+Potassium,CK,60.81
+Potassium,CK,62.92
+Potassium,CK,60.59
+Potassium,CK,77.32
+Potassium,CK,61.72
+Potassium,CK,70.16
+Potassium,CK,62.52
+Potassium,Low,71.33
+Potassium,Low,65.89
+Potassium,Low,62.81
+Potassium,Low,75.53
+Potassium,Low,51.76
+Potassium,Low,59.3
+Potassium,Low,64.88
+Potassium,Low,56.86
+Potassium,Low,65.33
+Potassium,Low,53.24
+Potassium,Low,75.79
+Potassium,Low,62.32
+Potassium,Low,65.22
+Potassium,Low,48.95
+Potassium,Low,78.05
+Potassium,Low,80.07
+Potassium,Low,51.82
+Potassium,Low,62.38
+Potassium,Low,68.38
+Potassium,Low,61.47
+Potassium,Low,58.82
+Potassium,Low,63.68
+Potassium,Low,55.33
+Potassium,Low,66.71
+Potassium,Low,57.0
+Potassium,Low,67.97
+Potassium,Low,69.17
+Potassium,Low,59.96
+Potassium,Low,60.67
+Potassium,Low,50.77
+Potassium,Low,61.96
+Potassium,Low,43.06
+Potassium,Low,59.75
+Potassium,Low,58.48
+Potassium,Low,51.07
+Potassium,Mid,63.5
+Potassium,Mid,81.52
+Potassium,Mid,68.9
+Potassium,Mid,62.45
+Potassium,Mid,70.37
+Potassium,Mid,79.81
+Potassium,Mid,67.67
+Potassium,Mid,65.19
+Potassium,Mid,66.98
+Potassium,Mid,84.03
+Potassium,Mid,76.12
+Potassium,Mid,80.61
+Potassium,Mid,78.59
+Potassium,Mid,62.02
+Potassium,Mid,84.52
+Potassium,Mid,78.09
+Potassium,Mid,70.45
+Potassium,Mid,67.33
+Potassium,Mid,77.36
+Potassium,Mid,80.22
+Potassium,Mid,66.85
+Potassium,Mid,64.53
+Potassium,Mid,79.77
+Potassium,Mid,71.94
+Potassium,Mid,78.54
+Potassium,Mid,75.83
+Potassium,Mid,66.5
+Potassium,Mid,75.2
+Potassium,Mid,65.39
+Potassium,Mid,72.63
+Potassium,Mid,69.07
+Potassium,Mid,85.06
+Potassium,Mid,65.88
+Potassium,Mid,87.3
+Potassium,Mid,57.25
+Potassium,High,52.48
+Potassium,High,76.1
+Potassium,High,67.28
+Potassium,High,70.61
+Potassium,High,69.06
+Potassium,High,75.75
+Potassium,High,63.0
+Potassium,High,77.49
+Potassium,High,57.39
+Potassium,High,60.91
+Potassium,High,50.72
+Potassium,High,60.19
+Potassium,High,45.62
+Potassium,High,68.52
+Potassium,High,66.58
+Potassium,High,67.98
+Potassium,High,54.54
+Potassium,High,60.68
+Potassium,High,70.14
+Potassium,High,60.47
+Potassium,High,73.64
+Potassium,High,62.29
+Potassium,High,57.62
+Potassium,High,70.29
+Potassium,High,60.35
+Potassium,High,65.01
+Potassium,High,64.82
+Potassium,High,67.67
+Potassium,High,78.96
+Potassium,High,66.34
+Potassium,High,60.17
+Potassium,High,54.54
+Potassium,High,65.23
+Potassium,High,66.39
+Potassium,High,71.65
+Organic C,CK,71.77
+Organic C,CK,65.63
+Organic C,CK,76.98
+Organic C,CK,65.23
+Organic C,CK,69.22
+Organic C,CK,79.94
+Organic C,CK,98.91
+Organic C,CK,65.3
+Organic C,CK,73.67
+Organic C,CK,63.89
+Organic C,CK,69.52
+Organic C,CK,66.04
+Organic C,CK,64.46
+Organic C,CK,70.49
+Organic C,CK,64.22
+Organic C,CK,79.68
+Organic C,CK,66.63
+Organic C,CK,68.59
+Organic C,CK,89.69
+Organic C,CK,74.55
+Organic C,CK,88.81
+Organic C,CK,73.85
+Organic C,CK,65.82
+Organic C,CK,73.99
+Organic C,CK,53.13
+Organic C,CK,61.32
+Organic C,CK,73.05
+Organic C,CK,78.59
+Organic C,CK,57.65
+Organic C,CK,57.49
+Organic C,CK,76.6
+Organic C,CK,72.53
+Organic C,CK,69.51
+Organic C,CK,60.71
+Organic C,CK,59.6
+Organic C,Low,74.09
+Organic C,Low,82.38
+Organic C,Low,66.13
+Organic C,Low,76.6
+Organic C,Low,71.59
+Organic C,Low,70.02
+Organic C,Low,75.43
+Organic C,Low,65.7
+Organic C,Low,70.45
+Organic C,Low,74.14
+Organic C,Low,86.76
+Organic C,Low,61.96
+Organic C,Low,81.47
+Organic C,Low,74.41
+Organic C,Low,78.17
+Organic C,Low,61.34
+Organic C,Low,74.47
+Organic C,Low,70.43
+Organic C,Low,66.24
+Organic C,Low,64.7
+Organic C,Low,73.31
+Organic C,Low,81.64
+Organic C,Low,76.55
+Organic C,Low,67.45
+Organic C,Low,60.37
+Organic C,Low,60.1
+Organic C,Low,74.88
+Organic C,Low,72.61
+Organic C,Low,88.19
+Organic C,Low,66.83
+Organic C,Low,75.78
+Organic C,Low,78.19
+Organic C,Low,69.0
+Organic C,Low,62.77
+Organic C,Low,77.59
+Organic C,Mid,78.15
+Organic C,Mid,74.08
+Organic C,Mid,64.06
+Organic C,Mid,74.05
+Organic C,Mid,79.16
+Organic C,Mid,76.81
+Organic C,Mid,59.87
+Organic C,Mid,89.01
+Organic C,Mid,74.61
+Organic C,Mid,70.03
+Organic C,Mid,73.93
+Organic C,Mid,74.08
+Organic C,Mid,77.58
+Organic C,Mid,83.03
+Organic C,Mid,94.52
+Organic C,Mid,77.87
+Organic C,Mid,74.87
+Organic C,Mid,79.23
+Organic C,Mid,85.21
+Organic C,Mid,77.61
+Organic C,Mid,93.7
+Organic C,Mid,79.36
+Organic C,Mid,86.82
+Organic C,Mid,81.9
+Organic C,Mid,86.51
+Organic C,Mid,75.58
+Organic C,Mid,78.16
+Organic C,Mid,81.65
+Organic C,Mid,83.5
+Organic C,Mid,73.34
+Organic C,Mid,70.21
+Organic C,Mid,63.45
+Organic C,Mid,85.58
+Organic C,Mid,81.28
+Organic C,Mid,99.65
+Organic C,High,71.47
+Organic C,High,87.93
+Organic C,High,64.94
+Organic C,High,68.37
+Organic C,High,60.29
+Organic C,High,82.06
+Organic C,High,66.17
+Organic C,High,59.9
+Organic C,High,63.42
+Organic C,High,72.08
+Organic C,High,73.85
+Organic C,High,70.56
+Organic C,High,77.44
+Organic C,High,65.73
+Organic C,High,78.57
+Organic C,High,66.79
+Organic C,High,65.41
+Organic C,High,64.76
+Organic C,High,73.55
+Organic C,High,69.21
+Organic C,High,66.6
+Organic C,High,62.74
+Organic C,High,71.54
+Organic C,High,79.63
+Organic C,High,79.45
+Organic C,High,63.37
+Organic C,High,71.89
+Organic C,High,67.74
+Organic C,High,72.62
+Organic C,High,69.92
+Organic C,High,75.57
+Organic C,High,75.47
+Organic C,High,69.11
+Organic C,High,69.1
+Organic C,High,69.0
+Moisture,CK,79.72
+Moisture,CK,74.9
+Moisture,CK,78.0
+Moisture,CK,69.43
+Moisture,CK,80.16
+Moisture,CK,71.69
+Moisture,CK,77.99
+Moisture,CK,72.94
+Moisture,CK,79.05
+Moisture,CK,89.59
+Moisture,CK,78.8
+Moisture,CK,70.64
+Moisture,CK,65.37
+Moisture,CK,77.33
+Moisture,CK,73.96
+Moisture,CK,80.88
+Moisture,CK,65.37
+Moisture,CK,68.28
+Moisture,CK,82.06
+Moisture,CK,72.95
+Moisture,CK,88.39
+Moisture,CK,86.89
+Moisture,CK,63.19
+Moisture,CK,60.47
+Moisture,CK,66.81
+Moisture,CK,87.91
+Moisture,CK,70.9
+Moisture,CK,83.89
+Moisture,CK,79.39
+Moisture,CK,82.28
+Moisture,CK,64.76
+Moisture,CK,87.89
+Moisture,CK,70.74
+Moisture,CK,77.67
+Moisture,CK,72.21
+Moisture,Low,74.74
+Moisture,Low,75.98
+Moisture,Low,86.96
+Moisture,Low,74.25
+Moisture,Low,87.44
+Moisture,Low,76.55
+Moisture,Low,80.06
+Moisture,Low,85.28
+Moisture,Low,72.12
+Moisture,Low,79.63
+Moisture,Low,91.99
+Moisture,Low,66.65
+Moisture,Low,65.11
+Moisture,Low,80.17
+Moisture,Low,67.46
+Moisture,Low,77.71
+Moisture,Low,78.68
+Moisture,Low,74.46
+Moisture,Low,77.26
+Moisture,Low,79.82
+Moisture,Low,65.62
+Moisture,Low,70.43
+Moisture,Low,85.79
+Moisture,Low,75.04
+Moisture,Low,76.15
+Moisture,Low,79.41
+Moisture,Low,86.93
+Moisture,Low,78.24
+Moisture,Low,67.11
+Moisture,Low,80.11
+Moisture,Low,84.45
+Moisture,Low,75.64
+Moisture,Low,74.12
+Moisture,Low,67.57
+Moisture,Low,86.76
+Moisture,Mid,80.92
+Moisture,Mid,77.7
+Moisture,Mid,91.3
+Moisture,Mid,71.94
+Moisture,Mid,89.89
+Moisture,Mid,83.01
+Moisture,Mid,79.99
+Moisture,Mid,88.56
+Moisture,Mid,75.35
+Moisture,Mid,96.5
+Moisture,Mid,87.52
+Moisture,Mid,82.44
+Moisture,Mid,88.56
+Moisture,Mid,82.09
+Moisture,Mid,73.85
+Moisture,Mid,85.39
+Moisture,Mid,94.51
+Moisture,Mid,92.78
+Moisture,Mid,91.15
+Moisture,Mid,96.78
+Moisture,Mid,86.44
+Moisture,Mid,83.34
+Moisture,Mid,86.14
+Moisture,Mid,64.02
+Moisture,Mid,86.88
+Moisture,Mid,86.22
+Moisture,Mid,90.51
+Moisture,Mid,93.56
+Moisture,Mid,73.95
+Moisture,Mid,65.33
+Moisture,Mid,90.98
+Moisture,Mid,84.11
+Moisture,Mid,85.98
+Moisture,Mid,83.72
+Moisture,Mid,91.62
+Moisture,High,86.33
+Moisture,High,81.65
+Moisture,High,73.69
+Moisture,High,85.43
+Moisture,High,85.71
+Moisture,High,70.63
+Moisture,High,75.51
+Moisture,High,94.22
+Moisture,High,72.58
+Moisture,High,85.22
+Moisture,High,72.48
+Moisture,High,79.9
+Moisture,High,56.86
+Moisture,High,75.04
+Moisture,High,83.23
+Moisture,High,67.74
+Moisture,High,70.08
+Moisture,High,73.76
+Moisture,High,73.83
+Moisture,High,81.77
+Moisture,High,82.87
+Moisture,High,83.97
+Moisture,High,62.13
+Moisture,High,68.63
+Moisture,High,67.35
+Moisture,High,80.84
+Moisture,High,69.93
+Moisture,High,74.95
+Moisture,High,60.81
+Moisture,High,65.43
+Moisture,High,80.0
+Moisture,High,77.01
+Moisture,High,63.48
+Moisture,High,70.15
+Moisture,High,74.63
+Density,CK,86.83
+Density,CK,84.51
+Density,CK,77.69
+Density,CK,73.62
+Density,CK,80.63
+Density,CK,84.77
+Density,CK,84.56
+Density,CK,78.49
+Density,CK,81.7
+Density,CK,86.43
+Density,CK,87.32
+Density,CK,77.13
+Density,CK,83.85
+Density,CK,85.84
+Density,CK,80.29
+Density,CK,93.86
+Density,CK,78.58
+Density,CK,89.57
+Density,CK,61.71
+Density,CK,101.83
+Density,CK,87.78
+Density,CK,91.02
+Density,CK,77.11
+Density,CK,79.52
+Density,CK,68.5
+Density,CK,93.63
+Density,CK,84.71
+Density,CK,72.78
+Density,CK,72.57
+Density,CK,75.05
+Density,CK,79.86
+Density,CK,71.83
+Density,CK,80.71
+Density,CK,80.2
+Density,CK,94.27
+Density,Low,79.15
+Density,Low,81.22
+Density,Low,92.33
+Density,Low,72.91
+Density,Low,77.2
+Density,Low,76.88
+Density,Low,85.8
+Density,Low,97.48
+Density,Low,90.83
+Density,Low,78.04
+Density,Low,96.82
+Density,Low,92.35
+Density,Low,87.3
+Density,Low,94.24
+Density,Low,85.64
+Density,Low,84.16
+Density,Low,91.56
+Density,Low,81.97
+Density,Low,78.07
+Density,Low,78.39
+Density,Low,77.4
+Density,Low,81.34
+Density,Low,73.1
+Density,Low,92.21
+Density,Low,75.73
+Density,Low,78.07
+Density,Low,75.91
+Density,Low,91.1
+Density,Low,96.1
+Density,Low,88.82
+Density,Low,79.48
+Density,Low,91.16
+Density,Low,92.88
+Density,Low,89.48
+Density,Low,72.56
+Density,Mid,100.02
+Density,Mid,96.6
+Density,Mid,78.46
+Density,Mid,107.67
+Density,Mid,81.16
+Density,Mid,84.32
+Density,Mid,91.08
+Density,Mid,95.44
+Density,Mid,87.18
+Density,Mid,98.72
+Density,Mid,94.4
+Density,Mid,87.6
+Density,Mid,90.04
+Density,Mid,93.96
+Density,Mid,84.48
+Density,Mid,97.82
+Density,Mid,87.36
+Density,Mid,91.78
+Density,Mid,83.85
+Density,Mid,102.88
+Density,Mid,90.69
+Density,Mid,87.05
+Density,Mid,84.04
+Density,Mid,89.92
+Density,Mid,93.84
+Density,Mid,92.85
+Density,Mid,81.7
+Density,Mid,92.92
+Density,Mid,73.19
+Density,Mid,83.35
+Density,Mid,116.01
+Density,Mid,93.49
+Density,Mid,96.92
+Density,Mid,101.56
+Density,Mid,93.98
+Density,High,88.32
+Density,High,72.07
+Density,High,82.21
+Density,High,76.46
+Density,High,89.75
+Density,High,71.57
+Density,High,77.3
+Density,High,81.76
+Density,High,89.8
+Density,High,84.06
+Density,High,98.19
+Density,High,82.88
+Density,High,79.73
+Density,High,79.2
+Density,High,73.38
+Density,High,88.69
+Density,High,83.66
+Density,High,78.2
+Density,High,81.1
+Density,High,85.61
+Density,High,73.33
+Density,High,74.91
+Density,High,78.67
+Density,High,92.34
+Density,High,80.68
+Density,High,72.96
+Density,High,88.18
+Density,High,88.1
+Density,High,94.95
+Density,High,77.68
+Density,High,85.32
+Density,High,63.75
+Density,High,79.63
+Density,High,85.94
+Density,High,78.43

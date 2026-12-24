@@ -1,0 +1,25 @@
+city,sector,emission
+City A,Transport,21.13
+City A,Industry,25.07
+City A,Residential,15.77
+City A,Services,13.82
+City B,Transport,12.99
+City B,Industry,32.13
+City B,Residential,10.37
+City B,Services,20.0
+City C,Transport,5.13
+City C,Industry,13.74
+City C,Residential,23.2
+City C,Services,12.71
+City D,Transport,8.5
+City D,Industry,10.09
+City D,Residential,6.74
+City D,Services,13.4
+City E,Transport,17.45
+City E,Industry,10.93
+City E,Residential,34.01
+City E,Services,18.61
+City F,Transport,41.99
+City F,Industry,10.24
+City F,Residential,20.99
+City F,Services,15.29
