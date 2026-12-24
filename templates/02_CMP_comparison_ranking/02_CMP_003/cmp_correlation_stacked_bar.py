@@ -45,34 +45,53 @@ def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     return fig, fig.subplot_mosaic(mosaic, **grid) if mosaic else fig.subplots(**grid)
 
 
+def ink_on(rgba):
+    """Readable text colour for a filled cell."""
+    r, g, b = rgba[:3]
+    return "white" if 0.299 * r + 0.587 * g + 0.114 * b < 0.56 else INK
+
+
 def demo_data():
     rng = np.random.default_rng(3)
-    factors = ["Climate", "Soil", "Terrain", "Vegetation", "Human"]
-    rows = [[z, f, v] for z in ["North", "East", "Central", "West", "South"]
-            for f, v in zip(factors, rng.dirichlet((4, 3, 2, 3, 2)) * rng.uniform(.55, .85))]
-    return pd.DataFrame(rows, columns=["region", "factor", "r2"]).round(3)
+    factors = ["Elevation", "Slope", "Aspect", "Rain", "Heat", "Soil", "Vegetation", "Human"]
+    rows = []
+    for k, zone in enumerate(["Humid", "Semi-humid", "Semi-arid", "Arid"]):
+        for i, season in enumerate(["Spring", "Summer", "Autumn", "Winter"]):
+            part = rng.dirichlet(np.array([3, 2, 1.2, 3 + k, 2 + i, 2, 3 - .5 * k, 1.5]) * 1.6) * (.88 - .09 * k + .08 * np.sin(i * 1.7))
+            rows += [[f"{zone}|{season}", f, v] for f, v in zip(factors, part)]
+    return pd.DataFrame(rows, columns=["region", "factor", "r2"]).round(4)
 
 
 def draw(data):
-    wide = data.pivot(index="region", columns="factor", values="r2")
-    wide = wide[wide.mean().sort_values(ascending=False).index]
-    wide = wide.loc[wide.sum(axis=1).sort_values().index]
-    fig, ax = canvas("Explained variance by driver and region",
-                     "Stacked relative importance (R²); regions sorted by total", (7.2, 4.2))
-    left = np.zeros(len(wide))
-    for i, name in enumerate(wide):
-        value = wide[name].to_numpy()
-        ax.barh(wide.index, value, left=left, height=.62, color=PALETTE[i], edgecolor="white", lw=1.6, label=name)
-        for y, (v, x) in enumerate(zip(value, left)):
+    table = data.pivot(index="region", columns="factor", values="r2")[data["factor"].unique()].loc[data["region"].unique()]
+    zones = [r.split("|")[0] for r in table.index]
+    total, names = table.sum(axis=1), list(dict.fromkeys(zones))
+    lead = table.sum().idxmax()
+    tones = ["#6A1B4D", "#B3325F", "#E2685A", "#F5A65B", "#F7DC8C", "#9BD0B0", "#3E9FA3", "#23577E"]
+    fig, ax = canvas(f"{lead} explains the largest share across zones", "Stacked relative importance (R²) by season; numbers on top = total; ring = mean composition of the zone", (9, 6.6))
+    at = np.arange(len(table)) + .7 * np.array([names.index(z) for z in zones])
+    base = np.zeros(len(table))
+    for c, shade in zip(table, tones):
+        ax.bar(at, table[c], .86, bottom=base, color=shade, edgecolor="white", lw=.8, label=c)
+        for x, b, v in zip(at, base, table[c]):
             if v > .055:
-                ax.text(x + v / 2, y, f"{v:.2f}", ha="center", va="center", size=8, color=INK if i == 1 else "white")
-        left += value
-    for y, total in enumerate(left):
-        ax.text(total + .012, y, f"{total:.2f}", va="center", weight="bold")
-    ax.set(xlabel="Explained variance (R²)", xlim=(0, 1))
-    ax.spines["left"].set_visible(False)
-    ax.tick_params(axis="y", length=0, labelcolor=INK)
-    ax.legend(ncols=5, loc="lower left", bbox_to_anchor=(0, 1), columnspacing=1.2, handlelength=1)
+                ax.text(x, b + v / 2, f"{v:.2f}"[1:], ha="center", va="center", size=7, color=ink_on(matplotlib.colors.to_rgb(shade)))
+        base += table[c].to_numpy()
+    for x, v in zip(at, total):
+        ax.text(x, v + .012, f"{v:.2f}", ha="center", size=8, weight="bold")
+    top = total.max() * 1.62
+    for name in names:
+        here = at[[z == name for z in zones]]
+        ax.axvspan(here[0] - .6, here[-1] + .6, color="#F3F5F7", zorder=0, lw=0)
+        ax.text(here.mean(), -.17 * top, name, ha="center", weight="bold")
+        ax.plot([here[0] - .45, here[-1] + .45], [-.135 * top] * 2, color=INK, lw=1, clip_on=False)
+        ring = ax.inset_axes([here.mean() - 1.75, total.max() * 1.1, 3.5, top * .33], transform=ax.transData)
+        ring.pie(table[[z == name for z in zones]].mean(), colors=tones, startangle=90, wedgeprops={"width": .42, "edgecolor": "white", "lw": .7})
+        ring.text(0, 0, f"{total[[z == name for z in zones]].mean():.2f}", ha="center", va="center", size=8.5, weight="bold")
+    ax.set_xticks(at, [r.split("|")[1] for r in table.index], rotation=45, ha="right", rotation_mode="anchor", size=8.5)
+    ax.set(ylabel="Explained variance, R²", ylim=(0, top), xlim=(at[0] - .7, at[-1] + .7), yticks=np.arange(0, total.max() + .1, .2))
+    ax.spines[:].set_visible(True)
+    ax.legend(ncols=4, loc="lower center", bbox_to_anchor=(.5, 1), columnspacing=1.2)
     return fig
 
 

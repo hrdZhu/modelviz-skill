@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib import font_manager
+from matplotlib.colors import LinearSegmentedColormap, Normalize
 from scipy.interpolate import PchipInterpolator
 
 matplotlib.use("Agg")
@@ -46,31 +47,45 @@ def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     return fig, fig.subplot_mosaic(mosaic, **grid) if mosaic else fig.subplots(**grid)
 
 
+def scale_bar(fig, artist, ax, label, **options):
+    bar = fig.colorbar(artist, ax=ax, **{"shrink": 0.7, "aspect": 24, "pad": 0.02, **options})
+    bar.outline.set_visible(False)
+    bar.ax.tick_params(length=0, labelsize=8)
+    bar.set_label(label, size=8.5, color=MUTED)
+    return bar
+
+
 def demo_data():
     rng = np.random.default_rng(13)
-    years = np.arange(2010, 2025)
-    rows = [[y, s, 20 + 8 * i + 6 * np.sin((y - 2010) / 2.5 + i) + 1.5 * i * (y - 2010) / 3 + rng.normal(0, .8)]
-            for i, s in enumerate(["Hainan", "Yunnan", "Hubei", "Shanxi", "Jilin"]) for y in years]
+    names = ["Hainan", "Yunnan", "Guizhou", "Hunan", "Hubei", "Henan", "Shanxi", "Hebei", "Liaoning", "Jilin", "Heilongjiang"]
+    years = np.arange(2004, 2025)
+    rows = [[y, s, 14 + 5.4 * i + 5 * np.sin((y - 2004) / 2.6 + i * .7) + .16 * (i + 1) * (y - 2004) + rng.normal(0, 1)] for i, s in enumerate(names) for y in years]
     return pd.DataFrame(rows, columns=["year", "series", "value"]).round(2)
 
 
 def draw(data):
-    fig, ax = canvas("Five provinces, one rising front", "Ribbon height = index value; depth separates provinces",
-                     (7, 5.6), subplot_kw={"projection": "3d"})
-    names = data["series"].unique()
+    table = data.pivot(index="year", columns="series", values="value")[data["series"].unique()]
+    rise = table.iloc[-1] - table.iloc[0]
+    fig, ax = canvas(f"{rise.idxmax()} gained the most, {rise.max():.0f} points", "Ribbon height and colour = index value; curtains drop to the floor; depth separates provinces", (8, 7), subplot_kw={"projection": "3d"})
+    names, year = list(table), table.index.to_numpy(float)
+    dawn = LinearSegmentedColormap.from_list("dawn", ["#23316B", "#2C7FA6", "#5EC0A4", "#F3DB74", "#EF8A4A", "#B6264F"])
+    norm = Normalize(table.min().min(), table.max().max())
     for i, name in reversed(list(enumerate(names))):
-        part = data[data["series"] == name]
-        t = np.linspace(part["year"].min(), part["year"].max(), 90)
-        z = PchipInterpolator(part["year"], part["value"])(t)
-        ax.plot_surface(np.c_[t, t], np.tile([i - .24, i + .24], (90, 1)), np.c_[z, z], color=PALETTE[i], shade=True,
-                        lw=0, rstride=1, cstride=1)
-        ax.plot(t, np.full(90, i - .24), z, color="white", lw=.7)
-        ax.text(t[-1] + .6, i, z[-1], name, size=8.5, weight="bold")
-    ax.set(yticks=range(len(names)), yticklabels=[], zlabel="Index", box_aspect=(1.7, 1.2, .8))
-    ax.view_init(24, -62)
+        t = np.linspace(year[0], year[-1], 121)
+        z = PchipInterpolator(year, table[name])(t)
+        ax.plot_surface(np.c_[t, t], np.tile([i - .36, i + .36], (121, 1)), np.c_[z, z], facecolors=dawn(norm(np.c_[z, z])), shade=False, lw=0, rstride=1, cstride=1)
+        ax.fill_between(t, i - .36, z, t, i - .36, 0, color=dawn(norm(z.mean())), alpha=.2, lw=0)
+        for edge in (-.36, .36):
+            ax.plot(t, np.full(121, i + edge), z, color=INK, lw=.5)
+        for x, v in zip(year[::4], table[name].iloc[::4]):
+            ax.plot([x, x], [i - .36] * 2, [0, v], color=dawn(norm(v)), lw=.7)
+    ax.set_yticks(range(len(names)), names, size=7.5, ha="left", va="center")
+    ax.set(zlabel="Index", zlim=(0, norm.vmax), box_aspect=(1.5, 1.5, .95))
+    ax.view_init(26, -58)
     for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
-        axis.set_pane_color((.965, .975, .985, 1))
-        axis._axinfo["grid"]["color"] = "white"
+        axis.set_pane_color((.975, .98, .985, 1))
+        axis._axinfo["grid"]["color"] = HAIR
+    scale_bar(fig, plt.cm.ScalarMappable(norm, dawn), ax, "Index", shrink=.5, location="left")
     return fig
 
 

@@ -12,8 +12,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib import font_manager
+from matplotlib.colors import LinearSegmentedColormap
 from scipy import stats
+from sklearn.linear_model import Ridge
 from sklearn.metrics import r2_score
+from sklearn.svm import SVR
 
 matplotlib.use("Agg")
 
@@ -47,10 +50,6 @@ def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     return fig, fig.subplot_mosaic(mosaic, **grid) if mosaic else fig.subplots(**grid)
 
 
-def panel(ax, text):
-    ax.set_title(text, loc="left", size=9.5, weight="bold", pad=7)
-
-
 def smooth(x, y, grid, width):
     """Local-linear kernel regression evaluated on ``grid``."""
     x, y, curve = np.asarray(x, float), np.asarray(y, float), []
@@ -72,39 +71,52 @@ def curve(ax, start, end, bend, **style):
 def demo_data():
     rng = np.random.default_rng(5)
     rows = []
-    for m, s, bend in (("Linear", 5, .012), ("Forest", 3.4, .003), ("Boosting", 2.4, 0)):
-        y = rng.normal(40, 13, 160).clip(5, 80)
-        rows += [[m, a, p] for a, p in zip(y, y - bend * (y - 40) ** 2 + rng.normal(0, s, 160))]
-    return pd.DataFrame(rows, columns=["model", "observed", "predicted"]).round(2)
+    for name, noise, curve_ in (("Linear", 5, .010), ("Ridge", 4.4, .008), ("SVR", 3.4, .004), ("Forest", 2.9, .002), ("Boosting", 2, 0), ("Stacking", 1.7, 0)):
+        x = rng.normal(40, 12, 420).clip(5, 75)
+        rows.append(pd.DataFrame({"model": name, "observed": x, "predicted": x - curve_ * (x - 40) ** 2 + 1.2 * (curve_ > 0) + rng.normal(0, noise, 420)}))
+    return pd.concat(rows).round(3)
 
 
 def draw(data):
-    models, k = data["model"].unique(), data["model"].nunique()
-    data = data.assign(error=data["predicted"] - data["observed"])
-    lim, elim = (data["observed"].min() - 3, data["observed"].max() + 3), data["error"].abs().max() * 1.05
-    fig, axes = canvas("Boosting removes the curvature left by the linear model", "Top: predicted versus observed; middle: residual trend; bottom: error distribution", (8.8, 6.6), nrows=3, ncols=k, height_ratios=[1.6, 1, .7], sharey="row")
-    for j, name in enumerate(models):
-        part, color = data[data["model"] == name], PALETTE[j]
-        a, b, c = axes[:, j]
-        a.plot(lim, lim, color=INK, lw=1, ls="--")
-        a.scatter(part["observed"], part["predicted"], s=14, color=color, alpha=.6, lw=0)
-        a.text(.05, .95, f"R² = {r2_score(part['observed'], part['predicted']):.3f}\nMAE = {part['error'].abs().mean():.2f}", transform=a.transAxes, va="top")
-        a.set(xlim=lim)
-        panel(a, name)
-        order = np.sort(part["observed"])
-        b.axhline(0, color=INK, lw=.9)
-        b.scatter(part["observed"], part["error"], s=10, color=color, alpha=.45, lw=0)
-        b.plot(order, smooth(part["observed"], part["error"], order, 6), color=INK, lw=2)
-        b.set(xlim=lim, ylim=(-elim, elim), xlabel="Observed")
-        grid = np.linspace(-elim, elim, 200)
-        c.fill_between(grid, stats.gaussian_kde(part["error"])(grid), color=color, alpha=.4, lw=0)
-        c.axvline(part["error"].mean(), color=color, lw=1.6)
-        c.axvline(0, color=INK, lw=.9)
-        c.text(.98, .85, f"bias {part['error'].mean():+.2f}\ns.d. {part['error'].std():.2f}", transform=c.transAxes, ha="right", va="top", size=8)
-        c.set(yticks=[], xlabel="Error", xlim=(-elim, elim))
-        c.spines["left"].set_visible(False)
-    axes[0, 0].set_ylabel("Predicted")
-    axes[1, 0].set_ylabel("Residual")
+    models = list(data["model"].unique())
+    rmse = data.assign(e=(data["predicted"] - data["observed"]) ** 2).groupby("model")["e"].mean() ** .5
+    fig = canvas(f"{rmse.idxmin()} cuts the error to {rmse.min():.1f}, against {rmse.max():.1f} for {rmse.idxmax().lower()}", "Each block: joint density with marginal histograms, 1:1 line and fit, residuals below with a local trend", (10.4, 7.6), mosaic=[["x"]])[0]
+    fig.axes[0].remove()
+    outer = fig.add_gridspec(2, 3)
+    lava = LinearSegmentedColormap.from_list("lava", ["#2B2F77", "#6B3FA0", "#C8374A", "#F28C38", "#FBE08A"])
+    lim = [data[["observed", "predicted"]].min().min() - 2, data[["observed", "predicted"]].max().max() + 2]
+    bins = np.linspace(*lim, 30)
+    for k, m in enumerate(models):
+        x, y = data.loc[data["model"] == m, ["observed", "predicted"]].to_numpy().T
+        inner = outer[k // 3, k % 3].subgridspec(3, 2, height_ratios=[1, 4.4, 1.3], width_ratios=[5, 1], hspace=.02, wspace=.02)
+        top, main, side, rest = (fig.add_subplot(inner[c]) for c in ((0, 0), (1, 0), (1, 1), (2, 0)))
+        heat = stats.gaussian_kde([x, y])([x, y])
+        order = heat.argsort()
+        main.plot(lim, lim, color=INK, lw=1, ls="--")
+        main.scatter(x[order], y[order], c=heat[order], cmap=lava, s=9, lw=0)
+        fit = stats.linregress(x, y)
+        main.plot(lim, fit.intercept + fit.slope * np.array(lim), color="#1B9AAA", lw=1.6)
+        main.text(.04, .96, f"{m}\nR² {r2_score(x, y):.3f}\nRMSE {rmse[m]:.2f}\nMAE {np.abs(y - x).mean():.2f}\nn = {len(x)}", transform=main.transAxes, va="top", size=7.6, linespacing=1.25)
+        main.set(xlim=lim, ylim=lim)
+        main.tick_params(labelsize=7, labelbottom=False)
+        for ax, v, way in ((top, x, "vertical"), (side, y, "horizontal")):
+            count, _, patches = ax.hist(v, bins, orientation=way)
+            for c, patch in zip(count, patches):
+                patch.set_facecolor(lava(.05 + .8 * c / count.max()))
+            ax.axis("off")
+        top.set_xlim(lim), side.set_ylim(lim)
+        rest.axhline(0, color=INK, lw=.8)
+        rest.scatter(x, y - x, s=4, color="#6B3FA0", alpha=.45, lw=0)
+        grid = np.linspace(*np.quantile(x, [.02, .98]), 50)
+        rest.plot(grid, smooth(x, y - x, grid, 4), color="#F28C38", lw=1.7)
+        rest.set(xlim=lim, ylim=(-17, 17))
+        rest.tick_params(labelsize=7)
+        for ax in (main, rest):
+            ax.spines[:].set_visible(True)
+        if k % 3 == 0:
+            main.set_ylabel("Predicted", size=8.5), rest.set_ylabel("Error", size=8.5)
+        if k > 2:
+            rest.set_xlabel("Observed", size=8.5)
     return fig
 
 

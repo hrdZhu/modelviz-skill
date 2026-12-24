@@ -64,28 +64,36 @@ def swarm(values, bins=28, width=0.36):
 
 def demo_data():
     rng = np.random.default_rng(4)
-    return pd.DataFrame({"group": ["Urban"] * 70 + ["Rural"] * 60, "value": np.r_[rng.lognormal(3.5, .35, 70), rng.lognormal(3.15, .4, 60)]}).round(2)
+    shape = {"Urban": (3.55, .33), "Suburb": (3.35, .3), "Farm": (3.12, .34), "Forest": (2.85, .3), "Coast": (2.98, .26)}
+    return pd.DataFrame([[g, v] for g, (m, s) in shape.items() for v in rng.lognormal(m, s, 120)], columns=["group", "value"]).round(2)
 
 
 def draw(data):
-    names = data["group"].unique()
-    a, b = (data.loc[data["group"] == g, "value"].to_numpy() for g in names)
-    test = stats.mannwhitneyu(a, b)
-    effect = 2 * test.statistic / (len(a) * len(b)) - 1
-    fig, ax = canvas(f"{names[0]} exposure is higher than {names[1].lower()}", f"Wilcoxon rank-sum U = {test.statistic:.0f}, p = {test.pvalue:.1e}, rank-biserial r = {effect:.2f}", (5.8, 5))
-    top = data["value"].max()
-    for k, value in enumerate((a, b)):
-        grid = np.linspace(value.min() - 4, value.max() + 4, 200)
-        density, side = stats.gaussian_kde(value)(grid), 2 * k - 1
-        ax.fill_betweenx(grid, k + side * .16, k + side * (.16 + .38 * density / density.max()), color=PALETTE[k], alpha=.35, lw=0)
-        ax.scatter(k - side * .2 + swarm(value, width=.09), value, s=15, color=PALETTE[k], alpha=.75, lw=0)
-        q = np.percentile(value, [25, 50, 75])
-        ax.plot([k, k], np.percentile(value, [5, 95]), color=INK, lw=1.2)
-        ax.plot([k, k], q[[0, 2]], color=INK, lw=8, solid_capstyle="butt")
-        ax.scatter(k, q[1], s=34, color="white", zorder=4)
-    ax.plot([0, 0, 1, 1], top * np.array([1.05, 1.08, 1.08, 1.05]), color=INK, lw=1)
-    ax.text(.5, top * 1.085, stars(test.pvalue) or "n.s.", ha="center", size=12)
-    ax.set(xticks=[0, 1], xticklabels=[f"{n}\nn = {len(v)}" for n, v in zip(names, (a, b))], ylabel="PM2.5 exposure, µg/m³", xlim=(-.65, 1.65), ylim=(0, top * 1.17))
+    groups = list(data["group"].unique())
+    part = [data.loc[data["group"] == g, "value"].to_numpy() for g in groups]
+    p = [stats.mannwhitneyu(part[0], v).pvalue for v in part[1:]]
+    order = np.argsort([np.median(v) for v in part])
+    fig, ax = canvas(f"{groups[order[-1]]} exposure is highest, {groups[order[0]].lower()} lowest", f"Half violin, box and every sample (n = {len(part[0])} each); brackets = rank-sum test against {groups[0].lower()}", (7.6, 6.6))
+    tones = ["#C8374A", "#F0913A", "#E6C229", "#2A9D8F", "#3D6FB6", "#7B4EA3"]
+    lo, hi = data["value"].min(), data["value"].max()
+    grid = np.linspace(lo - 2, hi + 2, 300)
+    for k, (value, c) in enumerate(zip(part, tones)):
+        d = stats.gaussian_kde(value)(grid)
+        ax.fill_betweenx(grid, k + .1, k + .1 + d / d.max() * .4, color=c, alpha=.35, lw=0)
+        ax.plot(k + .1 + d / d.max() * .4, grid, color=c, lw=1.3)
+        for q in np.quantile(value, [.25, .5, .75]):
+            ax.plot([k + .1, k + .1 + np.interp(q, grid, d) / d.max() * .4], [q, q], color="white", lw=1.2)
+        ax.scatter(k - .24 + .5 * swarm(value, 34, .3), value, s=9, color=c, alpha=.75, lw=0)
+        ax.boxplot([value], positions=[k + .02], widths=.13, patch_artist=True, showfliers=False, boxprops={"facecolor": c, "edgecolor": INK, "lw": .9}, medianprops={"color": "white", "lw": 1.6})
+        ax.scatter(k + .02, value.mean(), marker="D", s=20, color="white", edgecolor=INK, lw=.8, zorder=6)
+        ax.text(k + .2, lo - .045 * (hi - lo), f"median {np.median(value):.1f}", ha="center", size=8, color=c, weight="bold")
+    for k, q in enumerate(p):
+        y = hi + (.05 + .065 * k) * (hi - lo)
+        ax.plot([0, 0, k + 1, k + 1], [y - 1, y, y, y - 1], color=INK, lw=.9)
+        ax.text((k + 1) / 2, y, stars(q) or "n.s.", ha="center", va="bottom", size=9)
+    ax.set_xticks(range(len(groups)), groups, size=10)
+    ax.set(ylabel="PM2.5 exposure, µg/m³", xlim=(-.6, len(groups) - .35))
+    ax.spines[:].set_visible(True)
     ax.grid(axis="y")
     return fig
 

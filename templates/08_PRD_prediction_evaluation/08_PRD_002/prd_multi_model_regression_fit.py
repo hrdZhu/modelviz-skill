@@ -2,7 +2,7 @@
 
 用多面板预测-实测散点图比较多个回归模型拟合效果。
 
-数据列（data/data.csv，示例为模拟数据）：observed, Ridge, KNN, SVR, Forest, Boosting, MLP
+数据列（data/data.csv，示例为模拟数据）：split, observed, Ridge, KNN, SVR, Forest, Boosting, MLP
 替换数据时保持列名，或在 draw() 开头重命名。
 """
 from pathlib import Path
@@ -39,9 +39,6 @@ plt.rcParams.update({
     "axes.prop_cycle": plt.cycler(color=PALETTE), "pdf.fonttype": 42, "svg.fonttype": "none",
 })
 
-SEQ = LinearSegmentedColormap.from_list(
-    "mineral", ["#EFF5F9", "#A9C9DE", "#5690BA", "#23609E", "#0E2F55"])
-
 
 def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     """Figure with a left-aligned headline; axes come from ``mosaic`` or ``subplots`` kwargs."""
@@ -53,35 +50,49 @@ def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     return fig, fig.subplot_mosaic(mosaic, **grid) if mosaic else fig.subplots(**grid)
 
 
-def panel(ax, text):
-    ax.set_title(text, loc="left", size=9.5, weight="bold", pad=7)
-
-
 def demo_data():
     rng = np.random.default_rng(2)
-    y = rng.gamma(5, 6, 200)
-    return pd.DataFrame({"observed": y} | {n: a + b * y + rng.normal(0, s, 200) for n, a, b, s in
-                        (("Ridge", 8, .68, 6), ("KNN", 5, .8, 6.4), ("SVR", 3, .88, 4.6), ("Forest", 2, .93, 3.6), ("Boosting", 1, .97, 2.7), ("MLP", -1, 1.02, 4))}).round(2)
+    n = 520
+    y = rng.normal(48, 15, n).clip(5, 95)
+    out = {"split": np.where(np.arange(n) < 380, "Train", "Test"), "observed": y}
+    test = np.arange(n) >= 380
+    for k, (name, noise, bend) in enumerate((("Ridge", 7, .5), ("KNN", 6, .4), ("SVR", 4.8, .22), ("Forest", 3.9, .15), ("Boosting", 2.8, .06), ("MLP", 3.4, .1))):
+        out[name] = y + bend * (48 - y) + rng.normal(0, noise, n) * (1 + .45 * test)
+    return pd.DataFrame(out).round(2)
 
 
 def draw(data):
-    y, models = data["observed"], data.columns[1:]
-    rmse = ((data[models].sub(y, axis=0)) ** 2).mean() ** .5
-    order = rmse.sort_values().index
-    top = data.to_numpy().max() * 1.03
-    fig, axes = canvas(f"{order[0]} tracks the observations most closely", "Panels sorted by RMSE; colour = local point density; orange = fitted line, dashed = 1:1", (8.4, 5.9), nrows=2, ncols=3, sharex=True, sharey=True)
-    for k, (ax, name) in enumerate(zip(axes.flat, order)):
-        z = stats.gaussian_kde([y, data[name]])([y, data[name]])
-        s = z.argsort()
-        ax.plot([0, top], [0, top], color=INK, lw=1, ls="--")
-        ax.scatter(y.iloc[s], data[name].iloc[s], c=z[s], cmap=SEQ, vmin=-z.max() * .25, s=15, lw=0)
-        fit = stats.linregress(y, data[name])
-        ax.plot([0, top], [fit.intercept, fit.intercept + fit.slope * top], color=PALETTE[1])
-        ax.text(.05, .95, f"R² = {r2_score(y, data[name]):.3f}\nRMSE = {rmse[name]:.2f}\nslope = {fit.slope:.2f}", transform=ax.transAxes, va="top", size=8)
-        ax.set(xlim=(0, top), ylim=(0, top), aspect="equal")
-        panel(ax, f"{k + 1}  {name}")
-    fig.supxlabel("Observed", size=9)
-    fig.supylabel("Predicted", size=9)
+    models = list(data.columns[2:])
+    held = data[data["split"] == "Test"]
+    score = {m: r2_score(held["observed"], held[m]) for m in models}
+    models.sort(key=score.get, reverse=True)
+    fig, axes = canvas(f"{models[0]} tracks the observations most closely (test R² = {score[models[0]]:.2f})", "Grey-to-colour = training density, orange = test samples; band = 95% prediction interval, dashed = 1:1", (9.8, 7.2), nrows=2, ncols=3, sharex=True, sharey=True, gridspec_kw={"wspace": .02, "hspace": .02})
+    sea = LinearSegmentedColormap.from_list("sea", ["#BFD9E8", "#4FA3B8", "#1F5F8B", "#2B2F77"])
+    train, lim = data[data["split"] == "Train"], [data.iloc[:, 1:].min().min() - 3, data.iloc[:, 1:].max().max() + 3]
+    for k, (ax, m) in enumerate(zip(axes.flat, models)):
+        x, y = train["observed"].to_numpy(), train[m].to_numpy()
+        heat = stats.gaussian_kde([x, y])([x, y])
+        order = heat.argsort()
+        ax.plot(lim, lim, color=INK, lw=1, ls="--", zorder=1)
+        fit, grid = stats.linregress(x, y), np.linspace(*lim, 60)
+        half = 1.96 * np.std(y - fit.intercept - fit.slope * x)
+        ax.fill_between(grid, fit.intercept + fit.slope * grid - half, fit.intercept + fit.slope * grid + half, color="#4FA3B8", alpha=.14, lw=0)
+        ax.scatter(x[order], y[order], c=heat[order], cmap=sea, s=13, lw=0, label="Train")
+        ax.scatter(held["observed"], held[m], s=15, color="#F08A24", edgecolor="white", lw=.35, marker="D", alpha=.9, label="Test")
+        ax.plot(grid, fit.intercept + fit.slope * grid, color="#C8374A", lw=1.7)
+        lines = [f"{s:<5} R² {r2_score(q['observed'], q[m]):.2f}  RMSE {np.sqrt(((q['observed'] - q[m]) ** 2).mean()):.1f}" for s, q in (("Train", train), ("Test", held))]
+        ax.text(.97, .04, "\n".join(lines) + f"\ny = {fit.slope:.2f}x + {fit.intercept:.1f}", transform=ax.transAxes, ha="right", va="bottom", size=7.8, bbox={"fc": "white", "ec": "#C9D2DA", "lw": .7, "alpha": .9, "pad": 3})
+        ax.text(.04, .95, f"{k + 1}  {m}", transform=ax.transAxes, va="top", weight="bold", size=10)
+        ax.set(xlim=lim, ylim=lim)
+        ax.spines[:].set_visible(True)
+        inset = ax.inset_axes([.05, .6, .27, .2])
+        inset.hist(held[m] - held["observed"], 14, color="#F08A24", alpha=.8)
+        inset.axvline(0, color=INK, lw=.8)
+        inset.set(yticks=[], facecolor="none")
+        inset.tick_params(labelsize=6, length=2)
+    axes[0, 0].legend(loc="center right", handletextpad=.2, borderpad=0)
+    fig.supxlabel("Observed", size=9.5)
+    fig.supylabel("Predicted", size=9.5)
     return fig
 
 

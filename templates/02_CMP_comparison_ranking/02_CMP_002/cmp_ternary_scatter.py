@@ -12,7 +12,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib import font_manager
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.lines import Line2D
 from matplotlib.patches import Polygon
+from scipy import stats
 
 matplotlib.use("Agg")
 
@@ -46,43 +49,59 @@ def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     return fig, fig.subplot_mosaic(mosaic, **grid) if mosaic else fig.subplots(**grid)
 
 
+def scale_bar(fig, artist, ax, label, **options):
+    bar = fig.colorbar(artist, ax=ax, **{"shrink": 0.7, "aspect": 24, "pad": 0.02, **options})
+    bar.outline.set_visible(False)
+    bar.ax.tick_params(length=0, labelsize=8)
+    bar.set_label(label, size=8.5, color=MUTED)
+    return bar
+
+
 def demo_data():
     rng = np.random.default_rng(2)
     rows = []
-    for name, alpha in (("Topsoil", (6, 3, 2)), ("Subsoil", (2.5, 4, 5)), ("Sediment", (2, 8, 2))):
-        for part in rng.dirichlet(alpha, 28):
-            rows.append([name, *part, part[1] * 60 + rng.uniform(5, 40)])
-    return pd.DataFrame(rows, columns=["group", "sand", "silt", "clay", "carbon"]).round(4)
+    for name, mean in {"Topsoil": (9, 6, 4), "Subsoil": (4, 8, 7), "Sediment": (3, 11, 3), "Loess": (6, 3, 9)}.items():
+        parts = rng.dirichlet(np.array(mean) * 1.3, 95) * 100
+        rows += [[name, *p, 6 + .35 * p[2] + .1 * p[1] + rng.normal(0, 3)] for p in parts]
+    return pd.DataFrame(rows, columns=["group", "sand", "silt", "clay", "carbon"]).round(2)
 
 
 def draw(data):
-    parts = ["sand", "silt", "clay"]
     corner = np.array([[0, 0], [1, 0], [.5, np.sqrt(3) / 2]])
-
-    def place(shares):
-        shares = np.asarray(shares, float)
-        return shares / shares.sum(-1, keepdims=True) @ corner
-
-    fig, ax = canvas("Texture separates soil layers", "Ternary composition; marker area encodes organic carbon", (6.4, 5.6))
-    ax.add_patch(Polygon(corner, facecolor="#F6F8FA", edgecolor=INK, lw=1.2))
-    for level in (.2, .4, .6, .8):
-        for axis in range(3):
-            ends = np.zeros((2, 3))
-            ends[:, axis] = level
-            ends[0, (axis + 1) % 3] = ends[1, (axis + 2) % 3] = 1 - level
-            line = place(ends)
-            ax.plot(*line.T, color="white", lw=1.6, zorder=1)
-            tip = line[1]
-            ax.text(*(tip + (tip - corner.mean(0)) * .06), f"{level:.0%}", size=7.5, color=MUTED, ha="center", va="center")
-    for i, (name, block) in enumerate(data.groupby("group", sort=False)):
-        xy = place(block[parts])
-        ax.scatter(*xy.T, s=block["carbon"] * 1.5, color=PALETTE[i], alpha=.7, edgecolor="white", label=name, zorder=3)
-        ax.scatter(*place(block[parts].mean()), marker="X", s=130, color=PALETTE[i], edgecolor=INK, zorder=4)
-    for point, name, shift in zip(corner, parts, ((-.02, -.07), (.02, -.07), (0, .05))):
-        ax.text(*(point + shift), name.capitalize(), weight="bold", ha="center")
-    ax.set(aspect="equal", xlim=(-.1, 1.1), ylim=(-.1, .95))
+    share = data[["sand", "silt", "clay"]].to_numpy()
+    xy = share / share.sum(1, keepdims=True) @ corner
+    groups = list(data["group"].unique())
+    richest = data.groupby("group")["carbon"].mean().idxmax()
+    fig, ax = canvas(f"{richest} holds the most carbon", "Ternary composition; colour and area = organic carbon, contours = sample density, marker shape = layer", (8.2, 7))
+    wine = LinearSegmentedColormap.from_list("wine", ["#FCE7B2", "#F3A65A", "#D44D5C", "#7A2566", "#2A1A4A"])
+    outline = Polygon(corner, fc="#FAFBFC", ec=INK, lw=1.5, zorder=0)
+    ax.add_patch(outline)
+    for t in np.arange(.1, 1, .1):
+        for k, c in enumerate(("#3E7CB9", "#2A9D74", "#C2456B")):
+            a, b, o = corner[k], corner[(k + 1) % 3], corner[(k + 2) % 3]
+            start, end = t * a + (1 - t) * b, t * a + (1 - t) * o
+            ax.plot(*np.c_[start, end], color=c, lw=.6, ls=(0, (5, 3)), alpha=.6, zorder=1)
+            out = start + (b - o) / np.linalg.norm(b - o) * .035
+            ax.text(*out, f"{t * 100:.0f}", size=7.5, color=c, ha="center", va="center")
+    gx, gy = np.meshgrid(np.linspace(0, 1, 140), np.linspace(0, .87, 140))
+    z = stats.gaussian_kde(xy.T, .22)([gx.ravel(), gy.ravel()]).reshape(gx.shape)
+    for art in (ax.contourf(gx, gy, z, 8, cmap="Greys", alpha=.28, zorder=1), ax.contour(gx, gy, z, 8, colors="#5A6673", linewidths=.5, zorder=2)):
+        art.set_clip_path(outline)
+    carbon = data["carbon"]
+    size = 8 + 85 * ((carbon - carbon.min()) / np.ptp(carbon)) ** 1.5
+    for g, m in zip(groups, "osD^"):
+        k = (data["group"] == g).to_numpy()
+        dots = ax.scatter(*xy[k].T, s=size[k], c=carbon[k], cmap=wine, vmin=carbon.min(), vmax=carbon.max(), marker=m, edgecolor="white", lw=.45, zorder=3)
+        ax.scatter(*xy[k].mean(0), s=190, marker=m, color="white", edgecolor=INK, lw=1.8, zorder=5)
+    for point, name, shift, turn, c in ((corner[[0, 1]].mean(0), "Silt, %  →", (0, -.085), 0, "#2A9D74"), (corner[[1, 2]].mean(0), "←  Clay, %", (.085, .05), -60, "#C2456B"), (corner[[0, 2]].mean(0), "←  Sand, %", (-.085, .05), 60, "#3E7CB9")):
+        ax.text(*(point + shift), name, rotation=turn, ha="center", va="center", weight="bold", color=c, size=10.5)
+    ax.set(xlim=(-.06, 1.06), ylim=(-.12, .92), aspect="equal")
     ax.axis("off")
-    ax.legend(loc="upper left", title="X = group mean")
+    first = ax.legend(handles=[Line2D([], [], marker=m, ls="", color="white", mec=INK, ms=7, label=g) for g, m in zip(groups, "osD^")], title="Group mean", loc="upper left", bbox_to_anchor=(-.02, 1))
+    ax.add_artist(first)
+    ticks = np.quantile(carbon, [.1, .5, .9]).round()
+    ax.legend(handles=[Line2D([], [], marker="o", ls="", color="#D44D5C", mec="white", ms=np.sqrt(8 + 85 * ((v - carbon.min()) / np.ptp(carbon)) ** 1.5), label=f"{v:.0f}") for v in ticks], title="Carbon, g/kg", loc="upper right", bbox_to_anchor=(1.02, 1))
+    scale_bar(fig, dots, ax, "Organic carbon, g/kg", shrink=.75)
     return fig
 
 

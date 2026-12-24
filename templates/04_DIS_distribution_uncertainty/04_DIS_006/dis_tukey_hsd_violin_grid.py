@@ -46,14 +46,26 @@ def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     return fig, fig.subplot_mosaic(mosaic, **grid) if mosaic else fig.subplots(**grid)
 
 
-def panel(ax, text):
-    ax.set_title(text, loc="left", size=9.5, weight="bold", pad=7)
+def stars(p):
+    return "***" if p < 0.001 else "**" if p < 0.01 else "*" if p < 0.05 else ""
+
+
+def swarm(values, bins=28, width=0.36):
+    """Deterministic jitter whose spread follows the local point density."""
+    values = np.asarray(values, float)
+    slot = np.digitize(values, np.linspace(values.min(), values.max(), bins))
+    counts, offset = np.bincount(slot), np.zeros(len(values))
+    for s in np.unique(slot):
+        idx = np.flatnonzero(slot == s)
+        ranks = np.arange(len(idx)) - (len(idx) - 1) / 2
+        offset[idx] = ranks / max(counts.max() - 1, 1) * 2 * width
+    return offset
 
 
 def demo_data():
     rng = np.random.default_rng(6)
-    shift = {"Yield": (0, 3, 6, 6.5), "Protein": (0, .5, 1, 4), "Starch": (0, -2, 1, 2), "Oil": (0, 0, 3.5, 4)}
-    rows = [[m, g, rng.normal(30 + d, 2.6)] for m, ds in shift.items() for g, d in zip(["CK", "T1", "T2", "T3"], ds) for _ in range(26)]
+    shift = {"Yield": (0, 3, 6, 6.5, 9), "Protein": (0, .5, 1, 4, 5), "Starch": (0, -2, 1, 2, 4.5), "Oil": (0, 0, 3.5, 4, 1), "Fibre": (5, 4.5, 2, 1.5, 0), "Ash": (1, 4, 4.5, 0, 6)}
+    rows = [[m, g, rng.normal(30 + d, 2.4)] for m, ds in shift.items() for g, d in zip(["CK", "N1", "N2", "N3", "N4"], ds) for _ in range(40)]
     return pd.DataFrame(rows, columns=["trait", "group", "value"]).round(2)
 
 
@@ -75,23 +87,28 @@ def letters(p, order, alpha=.05):
 
 def draw(data):
     traits, groups = data["trait"].unique(), data["group"].unique()
-    fig, axes = canvas("Treatment T3 differs from control in every trait", "Groups sharing a letter are not different (Tukey HSD, α = 0.05); dot = mean, bar = 95% CI",
-                       (7.6, 5.6), nrows=2, ncols=2)
-    for ax, trait in zip(axes.flat, traits):
-        part = [data.query("trait == @trait and group == @g")["value"].to_numpy() for g in groups]
-        test = stats.tukey_hsd(*part)
-        mark = letters(test.pvalue, np.argsort([-v.mean() for v in part]))
-        for k, value in enumerate(part):
-            for shape in ax.violinplot([value], positions=[k], widths=.8, showextrema=False)["bodies"]:
-                shape.set(facecolor=PALETTE[k], alpha=.32, edgecolor=PALETTE[k], lw=1)
+    tones = ["#264E70", "#3C91A6", "#7BC8A4", "#F4B860", "#D8576B"]
+    tests = {t: [data.query("trait == @t and group == @g")["value"].to_numpy() for g in groups] for t in traits}
+    differ = sum(stats.f_oneway(*v).pvalue < .001 for v in tests.values())
+    fig, axes = canvas(f"Nitrogen level changes {differ} of {len(traits)} grain traits", "Groups sharing a letter are not different (Tukey HSD, α = 0.05); white bar = quartiles, dot = mean ± 95% CI", (9.6, 6.8), nrows=2, ncols=3)
+    for k, (ax, trait) in enumerate(zip(axes.flat, traits)):
+        part = tests[trait]
+        f, p = stats.f_oneway(*part)
+        mark = letters(stats.tukey_hsd(*part).pvalue, np.argsort([-v.mean() for v in part]))
+        for i, (value, c) in enumerate(zip(part, tones)):
+            for body in ax.violinplot([value], positions=[i], widths=.92, showextrema=False)["bodies"]:
+                body.set(facecolor=c, alpha=.88, edgecolor=INK, lw=.7)
+            ax.scatter(i + swarm(value, 18, .2), value, s=3, color="white", alpha=.55, lw=0)
+            ax.plot([i, i], np.quantile(value, [.25, .75]), color="white", lw=6, solid_capstyle="butt")
             half = stats.t.ppf(.975, len(value) - 1) * stats.sem(value)
-            ax.plot([k, k], [value.mean() - half, value.mean() + half], color=INK, lw=2)
-            ax.scatter(k, value.mean(), s=34, color=INK, zorder=3)
-            ax.text(k, value.max() + 1.3, mark[k], ha="center", weight="bold")
-        ax.set(xticks=range(len(groups)), xticklabels=groups)
-        ax.margins(y=.12)
-        ax.grid(axis="y")
-        panel(ax, trait)
+            ax.errorbar(i, value.mean(), half, color=INK, marker="o", ms=4, lw=1.4)
+            ax.text(i, value.max() + 1, mark[i], ha="center", weight="bold", size=9.5)
+        ax.axhline(part[0].mean(), color=MUTED, lw=.8, ls=":")
+        ax.set_xticks(range(len(groups)), groups)
+        ax.margins(y=.14)
+        ax.spines[:].set_visible(True)
+        ax.set_ylabel(f"{trait}, g/kg", size=8.5, labelpad=2)
+        ax.text(.02, .03, f"F = {f:.1f}{stars(p)}", transform=ax.transAxes, size=8, color=MUTED)
     return fig
 
 

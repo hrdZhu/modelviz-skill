@@ -2,10 +2,9 @@
 
 用 GAM 二维等高线热力图展示两个变量交互下的非线性响应。
 
-数据列（data/data.csv，示例为模拟数据）：Temperature, Moisture, Nitrogen, Growth
+数据列（data/data.csv，示例为模拟数据）：site, Temp, Moisture, Nitrogen, Light, Growth
 替换数据时保持列名，或在 draw() 开头重命名。
 """
-from itertools import combinations
 from pathlib import Path
 
 import matplotlib
@@ -39,9 +38,6 @@ plt.rcParams.update({
     "axes.prop_cycle": plt.cycler(color=PALETTE), "pdf.fonttype": 42, "svg.fonttype": "none",
 })
 
-SEQ = LinearSegmentedColormap.from_list(
-    "mineral", ["#EFF5F9", "#A9C9DE", "#5690BA", "#23609E", "#0E2F55"])
-
 
 def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     """Figure with a left-aligned headline; axes come from ``mosaic`` or ``subplots`` kwargs."""
@@ -53,10 +49,6 @@ def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     return fig, fig.subplot_mosaic(mosaic, **grid) if mosaic else fig.subplots(**grid)
 
 
-def panel(ax, text):
-    ax.set_title(text, loc="left", size=9.5, weight="bold", pad=7)
-
-
 def scale_bar(fig, artist, ax, label, **options):
     bar = fig.colorbar(artist, ax=ax, **{"shrink": 0.7, "aspect": 24, "pad": 0.02, **options})
     bar.outline.set_visible(False)
@@ -65,42 +57,73 @@ def scale_bar(fig, artist, ax, label, **options):
     return bar
 
 
+def smooth(x, y, grid, width):
+    """Local-linear kernel regression evaluated on ``grid``."""
+    x, y, curve = np.asarray(x, float), np.asarray(y, float), []
+    for g in grid:
+        w = np.exp(-0.5 * ((x - g) / width) ** 2) + 1e-12
+        mx, my = np.average(x, weights=w), np.average(y, weights=w)
+        slope = (w * (x - mx) * (y - my)).sum() / ((w * (x - mx) ** 2).sum() + 1e-9)
+        curve.append(my + slope * (g - mx))
+    return np.array(curve)
+
+
+def curve(ax, start, end, bend, **style):
+    """Quadratic arc between two points, pulled towards ``bend``."""
+    t = np.linspace(0, 1, 40)[:, None]
+    path = (1 - t) ** 2 * np.array(start) + 2 * t * (1 - t) * np.array(bend) + t ** 2 * np.array(end)
+    ax.plot(path[:, 0], path[:, 1], **style)
+
+
 def demo_data():
     rng = np.random.default_rng(5)
-    T, W, N = rng.uniform(5, 35, 500), rng.uniform(0, 100, 500), rng.uniform(0, 200, 500)
-    y = 10 * np.exp(-((T - 22) / 8) ** 2) * (W / (W + 25)) + 3 * (N / 200) ** .6 * W / 100 + .02 * (T - 20) * (N - 100) / 20 + rng.normal(0, .5, 500)
-    return pd.DataFrame({"Temperature": T, "Moisture": W, "Nitrogen": N, "Growth": y}).round(3)
+    out = []
+    for k, site in enumerate(["Forest", "Shrub", "Grass", "Crop"]):
+        X = rng.uniform(0, 1, (260, 4))
+        a, b, c, d = X.T
+        y = np.sin(2.6 * a + k) * np.cos(3.4 * b - .6 * k) + (1 - .4 * k) * (c - .5) * (d - .4) * 3 + .9 * np.exp(-((a - .3 - .12 * k) ** 2 + (d - .6) ** 2) / .06) + rng.normal(0, .14, 260)
+        out.append(pd.DataFrame({"site": site, "Temp": 5 + 30 * a, "Moisture": 100 * b, "Nitrogen": 200 * c, "Light": 2 + 14 * d, "Growth": y}))
+    return pd.concat(out).round(3)
 
 
 def draw(data):
-    names, target = list(data.columns[:3]), data.columns[3]
-    pairs, X, y = list(combinations(range(3), 2)), data.iloc[:, :3].to_numpy(), data[target].to_numpy()
+    sites, names, target = data["site"].unique(), list(data.columns[1:5]), data.columns[5]
+    pairs = [(0, 1), (0, 3), (2, 3), (1, 2)]
+    lagoon = LinearSegmentedColormap.from_list("lagoon", ["#2B2F77", "#2F7FB5", "#8FD3C8", "#FBF6DC", "#F6B65F", "#DB5A4A", "#7A1F4B"])
+    fields, score = {}, {}
+    for s in sites:
+        X, y = data.loc[data["site"] == s, names].to_numpy(), data.loc[data["site"] == s, target].to_numpy()
+        splines = [SplineTransformer(6, degree=3, include_bias=False).fit(X[:, [k]]) for k in range(4)]
 
-    def tensor(Z):  # additive splines plus pairwise products: a compact GAM with ti() terms
-        B = [s.transform(Z[:, [k]]) for k, s in enumerate(splines)]
-        return np.hstack([*B, *(np.einsum("ij,ik->ijk", B[a], B[b]).reshape(len(Z), -1) for a, b in pairs)])
+        def terms(Z):  # smooth main effects plus one tensor product per plotted pair
+            B = [t.transform(Z[:, [k]]) for k, t in enumerate(splines)]
+            return np.hstack([*B, *(np.einsum("ij,ik->ijk", B[a], B[b]).reshape(len(Z), -1) for a, b in pairs)])
 
-    splines = [SplineTransformer(5, degree=3, include_bias=False).fit(X[:, [k]]) for k in range(3)]
-    model = Ridge(.05).fit(tensor(X), y)
-    fields = []
-    for a, b in pairs:
-        ga, gb = np.linspace(X[:, a].min(), X[:, a].max(), 60), np.linspace(X[:, b].min(), X[:, b].max(), 60)
-        Z = np.tile(np.median(X, 0), (3600, 1))
-        Z[:, a], Z[:, b] = (v.ravel() for v in np.meshgrid(ga, gb))
-        fields.append((ga, gb, model.predict(tensor(Z)).reshape(60, 60)))
-    levels = np.linspace(min(f[2].min() for f in fields), max(f[2].max() for f in fields), 13)
-    fig, axes = canvas(f"Warm, moist conditions give the fastest {target.lower()}", f"Spline GAM with pairwise terms, R² = {r2_score(y, model.predict(tensor(X))):.2f}; third variable at its median; cross = maximum", (10, 3.9), ncols=3)
-    for ax, (a, b), (ga, gb, f) in zip(axes, pairs, fields):
-        mesh = ax.contourf(ga, gb, f, levels=levels, cmap=SEQ)
-        lines = ax.contour(ga, gb, f, levels=levels[::2], colors="white", linewidths=.8)
-        ax.clabel(lines, fontsize=7, fmt="%.0f")
-        ax.scatter(X[:, a], X[:, b], s=2, color=INK, alpha=.25, lw=0)
-        i, j = np.unravel_index(f.argmax(), f.shape)
-        ax.scatter(ga[j], gb[i], marker="P", s=90, color=PALETTE[1], edgecolor="white", zorder=3, clip_on=False)
-        ax.set(xlabel=names[a], ylabel=names[b])
-        ax.spines[:].set_visible(False)
-        panel(ax, f"{names[a]} × {names[b].lower()}")
-    scale_bar(fig, mesh, axes, target, format="%.0f")
+        model = Ridge(.08).fit(terms(X), y)
+        score[s] = r2_score(y, model.predict(terms(X)))
+        for a, b in pairs:
+            ga, gb = (np.linspace(X[:, k].min(), X[:, k].max(), 50) for k in (a, b))
+            Z = np.tile(np.median(X, 0), (2500, 1))
+            Z[:, a], Z[:, b] = (v.ravel() for v in np.meshgrid(ga, gb))
+            fields[s, a, b] = ga, gb, model.predict(terms(Z)).reshape(50, 50)
+    values = np.concatenate([f[2].ravel() for f in fields.values()])
+    levels = np.linspace(*np.quantile(values, [.005, .995]), 19)
+    fig, axes = canvas(f"The best conditions for {target.lower()} shift between land covers", "Spline GAM with pairwise terms, one row per site; other variables at their median; cross = maximum", (9.4, 8), nrows=len(sites), ncols=len(pairs), gridspec_kw={"wspace": .02, "hspace": .02})
+    for i, s in enumerate(sites):
+        for j, (a, b) in enumerate(pairs):
+            ax, (ga, gb, f) = axes[i, j], fields[s, a, b]
+            mesh = ax.contourf(ga, gb, f, levels=levels, cmap=lagoon, extend="both")
+            ax.contour(ga, gb, f, levels=levels[::2], colors="white", linewidths=.6)
+            r, c = np.unravel_index(f.argmax(), f.shape)
+            ax.scatter(ga[c], gb[r], marker="+", s=70, color=INK, lw=1.8, clip_on=False, zorder=4)
+            ax.set_title(f"{s}  R² = {score[s]:.2f}", size=8, pad=3, weight="bold")
+            ax.tick_params(labelsize=7)
+            ax.set_ylabel(names[b], size=8, labelpad=1)
+            if i == len(sites) - 1:
+                ax.set_xlabel(names[a], size=8.5)
+            else:
+                ax.set_xticklabels([])
+    scale_bar(fig, mesh, axes, f"Predicted {target.lower()}", format="%.1f", location="top", shrink=.6, aspect=36)
     return fig
 
 

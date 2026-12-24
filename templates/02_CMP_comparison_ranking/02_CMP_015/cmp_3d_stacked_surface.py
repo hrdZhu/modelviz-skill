@@ -58,33 +58,36 @@ def scale_bar(fig, artist, ax, label, **options):
 def demo_data():
     rng = np.random.default_rng(15)
     rows = []
-    for depth in (10, 30, 60, 100):
-        field = ndimage.gaussian_filter(rng.normal(size=(20, 20)), 3)
-        field = (field - field.min()) / np.ptp(field) * (40 - depth * .22) + 5
-        rows += [[depth, i, j, field[i, j]] for i in range(20) for j in range(20)]
-    return pd.DataFrame(rows, columns=["depth", "row", "col", "value"]).round(3)
+    for k, depth in enumerate((10, 30, 60, 100, 150)):
+        base = ndimage.gaussian_filter(rng.normal(size=(36, 36)), 4.2)
+        base = (base - base.mean()) / base.std() * 4.5 + 32 - 4 * k + 5 * np.sin(np.arange(36) / 6 + k)[:, None]
+        rows += [[depth, r, c, base[r, c]] for r in range(36) for c in range(36)]
+    return pd.DataFrame(rows, columns=["depth", "row", "col", "value"]).round(2)
 
 
 def draw(data):
-    fig, ax = canvas("Moisture varies through the soil profile", "One field layer per sampling depth", (6.6, 6),
-                     subplot_kw={"projection": "3d"})
     depths = np.sort(data["depth"].unique())
-    moist = LinearSegmentedColormap.from_list("moist", ["#8C3B2E", "#E08E45", "#F6E3A1", "#5DB8A6", "#1F6F9C", "#22306B"])
-    norm = Normalize(data["value"].min(), data["value"].max())
+    norm = Normalize(*np.quantile(data["value"], [.01, .99]))
+    moist = LinearSegmentedColormap.from_list("moist", ["#7B2D26", "#D9713C", "#F6D98B", "#8CCFB3", "#2A86A8", "#25306F"])
+    mean = data.groupby("depth")["value"].mean()
+    fig, ax = canvas(f"Moisture falls from {mean.iloc[0]:.0f}% to {mean.iloc[-1]:.0f}% with depth", "One field layer per sampling depth with contour lines; dashed columns = three boreholes", (7.6, 7), subplot_kw={"projection": "3d"})
+    top = len(depths) - 1
     for level, depth in enumerate(depths[::-1]):
         grid = data[data["depth"] == depth].pivot(index="row", columns="col", values="value").to_numpy()
         n, m = grid.shape
-        gx, gy = np.meshgrid(np.arange(m + 1), np.arange(n + 1))
-        ax.plot_surface(gx, gy, np.full(gx.shape, float(level)), facecolors=moist(norm(grid)), rstride=1, cstride=1,
-                        shade=False, lw=0, antialiased=False)
-        ax.plot([0, m, m, 0, 0], [0, 0, n, n, 0], level, color=INK, lw=.8)
-        ax.text(m + 1, n, level, f"{depth} cm\nmean {grid.mean():.0f}%", size=8.5)
-    ax.set(xlabel="Easting", ylabel="Northing", zticks=[], box_aspect=(1, 1, 1.15))
-    ax.view_init(22, -55)
+        ax.contourf(np.arange(m), np.arange(n), grid, np.linspace(norm.vmin, norm.vmax, 22), zdir="z", offset=level, cmap=moist, norm=norm, extend="both", zorder=level)
+        ax.contour(np.arange(m), np.arange(n), grid, 7, zdir="z", offset=level, colors="white", linewidths=.55, zorder=level + .1)
+        ax.plot([0, m - 1, m - 1, 0, 0], [0, 0, n - 1, n - 1, 0], level, color=INK, lw=.9)
+        ax.text(m + .5, n + 1, level, f"{depth} cm\n{grid.mean():.0f} ± {grid.std():.0f}%", size=8.5)
+    for x, y in ((8, 9), (25, 14), (16, 28)):
+        ax.plot([x, x], [y, y], [0, top + .35], color=INK, lw=1, ls="--", zorder=50)
+        ax.scatter(x, y, top + .35, color=PALETTE[3], s=22, depthshade=False, zorder=51)
+    ax.set(xlabel="Easting, m", ylabel="Northing, m", zticks=[], zlim=(0, top + .4), box_aspect=(1, 1, 1.2))
+    ax.view_init(24, -55)
     for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
-        axis.set_pane_color((1, 1, 1, 0))
-        axis._axinfo["grid"]["color"] = (1, 1, 1, 0)
-    scale_bar(fig, plt.cm.ScalarMappable(norm, moist), ax, "Moisture, %", shrink=.45, location="left")
+        axis.set_pane_color((.975, .98, .985, 1))
+        axis._axinfo["grid"]["color"] = HAIR
+    scale_bar(fig, plt.cm.ScalarMappable(norm, moist), ax, "Moisture, %", shrink=.55, location="left")
     return fig
 
 

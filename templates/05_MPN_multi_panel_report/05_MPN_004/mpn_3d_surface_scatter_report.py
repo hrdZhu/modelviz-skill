@@ -13,6 +13,8 @@ import numpy as np
 import pandas as pd
 from matplotlib import font_manager
 from matplotlib.colors import LinearSegmentedColormap
+from sklearn.gaussian_process import GaussianProcessRegressor
+from sklearn.gaussian_process.kernels import RBF, WhiteKernel
 from sklearn.metrics import r2_score
 
 matplotlib.use("Agg")
@@ -36,9 +38,6 @@ plt.rcParams.update({
     "axes.prop_cycle": plt.cycler(color=PALETTE), "pdf.fonttype": 42, "svg.fonttype": "none",
 })
 
-SEQ = LinearSegmentedColormap.from_list(
-    "mineral", ["#EFF5F9", "#A9C9DE", "#5690BA", "#23609E", "#0E2F55"])
-
 
 def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     """Figure with a left-aligned headline; axes come from ``mosaic`` or ``subplots`` kwargs."""
@@ -50,53 +49,47 @@ def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     return fig, fig.subplot_mosaic(mosaic, **grid) if mosaic else fig.subplots(**grid)
 
 
-def panel(ax, text):
-    ax.set_title(text, loc="left", size=9.5, weight="bold", pad=7)
+def scale_bar(fig, artist, ax, label, **options):
+    bar = fig.colorbar(artist, ax=ax, **{"shrink": 0.7, "aspect": 24, "pad": 0.02, **options})
+    bar.outline.set_visible(False)
+    bar.ax.tick_params(length=0, labelsize=8)
+    bar.set_label(label, size=8.5, color=MUTED)
+    return bar
 
 
 def demo_data():
     rng = np.random.default_rng(4)
-    x, y = rng.uniform(20, 80, 60), rng.uniform(2, 10, 60)
-    z = 90 - .018 * (x - 55) ** 2 - 1.5 * (y - 6.4) ** 2 + .05 * (x - 55) * (y - 6.4) + rng.normal(0, 2, 60)
-    return pd.DataFrame({"temperature": x, "ph": y, "yield": z}).round(2)
+    t, p = rng.uniform(20, 90, 260), rng.uniform(2, 11, 260)
+    u, v = (t - 55) / 14, (p - 6.5) / 2
+    z = 58 + 9 * np.exp(-((u - 1.1) ** 2 + (v - .9) ** 2)) + 7 * np.exp(-((u + 1.3) ** 2 + (v + .8) ** 2) / 1.2) - 8 * np.exp(-((u - .9) ** 2 + (v + 1) ** 2)) - 5 * np.exp(-((u + 1.2) ** 2 + (v - 1.2) ** 2)) + rng.normal(0, .5, 260)
+    return pd.DataFrame({"temperature": t, "ph": p, "yield": z}).round(3)
 
 
 def draw(data):
-    x, y, z = data.to_numpy(float).T
-    cx, cy, sx, sy = x.mean(), y.mean(), x.std(), y.std()
-
-    def design(u, v):
-        u, v = (u - cx) / sx, (v - cy) / sy
-        return np.stack([np.ones_like(u), u, v, u * v, u ** 2, v ** 2], -1)
-
-    beta = np.linalg.lstsq(design(x, y), z, rcond=None)[0]
-    fitted = design(x, y) @ beta
-    gx, gy = np.meshgrid(np.linspace(x.min(), x.max(), 60), np.linspace(y.min(), y.max(), 60))
-    gz = design(gx, gy) @ beta
-    top = np.unravel_index(gz.argmax(), gz.shape)
-    fig = canvas(f"Yield peaks near {gx[top]:.0f} °C and pH {gy[top]:.1f}", f"Quadratic response surface, R² = {r2_score(z, fitted):.2f}; stems show residuals", (9.4, 5), nrows=1)[0]
-    fig.axes[0].remove()
-    spec = fig.add_gridspec(2, 2, width_ratios=[1.8, 1])
-    ax, flat, check = fig.add_subplot(spec[:, 0], projection="3d"), fig.add_subplot(spec[0, 1]), fig.add_subplot(spec[1, 1])
-    ax.plot_surface(gx, gy, gz, cmap=SEQ, alpha=.82, lw=0, rstride=2, cstride=2)
-    floor = z.min() - 18
-    ax.contourf(gx, gy, gz, zdir="z", offset=floor, cmap=SEQ, levels=9, alpha=.75)
-    for a, b, c, f in zip(x, y, z, fitted):
-        ax.plot([a, a], [b, b], [c, f], color=INK, lw=.7)
-    ax.scatter(x, y, z, s=16, color=PALETTE[1], edgecolor=INK, lw=.4, depthshade=False)
-    ax.set(xlabel="Temperature", ylabel="pH", zlabel="Yield", zlim=(floor, z.max() + 2), box_aspect=(1, 1, .85))
+    x, y, z = data.to_numpy().T
+    lo, hi = np.c_[x, y].min(0), np.c_[x, y].max(0)
+    scale = lambda a, b: (np.c_[a, b] - lo) / (hi - lo)
+    model = GaussianProcessRegressor(RBF(.18, (.05, 1)) + WhiteKernel(.05), normalize_y=True, random_state=0).fit(scale(x, y), z)
+    gx, gy = np.meshgrid(np.linspace(lo[0], hi[0], 70), np.linspace(lo[1], hi[1], 70))
+    f = model.predict(scale(gx.ravel(), gy.ravel())).reshape(gx.shape)
+    i, j = np.unravel_index(f.argmax(), f.shape)
+    fig = canvas(f"Yield peaks near {gx[i, j]:.0f} °C and pH {gy[i, j]:.1f}", f"Gaussian-process response surface, R² = {r2_score(z, model.predict(scale(x, y))):.2f}; floor and walls = projections; dots = trials", (8, 6.8), mosaic=[["s"]], subplot_kw={"projection": "3d"})[0]
+    ax = fig.axes[0]
+    fire = LinearSegmentedColormap.from_list("fire", ["#1D2A6B", "#2E7DAF", "#6CC5B0", "#F7E08B", "#F28C4B", "#B7274C"])
+    floor, limits = f.min() - .95 * np.ptp(f), (f.min(), f.max())
+    ax.contourf(gx, gy, f, 24, zdir="z", offset=floor, cmap=fire)
+    ax.contour(gx, gy, f, 10, zdir="z", offset=floor, colors="white", linewidths=.5)
+    ax.contour(gx, gy, f, 14, zdir="x", offset=lo[0] - 3, cmap=fire, linewidths=.9)
+    ax.contour(gx, gy, f, 14, zdir="y", offset=hi[1] + .4, cmap=fire, linewidths=.9)
+    shown = ax.plot_surface(gx, gy, f, cmap=fire, rstride=2, cstride=2, lw=.3, edgecolor="#FFFFFFB0", alpha=.95, vmin=limits[0], vmax=limits[1])
+    ax.scatter(x, y, z, s=5, color=INK, alpha=.6, depthshade=False)
+    ax.plot([gx[i, j]] * 2, [gy[i, j]] * 2, [floor, f.max()], color=INK, lw=1, ls="--")
+    ax.set(xlabel="Temperature, °C", ylabel="pH", zlabel="Yield, %", xlim=(lo[0] - 3, hi[0]), ylim=(lo[1], hi[1] + .4), zlim=(floor, f.max()), box_aspect=(1.15, 1.15, .95))
+    ax.view_init(24, -52)
     for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
-        axis.set_pane_color((1, 1, 1, 0))
+        axis.set_pane_color((.975, .98, .985, 1))
         axis._axinfo["grid"]["color"] = HAIR
-    lines = flat.contour(gx, gy, gz, levels=8, cmap=SEQ)
-    flat.clabel(lines, fontsize=7)
-    flat.scatter(gx[top], gy[top], marker="*", s=150, color=PALETTE[3], zorder=3)
-    flat.set(xlabel="Temperature", ylabel="pH")
-    panel(flat, "Contours and optimum")
-    check.plot([z.min(), z.max()], [z.min(), z.max()], color=INK, lw=1)
-    check.scatter(z, fitted, s=16, color=PALETTE[0], alpha=.8, lw=0)
-    check.set(xlabel="Observed", ylabel="Fitted")
-    panel(check, "Goodness of fit")
+    scale_bar(fig, shown, ax, "Yield, %", shrink=.6)
     return fig
 
 

@@ -2,7 +2,7 @@
 
 用 SHAP 总结图和头部特征依赖小图展示关键变量的局部效应。
 
-数据列（data/data.csv，示例为模拟数据）：PM2.5, Ozone, Humidity, Wind, NO2, SO2, CO, Pressure, Rain, target
+数据列（data/data.csv，示例为模拟数据）：PM2.5, Ozone, Humidity, Wind, NO2, SO2, CO, Pressure, Rain, Sun, Cloud, Traffic, NDVI, Altitude, Road, Night light, target
 替换数据时保持列名，或在 draw() 开头重命名。
 """
 from pathlib import Path
@@ -36,9 +36,6 @@ plt.rcParams.update({
     "axes.prop_cycle": plt.cycler(color=PALETTE), "pdf.fonttype": 42, "svg.fonttype": "none",
 })
 
-DIV = LinearSegmentedColormap.from_list(
-    "polar", ["#9E3322", "#DE8D78", "#F3F2EF", "#7FABCB", "#1B4F86"])
-
 
 def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     """Figure with a left-aligned headline; axes come from ``mosaic`` or ``subplots`` kwargs."""
@@ -48,10 +45,6 @@ def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     fig.text(0.16 / size[0], 1 - 0.14 / size[1], title, size=13, weight="bold", va="top")
     fig.text(0.16 / size[0], 1 - 0.41 / size[1], subtitle, size=8.8, color=MUTED, va="top")
     return fig, fig.subplot_mosaic(mosaic, **grid) if mosaic else fig.subplots(**grid)
-
-
-def panel(ax, text):
-    ax.set_title(text, loc="left", size=9.5, weight="bold", pad=7)
 
 
 def scale_bar(fig, artist, ax, label, **options):
@@ -110,34 +103,42 @@ def curve(ax, start, end, bend, **style):
 
 def demo_data():
     rng = np.random.default_rng(10)
-    X = rng.normal(size=(320, 9))
-    y = 2.4 * np.tanh(X[:, 0]) + 1.3 * X[:, 1] ** 2 - 1.6 * X[:, 2] + 1.1 * np.sin(2 * X[:, 3]) + .4 * X[:, 4] + rng.normal(0, .4, 320)
-    return pd.DataFrame(X, columns=["PM2.5", "Ozone", "Humidity", "Wind", "NO2", "SO2", "CO", "Pressure", "Rain"]).assign(target=y).round(4)
+    X = rng.normal(size=(420, 16))
+    y = 2.4 * np.tanh(X[:, 0]) + 1.2 * X[:, 1] ** 2 - 1.6 * X[:, 2] + 1.1 * np.sin(2 * X[:, 3]) + .7 * X[:, 4] * (X[:, 0] > 0) + .8 * np.abs(X[:, 5]) - .5 * X[:, 6] + X[:, 7:13] @ np.array([.4, -.35, .3, .25, -.2, .2]) + rng.normal(0, .4, 420)
+    return pd.DataFrame(X, columns=["PM2.5", "Ozone", "Humidity", "Wind", "NO2", "SO2", "CO", "Pressure", "Rain", "Sun", "Cloud", "Traffic", "NDVI", "Altitude", "Road", "Night light"]).assign(target=y).round(4)
 
 
 def draw(data):
     X, y = data.drop(columns="target"), data["target"]
     model = GradientBoostingRegressor(n_estimators=130, random_state=0).fit(X.to_numpy(), y)
-    phi = pd.DataFrame(shapley(model.predict, X, 20), columns=X.columns)
+    phi = pd.DataFrame(shapley(model.predict, X, 16), columns=X.columns)
     weight = phi.abs().mean().sort_values(ascending=False)
-    fig, ax = canvas(f"{weight.index[0]} and {weight.index[1]} lead, each with its own response shape", "Left: Shapley summary of all features; right: dependence of the four strongest with local trend", (10, 5.4), mosaic="sab;scd", width_ratios=[1.35, 1, 1])
+    fig, ax = canvas(f"{weight.index[0]} and {weight.index[1]} lead, each with its own response shape", "Left: Shapley summary of all features (bars = mean |value|); right: dependence of the six strongest, coloured by the next feature", (11, 7.2), mosaic="sab;scd;sef", width_ratios=[1.45, 1, 1])
+    berry = LinearSegmentedColormap.from_list("berry", ["#1F6FB2", "#7FC4C9", "#F4E3C1", "#EE8E5A", "#B3204D"])
     bee = ax["s"]
+    wide = np.quantile(np.abs(phi.to_numpy()).max(1), .985)
     for i, c in enumerate(weight.index):
-        bee.barh(i, weight[c], left=0, height=.8, color="#EDF1F4", lw=0, zorder=0)
-        bee.scatter(phi[c], i + swarm(phi[c], 36, .36), c=X[c].rank(pct=True), cmap=DIV, s=7, lw=0)
+        bee.barh(i, weight[c] / weight.max() * wide * 1.9, left=-wide * 1.05, height=.82, color="#F6D9B8" if i < 6 else "#E6EAEE", lw=0, zorder=0)
+        bee.scatter(phi[c], i + swarm(phi[c], 44, .42), c=X[c].rank(pct=True), cmap=berry, s=6, lw=0)
+        bee.text(-wide * 1.02, i, f"{weight[c]:.2f}", va="center", size=7.5)
     bee.axvline(0, color=INK, lw=.9)
-    bee.set(yticks=range(len(weight)), yticklabels=weight.index, ylim=(len(weight) - .4, -.6), xlabel="Shapley value (grey bar = mean |value|)")
+    bee.set(xlim=(-wide * 1.05, wide * 1.05), yticks=range(len(weight)), yticklabels=weight.index, ylim=(len(weight) - .4, -.6), xlabel="Shapley value")
     bee.tick_params(axis="y", length=0, labelcolor=INK)
-    bee.spines["left"].set_visible(False)
-    for k, (key, c) in enumerate(zip("abcd", weight.index)):
-        a, x = ax[key], X[c]
-        a.axhline(0, color=INK, lw=.8)
-        a.scatter(x, phi[c], c=x.rank(pct=True), cmap=DIV, s=10, lw=0)
+    bee.spines[:].set_visible(True)
+    for k, (key, c) in enumerate(zip("abcdef", weight.index)):
+        a, x, other = ax[key], X[c], weight.index[k + 1]
+        count, edge = np.histogram(x, 24)
+        low, high = phi[c].min(), phi[c].max()
+        a.bar(edge[:-1], count / count.max() * .3 * (high - low), np.diff(edge), bottom=low - .08 * (high - low), align="edge", color="#E3E8ED", lw=0)
+        a.axhline(0, color=INK, lw=.8, ls="--")
+        dots = a.scatter(x, phi[c], c=X[other], cmap=berry, s=11, lw=0, alpha=.9, vmin=-2, vmax=2)
         grid = np.linspace(*np.quantile(x, [.01, .99]), 70)
-        a.plot(grid, smooth(x, phi[c], grid, .2), color=INK, lw=1.9)
-        a.set_xlabel(c)
-        panel(a, f"{k + 1}  {c}")
-    scale_bar(fig, plt.cm.ScalarMappable(Normalize(0, 1), DIV), bee, "Feature value (rank)", location="bottom", shrink=.55)
+        a.plot(grid, smooth(x, phi[c], grid, .2), color=INK, lw=1.8)
+        a.set_xlabel(c, size=8.5, labelpad=1)
+        a.tick_params(labelsize=7.5)
+        a.spines[:].set_visible(True)
+        scale_bar(fig, dots, a, other, shrink=.95, aspect=16).ax.tick_params(labelsize=6.5)
+    scale_bar(fig, plt.cm.ScalarMappable(Normalize(0, 1), berry), bee, "Feature value (rank)", location="top", shrink=.6)
     return fig
 
 

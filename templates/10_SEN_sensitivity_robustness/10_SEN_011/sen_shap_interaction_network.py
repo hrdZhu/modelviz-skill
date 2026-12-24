@@ -2,7 +2,7 @@
 
 用网络图展示 SHAP 交互作用中变量之间的连接强度和方向。
 
-数据列（data/data.csv，示例为模拟数据）：Rain, Heat, Nitrogen, Clay, Slope, Light, Wind, pH, target
+数据列（data/data.csv，示例为模拟数据）：Rain, Heat, Nitrogen, Clay, Slope, Light, Wind, pH, NDVI, Road, River, Night, GDP, Pop, Relief, Aspect, Soil C, Humid, Frost, Urban, target
 替换数据时保持列名，或在 draw() 开头重命名。
 """
 from itertools import combinations
@@ -13,9 +13,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib import font_manager
-from matplotlib.lines import Line2D
-from scipy import stats
-from sklearn.ensemble import GradientBoostingRegressor
+from matplotlib.colors import LinearSegmentedColormap, Normalize
+from sklearn.linear_model import Ridge
+from sklearn.preprocessing import StandardScaler
 
 matplotlib.use("Agg")
 
@@ -49,20 +49,12 @@ def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     return fig, fig.subplot_mosaic(mosaic, **grid) if mosaic else fig.subplots(**grid)
 
 
-def shapley(predict, X, rounds=24, seed=0):
-    """Permutation-sampling Shapley values (row x feature), background drawn from ``X``."""
-    rng, X = np.random.default_rng(seed), np.asarray(X, float)
-    n, p = X.shape
-    total = np.zeros((n, p))
-    for _ in range(rounds):
-        mixed = X[rng.integers(0, n, n)].copy()
-        before = predict(mixed)
-        for j in rng.permutation(p):
-            mixed[:, j] = X[:, j]
-            after = predict(mixed)
-            total[:, j] += after - before
-            before = after
-    return total / rounds
+def scale_bar(fig, artist, ax, label, **options):
+    bar = fig.colorbar(artist, ax=ax, **{"shrink": 0.7, "aspect": 24, "pad": 0.02, **options})
+    bar.outline.set_visible(False)
+    bar.ax.tick_params(length=0, labelsize=8)
+    bar.set_label(label, size=8.5, color=MUTED)
+    return bar
 
 
 def interaction(predict, X, rounds=12, seed=0):
@@ -87,37 +79,38 @@ def interaction(predict, X, rounds=12, seed=0):
 
 def demo_data():
     rng = np.random.default_rng(11)
-    names = ["Rain", "Heat", "Nitrogen", "Clay", "Slope", "Light", "Wind", "pH"]
-    X = rng.uniform(-1, 1, (300, 8))
-    y = 2 * X[:, 0] + 1.5 * X[:, 1] + 2.8 * X[:, 0] * X[:, 2] - 2.4 * X[:, 1] * X[:, 5] + 1.6 * X[:, 3] * X[:, 0] + 1.1 * X[:, 4] * X[:, 6] + .8 * X[:, 7] + rng.normal(0, .15, 300)
-    return pd.DataFrame(X, columns=names).assign(target=y).round(4)
+    names = ["Rain", "Heat", "Nitrogen", "Clay", "Slope", "Light", "Wind", "pH", "NDVI", "Road", "River", "Night", "GDP", "Pop", "Relief", "Aspect", "Soil C", "Humid", "Frost", "Urban"]
+    X = rng.normal(size=(900, 20))
+    W = np.triu(rng.normal(0, .3, (20, 20)) * (rng.random((20, 20)) < .75), 1)
+    for (a, b), w in {(0, 2): 1.0, (1, 5): -.9, (0, 13): .7, (8, 16): .75, (4, 11): -.95, (6, 17): .6, (9, 19): .65, (3, 12): -.55}.items():
+        W[a, b] = w
+    y = X @ rng.uniform(.1, 1.3, 20) + np.einsum("ij,jk,ik->i", X, W, X) + rng.normal(0, .4, 900)
+    return pd.DataFrame(X, columns=names).assign(target=y).round(3)
 
 
 def draw(data):
-    X, y = data.drop(columns="target"), data["target"]
-    model = GradientBoostingRegressor(n_estimators=200, max_depth=4, random_state=0).fit(X.to_numpy(), y)
-    main = np.abs(shapley(model.predict, X, 16)).mean(0)
-    values, Z, n = interaction(model.predict, X, 5), stats.zscore(X.to_numpy()), X.shape[1]
-    size = np.abs(values).mean(0)
-    # direction: does the pair push the prediction up when both features move the same way?
-    sign = np.array([[np.sign((values[:, i, j] * Z[:, i] * Z[:, j]).mean()) for j in range(n)] for i in range(n)])
-    pairs = sorted(combinations(range(n), 2), key=lambda p: size[p])
-    i, j = pairs[-1]
-    angle = np.pi / 2 - 2 * np.pi * np.arange(n) / n
-    pos = np.c_[np.cos(angle), np.sin(angle)]
-    fig, ax = canvas(f"{X.columns[i]} × {X.columns[j].lower()} is the strongest interaction", "Node area = main effect, link width = interaction strength; ten strongest links in colour with values", (7, 6.4))
-    for rank, (a, b) in enumerate(pairs):
-        strong = rank >= len(pairs) - 10 and size[a, b] > .12 * size.max()
-        color = "#DDE4EA" if not strong else PALETTE[0] if sign[a, b] > 0 else PALETTE[3]
-        ax.plot(*pos[[a, b]].T, color=color, lw=.8 + 13 * size[a, b] / size.max() if strong else .8, alpha=.8, solid_capstyle="round", zorder=1 + strong)
-        if strong:
-            ax.text(*(.6 * pos[a] + .4 * pos[b]), f"{size[a, b]:.2f}", ha="center", va="center", size=8.2, zorder=5, bbox={"fc": "white", "ec": "none", "pad": 1})
-    ax.scatter(*pos.T, s=250 + 1500 * main / main.max(), color="#40566B", edgecolor="white", lw=2, zorder=4)
-    for p, c, m in zip(pos, X, main):
-        ax.text(*(p * 1.3), f"{c}\n{m:.2f}", ha="center", va="center", weight="bold")
-    ax.set(xlim=(-1.55, 1.55), ylim=(-1.45, 1.45), aspect="equal")
-    ax.set_axis_off()
-    fig.legend(handles=[Line2D([], [], color=PALETTE[0], lw=5, label="mutual enhancement"), Line2D([], [], color=PALETTE[3], lw=5, label="mutual suppression")], loc="outside lower center", ncols=2)
+    names = [c for c in data if c != "target"]
+    n, Z = len(names), StandardScaler().fit_transform(data[names])
+    pairs = np.array(list(combinations(range(n), 2)))
+    product = Z[:, pairs[:, 0]] * Z[:, pairs[:, 1]]
+    beta = Ridge(1.0).fit(np.hstack([Z, product]), data["target"]).coef_  # exact Shapley interactions of this model
+    main, link = np.abs(beta[:n] * Z).mean(0), np.abs(beta[n:] * product).mean(0) * np.sign(beta[n:])
+    best = pairs[np.abs(link).argmax()]
+    fig, ax = canvas(f"{names[best[0]]} × {names[best[1]].lower()} is the strongest interaction", f"All {len(pairs)} pairwise effects; node area and colour = main effect, line width and colour = interaction", (8.4, 7.2))
+    glow = LinearSegmentedColormap.from_list("glow", ["#1E5AA8", "#8FB8DE", "#ECEFF2", "#F3A488", "#C6304A"])
+    node = LinearSegmentedColormap.from_list("node", ["#FCE8A6", "#F2A541", "#C2453D", "#5A1846"])
+    turn = np.pi / 2 - 2 * np.pi * np.arange(n) / n
+    xy, top = np.c_[np.cos(turn), np.sin(turn)], np.abs(link).max()
+    for k in np.argsort(np.abs(link)):
+        a, b = xy[pairs[k]]
+        ax.plot(*np.c_[a, b], color=glow(.5 + link[k] / top / 2), lw=.7 + 8 * (link[k] / top) ** 2, alpha=.45 + .5 * abs(link[k]) / top, solid_capstyle="round", zorder=2 + abs(link[k]))
+    ax.scatter(*xy.T, s=150 + 650 * main / main.max(), c=main, cmap=node, vmin=0, edgecolor="white", lw=1.8, zorder=8)
+    for (x, y), name in zip(xy, names):
+        ax.text(1.17 * x, 1.14 * y, name, ha="center", va="center", size=9.5)
+    ax.set(xlim=(-1.3, 1.3), ylim=(-1.22, 1.22))
+    ax.axis("off")
+    scale_bar(fig, plt.cm.ScalarMappable(Normalize(0, main.max()), node), ax, "Main effect", shrink=.42, anchor=(0, .02), aspect=14)
+    scale_bar(fig, plt.cm.ScalarMappable(Normalize(-top, top), glow), ax, "Interaction effect", shrink=.42, anchor=(0, .98), aspect=14)
     return fig
 
 

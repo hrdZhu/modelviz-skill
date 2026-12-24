@@ -2,7 +2,7 @@
 
 用 Spearman 相关系数、显著性和层次聚类展示两组变量的关联模式。
 
-数据列（data/data.csv，示例为模拟数据）：env_Temp, env_Rain, env_Wind, env_Light, env_pH, env_Salt, env_DO, env_EC, sp_01, sp_02, sp_03, sp_04, sp_05, sp_06, sp_07, sp_08, sp_09, sp_10, sp_11, sp_12, sp_13, sp_14
+数据列（data/data.csv，示例为模拟数据）：env_pH, env_SOC, env_TN, env_TP, env_TK, env_NH4, env_NO3, env_Moist, env_Temp, env_Rain, env_Clay, env_Sand, env_CEC, env_EC, env_Fe, env_Mn, env_Zn, env_Cu, sp_Proteobacteria, sp_Acidobacteria, sp_Actinobacteria, sp_Chloroflexi, sp_Bacteroidetes, s …
 替换数据时保持列名，或在 draw() 开头重命名。
 """
 from pathlib import Path
@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 from matplotlib import font_manager
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.patches import Rectangle
 from scipy import stats
 from scipy.cluster import hierarchy
 
@@ -36,9 +37,6 @@ plt.rcParams.update({
     "legend.frameon": False, "legend.fontsize": 8, "lines.linewidth": 1.8,
     "axes.prop_cycle": plt.cycler(color=PALETTE), "pdf.fonttype": 42, "svg.fonttype": "none",
 })
-
-DIV = LinearSegmentedColormap.from_list(
-    "polar", ["#9E3322", "#DE8D78", "#F3F2EF", "#7FABCB", "#1B4F86"])
 
 
 def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
@@ -77,42 +75,53 @@ def ink_on(rgba):
 
 def demo_data():
     rng = np.random.default_rng(2)
-    driver = rng.normal(size=(60, 4))
-    frame = {f"env_{n}": driver[:, i % 4] + rng.normal(0, .6, 60)
-             for i, n in enumerate(["Temp", "Rain", "Wind", "Light", "pH", "Salt", "DO", "EC"])}
-    frame |= {f"sp_{i + 1:02d}": driver[:, i % 4] * (-1) ** i + rng.normal(0, .9, 60)
-              for i in range(14)}
+    driver = rng.normal(size=(64, 5))
+    soil = ["pH", "SOC", "TN", "TP", "TK", "NH4", "NO3", "Moist", "Temp", "Rain", "Clay", "Sand", "CEC", "EC", "Fe", "Mn", "Zn", "Cu"]
+    taxa = ["Proteobacteria", "Acidobacteria", "Actinobacteria", "Chloroflexi", "Bacteroidetes", "Firmicutes", "Gemmatimonas",
+            "Nitrospirae", "Planctomycetes", "Verrucomicrobia", "Cyanobacteria", "Rokubacteria", "Latescibacteria", "Ascomycota",
+            "Basidiomycota", "Mortierella", "Glomeromycota", "Chytridiomycota", "Rozellomycota", "Thaumarchaeota", "Euryarchaeota",
+            "Crenarchaeota", "Cercozoa", "Ciliophora", "Nematoda", "Rotifera"]
+    frame = {f"env_{n}": driver[:, i % 5] * (-1) ** (i // 5) + rng.normal(0, .8, 64) for i, n in enumerate(soil)}
+    frame |= {f"sp_{n}": driver[:, i % 5] * (-1) ** (i // 7) + .5 * driver[:, (i + 2) % 5] + rng.normal(0, 1.1, 64) for i, n in enumerate(taxa)}
     return pd.DataFrame(frame).round(3)
 
 
 def draw(data):
-    env = [c for c in data if c.startswith("env_")]
-    species = [c for c in data if c.startswith("sp_")]
+    env, species = ([c for c in data if c.startswith(k)] for k in ("env_", "sp_"))
     test = [[stats.spearmanr(data[a], data[b]) for b in env] for a in species]
     rho = np.array([[t.statistic for t in line] for line in test])
     p = np.array([[t.pvalue for t in line] for line in test])
-    fig, ax = canvas("Species respond to four environmental gradients",
-                     "Spearman rank correlation, average-linkage order; * p<0.05  ** p<0.01  *** p<0.001",
-                     (6.8, 6.4), mosaic=".t;lh", width_ratios=[1, 5], height_ratios=[1, 7])
-    row_tree = hierarchy.linkage(rho, "average")
-    col_tree = hierarchy.linkage(rho.T, "average")
-    style = {"no_labels": True, "color_threshold": 0, "above_threshold_color": MUTED}
-    rows = hierarchy.dendrogram(row_tree, ax=ax["l"], orientation="left", **style)["leaves"]
-    cols = hierarchy.dendrogram(col_tree, ax=ax["t"], **style)["leaves"]
+    tide = LinearSegmentedColormap.from_list("tide", ["#0C5C63", "#4FA8A0", "#BFE0D6", "#FBF7EE", "#F6C6A2", "#E07A5F", "#8E2F4F"])
+    fig, ax = canvas(f"{(p < .05).sum()} of {p.size} taxon–environment links are significant", "Spearman rank correlation with average-linkage order; * p<0.05  ** p<0.01  *** p<0.001",
+                     (8.4, 7.6), mosaic=".t.;lhm", width_ratios=[1, 6.5, .8], height_ratios=[1, 7.5])
+    trees = [hierarchy.linkage(m, "average") for m in (rho, rho.T)]
+    group = [hierarchy.fcluster(t, 5, "maxclust") for t in trees]
+    style = {"no_labels": True, "color_threshold": 0, "above_threshold_color": INK}
+    with plt.rc_context({"lines.linewidth": .9}):
+        rows = hierarchy.dendrogram(trees[0], ax=ax["l"], orientation="left", **style)["leaves"]
+        cols = hierarchy.dendrogram(trees[1], ax=ax["t"], **style)["leaves"]
     ax["l"].invert_yaxis()
-    for key in "lt":
-        ax[key].axis("off")
-    grid, sig = rho[np.ix_(rows, cols)], p[np.ix_(rows, cols)]
-    mesh = ax["h"].pcolormesh(grid, cmap=DIV, vmin=-1, vmax=1, edgecolor="white", lw=1.5)
-    for (i, j), value in np.ndenumerate(sig):
-        ax["h"].text(j + .5, i + .56, stars(value), ha="center", va="center",
-                     color=ink_on(DIV((grid[i, j] + 1) / 2)))
-    ax["h"].set_xticks(np.arange(len(cols)) + .5, [env[c][4:] for c in cols])
-    ax["h"].set_yticks(np.arange(len(rows)) + .5, [species[r] for r in rows])
-    ax["h"].yaxis.tick_right()
-    ax["h"].invert_yaxis()
-    bare(ax["h"])
-    scale_bar(fig, mesh, ax["h"], "Spearman rho", location="bottom", shrink=.5)
+    top = np.abs(rho).max()
+    grid = ax["h"]
+    shown = grid.pcolormesh(rho[np.ix_(rows, cols)], cmap=tide, vmin=-top, vmax=top, edgecolor="white", lw=.7)
+    for i, r in enumerate(rows):
+        for j, c in enumerate(cols):
+            grid.text(j + .5, i + .56, stars(p[r, c]), ha="center", va="center", size=7, color=ink_on(tide((rho[r, c] / top + 1) / 2)))
+        grid.add_patch(Rectangle((-.45, i), .35, 1, color=PALETTE[group[0][r] - 1], lw=0, clip_on=False))
+    for j, c in enumerate(cols):
+        grid.add_patch(Rectangle((j, -.75), 1, .55, color=PALETTE[group[1][c] + 1], lw=0, clip_on=False))
+    grid.set(xlim=(0, len(cols)), ylim=(len(rows), 0), yticks=[])
+    grid.set_xticks(np.arange(len(cols)) + .5, [env[c][4:] for c in cols], rotation=90, size=8.5)
+    bars = ax["m"]
+    strength = np.abs(rho[rows]).mean(1)
+    bars.barh(np.arange(len(rows)) + .5, strength, .75, color=[PALETTE[group[0][r] - 1] for r in rows], alpha=.85)
+    bars.set(ylim=(len(rows), 0), xticks=[0, .3], xlabel="mean |ρ|")
+    bars.set_yticks(np.arange(len(rows)) + .5, [species[r][3:] for r in rows], size=8)
+    bars.yaxis.tick_right()
+    for side in ("l", "t", "h", "m"):
+        bare(ax[side])
+    ax["l"].set_xticks([]), ax["t"].set_yticks([])
+    scale_bar(fig, shown, list(ax.values()), "Spearman ρ", shrink=.45, aspect=18)
     return fig
 
 

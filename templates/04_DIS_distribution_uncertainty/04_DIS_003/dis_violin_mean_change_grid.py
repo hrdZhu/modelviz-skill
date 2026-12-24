@@ -12,6 +12,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib import font_manager
+from matplotlib.colors import LinearSegmentedColormap, Normalize
+from scipy import stats
 
 matplotlib.use("Agg")
 
@@ -49,30 +51,53 @@ def panel(ax, text):
     ax.set_title(text, loc="left", size=9.5, weight="bold", pad=7)
 
 
+def scale_bar(fig, artist, ax, label, **options):
+    bar = fig.colorbar(artist, ax=ax, **{"shrink": 0.7, "aspect": 24, "pad": 0.02, **options})
+    bar.outline.set_visible(False)
+    bar.ax.tick_params(length=0, labelsize=8)
+    bar.set_label(label, size=8.5, color=MUTED)
+    return bar
+
+
+def stars(p):
+    return "***" if p < 0.001 else "**" if p < 0.01 else "*" if p < 0.05 else ""
+
+
 def demo_data():
     rng = np.random.default_rng(3)
-    rows = [[p, w, rng.normal(m + s * w / 4 + 2 * np.sin(w / 2), 3.4)] for p, m, s in (("Drug A", 40, -4.5), ("Drug B", 40, -2), ("Placebo", 40, -.4))
-            for w in (0, 2, 4, 8, 12) for _ in range(60)]
+    rows = []
+    for k, site in enumerate(["Site 1", "Site 2", "Site 3", "Site 4", "Site 5", "Site 6"]):
+        for i, week in enumerate(range(0, 16, 2)):
+            centre = 42 + 9 * np.sin(i / 1.6 + k * .9) + 1.6 * i * (-1) ** k
+            rows += [[site, week, v] for v in centre + rng.normal(0, 4.2, 46) + rng.choice([0, 6], 46, p=[.75, .25])]
     return pd.DataFrame(rows, columns=["panel", "week", "value"]).round(2)
 
 
 def draw(data):
-    names, weeks = data["panel"].unique(), np.sort(data["week"].unique())
-    fig, axes = canvas("Drug A keeps lowering the score through week 12", "Violins show each visit; the line joins group means; label = change from baseline",
-                       (8.6, 4.2), ncols=len(names), sharey=True)
-    for i, (ax, name) in enumerate(zip(axes, names)):
-        block = [data.query("panel == @name and week == @w")["value"].to_numpy() for w in weeks]
-        body = ax.violinplot(block, positions=range(len(weeks)), widths=.82, showextrema=False)
-        for shape in body["bodies"]:
-            shape.set(facecolor=PALETTE[i], alpha=.28, lw=0)
-        mean = np.array([b.mean() for b in block])
-        ax.axhline(mean[0], color=MUTED, lw=.9, ls=":")
-        ax.plot(mean, color=PALETTE[i], marker="o", ms=7, mec="white")
-        ax.annotate(f"{mean[-1] - mean[0]:+.1f}", (len(weeks) - 1, mean[-1]), (0, -20), textcoords="offset points", ha="center", weight="bold")
-        ax.set(xticks=range(len(weeks)), xticklabels=weeks, xlabel="Week")
-        panel(ax, name)
+    panels, weeks = data["panel"].unique(), np.sort(data["week"].unique())
+    mean = data.groupby(["panel", "week"])["value"].mean()
+    swing = mean.groupby("panel").agg(np.ptp)
+    fig, axes = canvas(f"{swing.idxmax()} varies most over the season", "Violin colour = weekly mean, box = quartiles, line = mean; stars mark a change from the first week (Welch t test)", (10.4, 6.8), nrows=2, ncols=3, sharey=True)
+    ember = LinearSegmentedColormap.from_list("ember", ["#2D2B6F", "#3B7FA8", "#69BFA6", "#F4D35E", "#EE7B4D", "#B0234F"])
+    norm = Normalize(mean.min(), mean.max())
+    for ax, name in zip(axes.flat, panels):
+        part = [data.query("panel == @name and week == @w")["value"].to_numpy() for w in weeks]
+        for k, value in enumerate(part):
+            shade = ember(norm(value.mean()))
+            for body in ax.violinplot([value], positions=[k], widths=.92, showextrema=False)["bodies"]:
+                body.set(facecolor=shade, alpha=.92, edgecolor=INK, lw=.5)
+            ax.boxplot([value], positions=[k], widths=.16, patch_artist=True, showfliers=False, boxprops={"facecolor": "white", "lw": .7}, medianprops={"color": INK}, whiskerprops={"lw": .7}, showcaps=False)
+            if k:
+                ax.text(k, value.max() + 1.6, stars(stats.ttest_ind(part[0], value, equal_var=False).pvalue), ha="center", size=8)
+        ax.plot(range(len(weeks)), [v.mean() for v in part], color=INK, lw=1, marker="o", ms=3, mfc="white", mew=.9, zorder=5)
+        ax.axhline(part[0].mean(), color=MUTED, lw=.8, ls=":")
+        ax.set_xticks(range(len(weeks)), [f"W{w}" for w in weeks], size=8)
         ax.grid(axis="y")
-    axes[0].set_ylabel("Symptom score")
+        ax.spines[:].set_visible(True)
+        ax.set_title(f"{name}   Δ = {part[-1].mean() - part[0].mean():+.1f}", size=9, weight="bold", pad=4)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("Score")
+    scale_bar(fig, plt.cm.ScalarMappable(norm, ember), axes, "Weekly mean", shrink=.9)
     return fig
 
 

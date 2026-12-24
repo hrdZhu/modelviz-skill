@@ -2,7 +2,7 @@
 
 用对角线分割三角热图在同一单元中展示双变量关系的两类编码。
 
-数据列（data/data.csv，示例为模拟数据）：Rain, Temp, VPD, Radiation, Soil water, GPP, ET, Flux, season
+数据列（data/data.csv，示例为模拟数据）：N Europe, S Europe, W Asia, C Asia, S Asia, E Asia, SE Asia, N Africa, W Africa, E Africa, S Africa, Australia, W USA, E USA, Amazon, La Plata, season
 替换数据时保持列名，或在 draw() 开头重命名。
 """
 from pathlib import Path
@@ -14,7 +14,6 @@ import pandas as pd
 from matplotlib import font_manager
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.patches import Polygon, Rectangle
-from scipy import stats
 
 matplotlib.use("Agg")
 
@@ -37,9 +36,6 @@ plt.rcParams.update({
     "axes.prop_cycle": plt.cycler(color=PALETTE), "pdf.fonttype": 42, "svg.fonttype": "none",
 })
 
-DIV = LinearSegmentedColormap.from_list(
-    "polar", ["#9E3322", "#DE8D78", "#F3F2EF", "#7FABCB", "#1B4F86"])
-
 
 def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     """Figure with a left-aligned headline; axes come from ``mosaic`` or ``subplots`` kwargs."""
@@ -59,52 +55,51 @@ def scale_bar(fig, artist, ax, label, **options):
     return bar
 
 
-def stars(p):
-    return "***" if p < 0.001 else "**" if p < 0.01 else "*" if p < 0.05 else ""
-
-
-def ink_on(rgba):
-    """Readable text colour for a filled cell."""
-    r, g, b = rgba[:3]
-    return "white" if 0.299 * r + 0.587 * g + 0.114 * b < 0.56 else INK
+def bare(ax):
+    """Hide the frame and tick marks but keep tick labels."""
+    ax.spines[:].set_visible(False)
+    ax.tick_params(length=0)
 
 
 def demo_data():
     rng = np.random.default_rng(5)
-    names, out = ["Rain", "Temp", "VPD", "Radiation", "Soil water", "GPP", "ET", "Flux"], []
-    for season, w in (("Dry", .9), ("Wet", .35)):
-        f = rng.normal(size=(80, 2))
-        load = np.array([[1, 0], [-.6, .8], [-.9, .5], [-.2, 1], [1, -.2], [.5, w], [.4, w], [w, -.6]])
-        out.append(pd.DataFrame(f @ load.T + rng.normal(0, .7, (80, 8)), columns=names).assign(season=season))
-    return pd.concat(out).round(4)
+    names = ["N Europe", "S Europe", "W Asia", "C Asia", "S Asia", "E Asia", "SE Asia", "N Africa", "W Africa", "E Africa", "S Africa", "Australia", "W USA", "E USA", "Amazon", "La Plata"]
+    out = []
+    for k, season in enumerate(("Dry", "Wet")):
+        f, load = rng.normal(size=(70, 4)), rng.normal(0, .9, (16, 4)) + .35 * k
+        out.append(pd.DataFrame(f @ load.T + rng.normal(0, .8, (70, 16)), columns=names).assign(season=season))
+    return pd.concat(out).round(3)
 
 
 def draw(data):
     first, second = data["season"].unique()
     parts = [data[data["season"] == s].drop(columns="season") for s in (first, second)]
     names, n = parts[0].columns, parts[0].shape[1]
-    shift = np.tril(np.arctanh(parts[1].corr() - np.eye(n) * .5) - np.arctanh(parts[0].corr() - np.eye(n) * .5), -1)
-    a, b = np.unravel_index(np.abs(shift).argmax(), shift.shape)
-    fig, ax = canvas(f"{names[a]} and {names[b].lower()} change most between seasons", f"Upper-left triangle = {first.lower()} season, lower-right = {second.lower()} season; outline = difference significant (Fisher z)", (7, 6))
-    for i in range(1, n):
-        for j in range(i):
-            z, shades = [], []
-            for k, part in enumerate(parts):
-                r, p = stats.pearsonr(part.iloc[:, i], part.iloc[:, j])
-                shade = DIV((r + 1) / 2)
-                ax.add_patch(Polygon([[(j, i), (j + 1, i), (j, i + 1)], [(j + 1, i + 1), (j + 1, i), (j, i + 1)]][k], fc=shade, ec="white", lw=1.2))
-                ax.text(j + (.31 if k == 0 else .69), i + (.31 if k == 0 else .72), f"{r:.2f}\n{stars(p)}".strip(), ha="center", va="center", size=7.2, color=ink_on(shade), linespacing=.8)
-                z.append(np.arctanh(r))
-            if abs(z[0] - z[1]) / np.sqrt(sum(1 / (len(q) - 3) for q in parts)) > 2.58:
-                ax.add_patch(Rectangle((j + .03, i + .03), .94, .94, fill=False, ec=INK, lw=1.8, zorder=3))
+    corr = [p.corr().to_numpy() for p in parts]
+    gap = np.abs(np.arctanh(corr[0] - np.eye(n) * .5) - np.arctanh(corr[1] - np.eye(n) * .5)) / np.sqrt(sum(1 / (len(p) - 3) for p in parts))
+    strong = np.argwhere(np.tril(gap, -1) > 2.58)
+    a, b = np.unravel_index(np.tril(gap, -1).argmax(), gap.shape)
+    dusk = LinearSegmentedColormap.from_list("dusk", ["#17375E", "#3C7FB1", "#A9D5DE", "#FAF3EA", "#F5B895", "#D9587A", "#6B1E5B"])
+    fig, ax = canvas(f"{names[a]} and {names[b]} change most between seasons", f"Upper-left triangle = {first.lower()} season, lower-right = {second.lower()} season; outline = significant difference (Fisher z)", (8.4, 7.2))
     for i in range(n):
-        ax.text(i + .5, i + .82, names[i], ha="center", va="center", weight="bold", size=9)
-    ax.set(xlim=(0, n), ylim=(n + .05, .7), aspect="equal")
-    ax.set_axis_off()
-    for k, (s, tri) in enumerate(((first, [(6, 1.6), (7, 1.6), (6, 2.6)]), (second, [(7, 2.6), (7, 1.6), (6, 2.6)]))):
-        ax.add_patch(Polygon(tri, fc=["#C9D4DD", "#8FA3B4"][k], ec="white"))
-        ax.text(6.3 if k == 0 else 6.7, 1.95 if k == 0 else 2.3, s, ha="center", va="center", size=8)
-    scale_bar(fig, plt.cm.ScalarMappable(Normalize(-1, 1), DIV), ax, "Pearson r")
+        for j in range(i + 1):
+            for k, tri in enumerate(([(j, i), (j + 1, i), (j, i + 1)], [(j + 1, i + 1), (j + 1, i), (j, i + 1)])):
+                ax.add_patch(Polygon(tri, fc=dusk((corr[k][i, j] + 1) / 2), ec="white", lw=.5))
+        ax.text(i + 1.12, i + .5, names[i], va="center", size=8.5)
+    for i, j in strong:
+        ax.add_patch(Rectangle((j, i), 1, 1, fill=False, ec=INK, lw=1.3, zorder=3))
+    ax.set(xlim=(0, n + 1.5), ylim=(n, 0))
+    ax.set_xticks(np.arange(n) + .5, names, rotation=45, ha="right", rotation_mode="anchor", size=8.5)
+    ax.set_yticks(np.arange(n) + .5, names, size=8.5)
+    bare(ax)
+    inset = ax.inset_axes([.62, .62, .36, .34])
+    low = np.tril_indices(n, -1)
+    for k, s in enumerate((first, second)):
+        inset.hist(corr[k][low], np.linspace(-1, 1, 21), color=["#3C7FB1", "#D9587A"][k], alpha=.6, label=s)
+    inset.set(xlabel="r, all pairs", yticks=[])
+    inset.tick_params(labelsize=7.5)
+    inset.legend(loc="upper left", fontsize=7.5, handlelength=1)
+    scale_bar(fig, plt.cm.ScalarMappable(Normalize(-1, 1), dusk), ax, "Pearson r", shrink=.8)
     return fig
 
 

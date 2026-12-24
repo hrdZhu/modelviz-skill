@@ -2,7 +2,7 @@
 
 用散点矩阵、边缘分布和时间序列回归面板展示变量关系与趋势。
 
-数据列（data/data.csv，示例为模拟数据）：year, Temperature, Rainfall, NDVI
+数据列（data/data.csv，示例为模拟数据）：year, Temp, Rain, NDVI, Flow
 替换数据时保持列名，或在 draw() 开头重命名。
 """
 from pathlib import Path
@@ -36,12 +36,6 @@ plt.rcParams.update({
     "axes.prop_cycle": plt.cycler(color=PALETTE), "pdf.fonttype": 42, "svg.fonttype": "none",
 })
 
-SEQ = LinearSegmentedColormap.from_list(
-    "mineral", ["#EFF5F9", "#A9C9DE", "#5690BA", "#23609E", "#0E2F55"])
-
-DIV = LinearSegmentedColormap.from_list(
-    "polar", ["#9E3322", "#DE8D78", "#F3F2EF", "#7FABCB", "#1B4F86"])
-
 
 def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     """Figure with a left-aligned headline; axes come from ``mosaic`` or ``subplots`` kwargs."""
@@ -73,39 +67,57 @@ def trend_band(ax, x, y, color, level=0.95):
 
 def demo_data():
     rng = np.random.default_rng(2)
-    year = np.arange(1985, 2025)
+    n = 120
+    year = np.repeat(np.arange(1985, 2025), 3)
     t = (year - 1985) / 10
-    temp = 11 + .32 * t + rng.normal(0, .35, 40)
-    rain = 620 - 18 * t - 25 * (temp - temp.mean()) + rng.normal(0, 35, 40)
-    ndvi = .42 + .025 * t + .0002 * (rain - 600) + rng.normal(0, .015, 40)
-    return pd.DataFrame({"year": year, "Temperature": temp, "Rainfall": rain, "NDVI": ndvi}).round(3)
+    temp = 11 + .42 * t + rng.normal(0, .5, n)
+    rain = 640 - 22 * t - 30 * (temp - temp.mean()) + rng.normal(0, 40, n)
+    ndvi = .42 + .028 * t + .0002 * (rain - 600) + rng.normal(0, .02, n)
+    flow = 80 + .12 * (rain - 600) - 2 * t + rng.normal(0, 6, n)
+    return pd.DataFrame({"year": year, "Temp": temp, "Rain": rain, "NDVI": ndvi, "Flow": flow}).round(3)
 
 
 def draw(data):
     names = list(data.columns[1:])
-    k = len(names)
-    fig, ax = canvas("Warming, drying and greening move together", "Left: pairwise relations with marginal densities; right: trends with 95% confidence bands", (9.6, 5.6),
+    k, tones = len(names), ["#D1495B", "#3178B0", "#2A9D74", "#E59A2F", "#7B4EA3"]
+    wash = LinearSegmentedColormap.from_list("wash", ["#8FC1DE", "#F6F4EF", "#F2A48E"])
+    fit = {a: stats.linregress(data["year"], data[a]) for a in names}
+    rising = sum(f.slope > 0 and f.pvalue < .05 for f in fit.values())
+    fig, ax = canvas(f"{rising} of {k} indicators rise, the others decline", "Left: pairwise relations, colour = year; cells: r, R² and p; right: trends with 95% confidence bands", (10.4, 7.4),
                      mosaic=[[f"{i}{j}" for j in range(k)] + [f"t{i}"] * 2 for i in range(k)])
     for i, a in enumerate(names):
         for j, b in enumerate(names):
             here = ax[f"{i}{j}"]
+            here.tick_params(labelsize=7, labelbottom=i == k - 1)
+            here.spines[:].set_visible(True)
             if i == j:
+                here.hist(data[a], 16, color=tones[i], alpha=.45, density=True, edgecolor="white", lw=.5)
                 grid = np.linspace(data[a].min(), data[a].max(), 150)
-                here.fill_between(grid, stats.gaussian_kde(data[a])(grid), color=PALETTE[i], alpha=.45, lw=0)
+                here.plot(grid, stats.gaussian_kde(data[a])(grid), color=tones[i])
                 here.set_yticks([])
-                here.set_title(a, size=9, weight="bold")
             elif i > j:
-                here.scatter(data[b], data[a], s=11, c=data["year"], cmap=SEQ, lw=0)
-                trend_band(here, data[b], data[a], INK)
+                here.scatter(data[b], data[a], s=9, c=data["year"], cmap="viridis", lw=0, alpha=.8)
+                trend_band(here, data[b], data[a], "#C8374A")
             else:
                 r, p = stats.pearsonr(data[a], data[b])
-                here.text(.5, .5, f"{r:+.2f}{stars(p)}", ha="center", va="center", size=10 + 6 * abs(r), color=DIV(.5 + .5 * np.sign(r)), transform=here.transAxes, weight="bold")
-                here.axis("off")
-            here.tick_params(labelsize=7)
+                here.set_facecolor(wash((r + 1) / 2))
+                here.text(.5, .5, f"r = {r:.2f}\nR² = {r * r:.2f}\n{stars(p) or 'n.s.'}", ha="center", va="center", transform=here.transAxes, size=9.5, linespacing=1.4)
+                here.set(xticks=[], yticks=[])
+            if i == k - 1:
+                here.set_xlabel(b)
+            if j == 0:
+                here.set_ylabel(a)
         line = ax[f"t{i}"]
-        line.plot(data["year"], data[a], color=PALETTE[i], lw=1, marker="o", ms=3.5, alpha=.75)
-        fit = trend_band(line, data["year"], data[a], PALETTE[i])
-        line.set_title(f"{a}: {fit.slope * 10:+.3g} per decade{stars(fit.pvalue)}", size=9, loc="left", weight="bold")
+        line.scatter(data["year"], data[a], color=tones[i], s=11, alpha=.6, lw=0)
+        mean = data.groupby("year")[a].mean()
+        line.plot(mean.index, mean, color=tones[i], lw=.9)
+        f = trend_band(line, data["year"], data[a], INK)
+        line.text(.02, .97, f"{f.slope * 10:+.3g} per decade{stars(f.pvalue)}", transform=line.transAxes, va="top", size=8.5, weight="bold", color=tones[i])
+        line.spines[:].set_visible(True)
+        line.yaxis.tick_right()
+        line.tick_params(labelsize=7, labelbottom=i == k - 1)
+        line.margins(y=.2)
+    ax[f"t{k - 1}"].set_xlabel("Year")
     return fig
 
 

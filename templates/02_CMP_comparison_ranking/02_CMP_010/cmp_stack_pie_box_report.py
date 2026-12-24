@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib import font_manager
+from matplotlib.patches import Patch
 
 matplotlib.use("Agg")
 
@@ -45,47 +46,65 @@ def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     return fig, fig.subplot_mosaic(mosaic, **grid) if mosaic else fig.subplots(**grid)
 
 
-def panel(ax, text):
-    ax.set_title(text, loc="left", size=9.5, weight="bold", pad=7)
+def swarm(values, bins=28, width=0.36):
+    """Deterministic jitter whose spread follows the local point density."""
+    values = np.asarray(values, float)
+    slot = np.digitize(values, np.linspace(values.min(), values.max(), bins))
+    counts, offset = np.bincount(slot), np.zeros(len(values))
+    for s in np.unique(slot):
+        idx = np.flatnonzero(slot == s)
+        ranks = np.arange(len(idx)) - (len(idx) - 1) / 2
+        offset[idx] = ranks / max(counts.max() - 1, 1) * 2 * width
+    return offset
 
 
 def demo_data():
     rng = np.random.default_rng(10)
-    rows = []
-    for s in ["Steel", "Cement", "Power", "Chemical"]:
-        for site in range(24):
-            for k, v in zip(["Fuel", "Process", "Transport"], rng.dirichlet((5, 3, 1.5)) * rng.lognormal(3, .45)):
-                rows.append([s, site, k, v])
-    return pd.DataFrame(rows, columns=["sector", "site", "source", "emission"]).round(3)
+    sources = ["Power", "Industry", "Transport", "Building", "Farming"]
+    regions = ["Northvale", "Eastport", "Midland", "Westhill", "Lakeside", "Southbay", "Highmoor", "Riverton", "Oakfield", "Stonegate"]
+    size = np.sort(rng.gamma(2.2, 50, 10))[::-1] + 25
+    mix = rng.dirichlet([5, 4, 3, 2.5, 1.5], 10)
+    return pd.DataFrame([[r, y, s, size[i] * (1 + .16 * t * rng.uniform(.3, 1.4)) * mix[i, j] * (1 + (.12 - .06 * j) * t) * rng.uniform(.85, 1.15)]
+                         for i, r in enumerate(regions) for t, y in enumerate((2000, 2005, 2010, 2015, 2020, 2025)) for j, s in enumerate(sources)], columns=["sector", "site", "source", "emission"]).round(2)
 
 
 def draw(data):
-    table = data.pivot_table(index="sector", columns="source", values="emission", aggfunc="sum")
-    share = table.div(table.sum(axis=1), axis=0) * 100
-    total = data.groupby(["sector", "site"])["emission"].sum()
-    fig, ax = canvas("Fuel dominates, but site totals vary widely",
-                     "Source composition by sector, overall mix, and site-level distribution", (8.6, 4.8),
-                     mosaic="sbb;pbb", width_ratios=[1.3, 1, 1], height_ratios=[1.2, 1])
-    base = np.zeros(len(share))
-    for k, name in enumerate(share):
-        ax["s"].barh(share.index, share[name], left=base, color=PALETTE[k], edgecolor="white", lw=1.5, height=.65)
-        base += share[name].to_numpy()
-    ax["s"].set(xlabel="Share, %", xlim=(0, 100))
-    panel(ax["s"], "a  Composition")
-    mix = table.sum()
-    ax["p"].pie(mix, colors=PALETTE[:len(mix)], startangle=90, counterclock=False, wedgeprops={"width": .42, "ec": "white", "lw": 2},
-                labels=[f"{n}\n{v:.0%}" for n, v in zip(mix.index, mix / mix.sum())], textprops={"size": 8.5})
-    panel(ax["p"], "b  Overall mix")
-    rng = np.random.default_rng(0)
-    for i, name in enumerate(share.index):
-        value = total[name].to_numpy()
-        ax["b"].boxplot(value, positions=[i], widths=.34, showfliers=False, patch_artist=True,
-                        boxprops={"fc": "#DCE7F0", "ec": "none"}, medianprops={"color": INK, "lw": 2},
-                        whiskerprops={"color": MUTED}, capprops={"visible": False})
-        ax["b"].scatter(i + rng.uniform(-.11, .11, len(value)), value, s=14, color=PALETTE[0], alpha=.7, zorder=3, lw=0)
-    ax["b"].set(xticks=range(len(share)), xticklabels=share.index, ylabel="Site emission, kt")
-    ax["b"].grid(axis="y")
-    panel(ax["b"], "c  Site totals")
+    years, sources = sorted(data["site"].unique()), list(data["source"].unique())
+    cube = {y: data[data["site"] == y].pivot(index="sector", columns="source", values="emission")[sources] for y in years}
+    tones = ["#14324A", "#1F6F78", "#58B09C", "#F2C14E", "#E4572E"]
+    total = pd.Series({y: t.to_numpy().sum() for y, t in cube.items()})
+    layout = [[*map(str, years[:3] if i < 5 else years[3:]), f"b{i // 2}"] for i in range(10)]
+    fig, ax = canvas(f"Emissions grew {total.iloc[-1] / total.iloc[0] - 1:.0%}, led by {(cube[years[-1]].sum() - cube[years[0]].sum()).idxmax().lower()}", "Bars: regions ranked within each year; pies: overall mix; right: distribution of regional shares by source", (12, 7.4), mosaic=layout, width_ratios=[1, 1, 1, .95])
+    top = max(t.sum(axis=1).max() for t in cube.values())
+    for y in years:
+        here, part = ax[str(y)], cube[y].loc[cube[y].sum(axis=1).sort_values().index]
+        left = np.zeros(len(part))
+        for s, c in zip(sources, tones):
+            here.barh(range(len(part)), part[s], .8, left=left, color=c, edgecolor="white", lw=.4)
+            left += part[s].to_numpy()
+        for i, v in enumerate(left):
+            here.text(v + top * .012, i, f"{v:.0f}", va="center", size=7)
+        here.set_yticks(range(len(part)), part.index, size=7.5)
+        here.set(xlim=(0, top * 1.12), ylim=(-.6, len(part) - .4))
+        here.tick_params(axis="y", length=0), here.tick_params(axis="x", labelsize=7)
+        here.set_title(f"{y}   total {total[y]:,.0f} Mt", size=9, weight="bold", pad=3)
+        here.spines[:].set_visible(True)
+        pie = here.inset_axes([.56, .03, .43, .5])
+        pie.pie(part.sum(), colors=tones, startangle=90, autopct=lambda q: f"{q:.0f}", pctdistance=.72, textprops={"size": 6.5, "color": "white"}, wedgeprops={"edgecolor": "white", "lw": .6})
+    for k, (s, c) in enumerate(zip(sources, tones)):
+        here = ax[f"b{k}"]
+        share = [cube[y][s] / cube[y].sum(axis=1) * 100 for y in years]
+        box = here.boxplot(share, widths=.55, patch_artist=True, showfliers=False, medianprops={"color": INK})
+        for patch in box["boxes"]:
+            patch.set(facecolor=c, alpha=.45, edgecolor=c)
+        for i, v in enumerate(share):
+            here.scatter(i + 1 + swarm(v, 8, .2), v, s=8, color=c, edgecolor="white", lw=.3, zorder=3)
+        here.plot(range(1, len(years) + 1), [v.mean() for v in share], color=INK, lw=.9)
+        here.set_xticks(range(1, len(years) + 1), years if k == len(sources) - 1 else [], size=7.5)
+        here.tick_params(axis="y", labelsize=7)
+        here.set_ylabel(f"{s}, %", size=8)
+        here.spines[:].set_visible(True)
+    fig.legend(handles=[Patch(color=c, label=s) for c, s in zip(tones, sources)], loc="outside lower center", ncols=len(sources))
     return fig
 
 

@@ -2,7 +2,7 @@
 
 用环形热图展示多组学验证指标在多层分类中的强弱和一致性。
 
-数据列（data/data.csv，示例为模拟数据）：pathway, gene, mRNA, Protein, Methylation, Metabolite, neg_log_p
+数据列（data/data.csv，示例为模拟数据）：pathway, gene, mRNA, Protein, Methyl., Metabol., Acetyl., Phospho., neg_log_p
 替换数据时保持列名，或在 draw() 开头重命名。
 """
 from pathlib import Path
@@ -35,9 +35,6 @@ plt.rcParams.update({
     "axes.prop_cycle": plt.cycler(color=PALETTE), "pdf.fonttype": 42, "svg.fonttype": "none",
 })
 
-DIV = LinearSegmentedColormap.from_list(
-    "polar", ["#9E3322", "#DE8D78", "#F3F2EF", "#7FABCB", "#1B4F86"])
-
 
 def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     """Figure with a left-aligned headline; axes come from ``mosaic`` or ``subplots`` kwargs."""
@@ -68,35 +65,43 @@ def wedge_text(ax, angle, radius, text, **style):
 def demo_data():
     rng = np.random.default_rng(2)
     rows = []
-    for path, n in (("Lipid", 13), ("Immune", 11), ("Cell cycle", 14), ("Signalling", 10)):
+    for path, n in (("Lipid", 26), ("Immune", 22), ("Cell cycle", 28), ("Signalling", 20), ("Repair", 18)):
         for i in range(n):
-            core = rng.normal(0, 1)
-            rows.append([path, f"{path[:2].upper()}{i + 1:02d}", *(core + rng.normal(0, .6, 4)), abs(core) * 2 + rng.gamma(2, .5)])
-    return pd.DataFrame(rows, columns=["pathway", "gene", "mRNA", "Protein", "Methylation", "Metabolite", "neg_log_p"]).round(3)
+            core = rng.normal(0, 1.1)
+            rows.append([path, f"{path[:2].upper()}{i + 1:02d}", *(core + rng.normal(0, .7, 6)), abs(core) * 2 + rng.gamma(2, .5)])
+    return pd.DataFrame(rows, columns=["pathway", "gene", "mRNA", "Protein", "Methyl.", "Metabol.", "Acetyl.", "Phospho.", "neg_log_p"]).round(3)
 
 
 def draw(data):
-    layers = ["mRNA", "Protein", "Methylation", "Metabolite"]
-    code = pd.factorize(data["pathway"])[0]
-    slots = len(data) + 2 * (code.max() + 1) + 2
-    angle, width = np.pi / 2 - 2 * np.pi * (np.arange(len(data)) + 2 * code + 2) / slots, 2 * np.pi / slots
+    layers = list(data.columns[2:-1])
+    code, paths = pd.factorize(data["pathway"])
+    slots = len(data) + 2 * len(paths) + 5
+    angle, width = np.pi / 2 - 2 * np.pi * (np.arange(len(data)) + 2 * code + 5) / slots, 2 * np.pi / slots
     agree = np.abs(np.sign(data[layers]).sum(axis=1)) == len(layers)
-    fig, ax = canvas(f"{agree.sum()} genes agree across all four omics layers", "Rings = log2 fold change; outer bars = −log10 p; dots mark concordant direction",
-                     (7, 7.2), subplot_kw={"projection": "polar"})
+    tones = ["#3D6FB6", "#E58A2E", "#2A9D8F", "#C2456B", "#7B4EA3"]
+    aurora = LinearSegmentedColormap.from_list("aurora", ["#1E3A7B", "#4C9CC9", "#C9E6E4", "#FBF6EA", "#F9C98B", "#E3664F", "#7E1946"])
+    fig, ax = canvas(f"{agree.sum()} of {len(data)} genes agree across all {len(layers)} omics layers", "Rings = log2 fold change; outer bars = −log10 p; dots mark a concordant direction; inner line = mean of all layers",
+                     (7.6, 7.8), subplot_kw={"projection": "polar"})
+    inner = 4.6
     for k, layer in enumerate(layers):
-        ax.bar(angle, .95, width=width * .94, bottom=4 + k, color=DIV(np.clip(data[layer] / 4 + .5, 0, 1)))
-        ax.text(np.pi / 2, 4.5 + k, layer[:6], ha="center", va="center", size=7, color=MUTED)
-    ax.bar(angle, data["neg_log_p"] / data["neg_log_p"].max() * 2.2, width=width * .7, bottom=8.2, color=[PALETTE[c] for c in code])
-    ax.scatter(angle[agree], np.full(agree.sum(), 3.6), s=14, color=INK)
+        ax.bar(angle, .96, width=width * .97, bottom=inner + k, color=aurora(np.clip(data[layer] / 5 + .5, 0, 1)), lw=0)
+        ax.text(np.pi / 2 - .01, inner + .48 + k, layer, ha="right", va="center", size=6.5)
+    edge = inner + len(layers)
+    for level in (1, 2):
+        ax.plot(np.linspace(0, 2 * np.pi, 300), np.full(300, edge + .3 + level * 1.25), color=HAIR, lw=.7, zorder=0)
+    ax.bar(angle, data["neg_log_p"] / data["neg_log_p"].max() * 2.5, width=width * .8, bottom=edge + .3, color=[tones[c] for c in code])
+    ax.scatter(angle[agree], np.full(agree.sum(), inner - .35), s=7, color=INK)
     for a, gene in zip(angle, data["gene"]):
-        wedge_text(ax, a, 10.7, gene, size=6.8)
-    for c, name in enumerate(data["pathway"].unique()):
-        here = angle[code == c]
-        ax.plot(np.linspace(here[0], here[-1], 30), [3.15] * 30, color=PALETTE[c], lw=4)
-        ax.text(here.mean(), 1.9, name, ha="center", va="center", weight="bold", size=8.5, color=PALETTE[c])
-    ax.set_ylim(0, 12)
+        wedge_text(ax, a, edge + 3, gene, size=5.6, color=MUTED)
+    for c, name in enumerate(paths):
+        here, mean = angle[code == c], data.loc[code == c, layers].mean(axis=1)
+        ax.fill_between(here, 3.1, 3.1 + mean.to_numpy() * .3, color=tones[c], alpha=.6, lw=0)
+        ax.plot(here, np.full(len(here), 3.1), color=INK, lw=.6)
+        ax.plot(np.linspace(here[0], here[-1], 30), [2.15] * 30, color=tones[c], lw=4)
+        ax.text(here.mean(), 1.2, name, ha="center", va="center", weight="bold", size=7.5, color=tones[c])
+    ax.set_ylim(0, edge + 4.2)
     ax.axis("off")
-    scale_bar(fig, plt.cm.ScalarMappable(Normalize(-2, 2), DIV), ax, "log2 fold change", location="bottom", shrink=.35)
+    scale_bar(fig, plt.cm.ScalarMappable(Normalize(-2.5, 2.5), aurora), ax, "log2 fold change", location="bottom", shrink=.45)
     return fig
 
 

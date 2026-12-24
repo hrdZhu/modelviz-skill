@@ -118,6 +118,7 @@ templates:
   - matplotlib
   - numpy
   - pandas
+  - scipy
   - scikit-learn
 - id: clu_tsne_embedding
   name: t-SNE 邻域嵌入图
@@ -684,6 +685,7 @@ templates:
   - matplotlib
   - numpy
   - pandas
+  - scipy
 - id: cmp_correlation_stacked_bar
   name: 相关性分析堆叠条形图
   category: comparison_ranking
@@ -2414,6 +2416,7 @@ templates:
   - matplotlib
   - numpy
   - pandas
+  - scipy
 - id: dis_rank_sum_violin_box
   name: 秩和检验分布图
   category: distribution_uncertainty
@@ -5771,7 +5774,6 @@ templates:
   - matplotlib
   - numpy
   - pandas
-  - scipy
 - id: rel_scatter_error_colormap_regression
   name: 带有误差棒、颜色映射和线性回归线的散点图
   category: relationship_correlation
@@ -6861,7 +6863,6 @@ templates:
   - matplotlib
   - numpy
   - pandas
-  - scipy
   - scikit-learn
 - id: sen_shap_interaction_matrix_heatmap
   name: SHAP交互作用矩阵热图

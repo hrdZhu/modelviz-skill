@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib import font_manager
+from matplotlib.patches import Patch
 
 matplotlib.use("Agg")
 
@@ -45,30 +46,44 @@ def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     return fig, fig.subplot_mosaic(mosaic, **grid) if mosaic else fig.subplots(**grid)
 
 
+def wedge_text(ax, angle, radius, text, **style):
+    """Label on a polar axis, rotated to stay readable (angle in radians, zero at the right)."""
+    degree = np.degrees(angle) % 360
+    flip = 90 < degree < 270
+    ax.text(angle, radius, text, rotation=degree + 180 * flip, rotation_mode="anchor",
+            ha="right" if flip else "left", va="center", **style)
+
+
 def demo_data():
     rng = np.random.default_rng(9)
-    kinds = ["Rice", "Wheat", "Maize", "Soy", "Cotton", "Rape", "Tea", "Fruit"]
-    return pd.DataFrame([[z, k, rng.gamma(3, 12)] for z in ["Zone I", "Zone II", "Zone III", "Zone IV"] for k in kinds],
-                        columns=["zone", "crop", "area"]).round(1)
+    crops = ["Rice", "Wheat", "Maize", "Soy", "Cotton", "Rape", "Tea", "Fruit", "Potato", "Sugar", "Tobacco", "Hemp"]
+    return pd.DataFrame([[f"Zone {z}", c, v] for z in "ABCDEFGHI" for c, v in zip(crops, rng.gamma(3.2, 9, 12) + 8)], columns=["zone", "crop", "area"]).round(1)
 
 
 def draw(data):
-    zones, crops = data["zone"].unique(), data["crop"].unique()
-    fig, axes = canvas("Crop structure of four zones", "Sector area is proportional to planted area, 10³ ha", (7, 7),
-                       nrows=2, ncols=2, subplot_kw={"projection": "polar"})
-    limit, step = np.sqrt(data["area"].max()), 2 * np.pi / len(crops)
-    for ax, zone in zip(axes.flat, zones):
-        value = data[data["zone"] == zone].set_index("crop")["area"].reindex(crops)
-        angle = np.arange(len(crops)) * step
-        ax.set_theta_zero_location("N")
-        ax.set_theta_direction(-1)
-        ax.bar(angle, np.sqrt(value), width=step * .94, bottom=1.2, color=PALETTE[:len(crops)])
-        for a, v, crop in zip(angle, value, crops):
-            ax.text(a, 1.2 + np.sqrt(v) + 1.2, f"{crop}\n{v:.0f}", ha="center", va="center", size=7.5)
-        ax.text(0, 0, zone.split()[-1], ha="center", va="center", weight="bold")
-        ax.set_ylim(0, limit + 2.6)
+    table = data.pivot(index="zone", columns="crop", values="area")[data["crop"].unique()]
+    n = table.shape[1]
+    tones = ["#5B2A86", "#8E3B9E", "#C2456B", "#E3664F", "#F08A3C", "#F5B948", "#C9CF5C", "#77BE7B", "#35A28F", "#2B86A8", "#2F62A3", "#363B7C"]
+    rows = int(np.ceil(len(table) / 3))
+    fig, axes = canvas(f"{table.sum().idxmax()} covers the largest area over {len(table)} zones", "Outer sectors: planted area per crop, longest first; inner ring: share of the zone; labels = 10³ ha", (8.6, 8.6), nrows=rows, ncols=3, subplot_kw={"projection": "polar"}, gridspec_kw={"wspace": 0, "hspace": 0})
+    top = table.to_numpy().max()
+    for ax, (zone, row) in zip(axes.flat, table.iterrows()):
+        order, sweep = np.argsort(-row.to_numpy()), 1.72 * np.pi
+        value, colour = row.to_numpy()[order], [tones[k] for k in order]
+        width = sweep / n
+        at = np.pi / 2 - width * (np.arange(n) + .5)
+        ax.bar(at, top, width, bottom=.74 * top, color="#F3F5F7", edgecolor="white", lw=.8)
+        ax.bar(at, value, width, bottom=.74 * top, color=colour, edgecolor="white", lw=.8)
+        share = np.r_[0, value.cumsum()] / value.sum() * sweep
+        ax.bar(np.pi / 2 - (share[:-1] + share[1:]) / 2, .2 * top, np.diff(share), bottom=.5 * top, color=colour, edgecolor="white", lw=.5)
+        for a, v, k in zip(at, value, order):
+            wedge_text(ax, a, .74 * top + v + .04 * top, f"{table.columns[k]} {v:.0f}", size=6.5)
+        ax.text(0, 0, f"{zone}\n{value.sum():.0f}", ha="center", va="center", weight="bold", size=8)
+        ax.set_ylim(0, 1.98 * top)
         ax.axis("off")
-        ax.set_title(f"{zone} · total {value.sum():.0f}", size=9.5, weight="bold")
+    for ax in axes.flat[len(table):]:
+        ax.axis("off")
+    fig.legend(handles=[Patch(color=c, label=k) for c, k in zip(tones, table)], loc="outside lower center", ncols=6, columnspacing=1.2)
     return fig
 
 

@@ -2,7 +2,7 @@
 
 用多类别散点图矩阵展示多变量两两关系、分布和组别差异。
 
-数据列（data/data.csv，示例为模拟数据）：SiO2 %, CaO %, MgO %, Na2O %, rock
+数据列（data/data.csv，示例为模拟数据）：SiO2 %, CaO %, MgO %, Na2O %, FeO %, rock
 替换数据时保持列名，或在 draw() 开头重命名。
 """
 from pathlib import Path
@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib import font_manager
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Patch
 from scipy import stats
 
@@ -62,53 +63,52 @@ def cloud(ax, x, y, color, scale=2.0):
 
 def demo_data():
     rng = np.random.default_rng(14)
-    out = []
-    for name, m, s in (("Basalt", [49, 9.8, 7.5, 2.8], [1.6, 1.2, 1, .4]), ("Andesite", [59, 6.2, 3.8, 3.7], [2, 1, .8, .4]), ("Rhyolite", [73, 1.6, .9, 4.4], [1.8, .6, .4, .5])):
-        z = rng.normal(size=(50, 4))
-        z[:, 1] = -.6 * z[:, 0] + .8 * z[:, 1]
-        z[:, 2] = .6 * z[:, 1] + .8 * z[:, 2]
-        out.append(pd.DataFrame((m + z * s).clip(.05), columns=["SiO2 %", "CaO %", "MgO %", "Na2O %"]).assign(rock=name))
-    return pd.concat(out).round(3)
+    centre = {"Basalt": [49, 10, 8, 2.4, 11], "Andesite": [59, 6.6, 3.6, 3.7, 6.5], "Rhyolite": [73, 1.4, .7, 4, 2]}
+    spread = np.array([[4.5, -1.2, -1, .3, -.8], [-1.2, 1.1, .5, -.1, .4], [-1, .5, .8, -.1, .4], [.3, -.1, -.1, .2, -.05], [-.8, .4, .4, -.05, .8]])
+    return pd.concat([pd.DataFrame(rng.multivariate_normal(m, spread * 1.6, 110), columns=["SiO2 %", "CaO %", "MgO %", "Na2O %", "FeO %"]).assign(rock=k) for k, m in centre.items()]).round(3)
 
 
 def draw(data):
-    names, groups = [c for c in data if c != "rock"], data["rock"].unique()
-    n = len(names)
-    f = {c: stats.f_oneway(*(p[c] for _, p in data.groupby("rock")))[0] for c in names}
-    fig, axes = canvas(f"{max(f, key=f.get)} separates the three rock types best", "Lower: scatter with 95% ellipses; diagonal: densities; upper: within-group correlation", (7.6, 7), nrows=n, ncols=n)
-    for i in range(n):
-        for j in range(n):
+    names, groups = list(data.columns[:-1]), data["rock"].unique()
+    n, tones = len(names), ["#7A2E8E", "#F08A24", "#1B9AAA", "#D1495B"]
+    ratio = {c: stats.f_oneway(*(g[c] for _, g in data.groupby("rock"))).statistic for c in names}
+    best = max(ratio, key=ratio.get)
+    fig, axes = canvas(f"{best.split()[0]} separates the {len(groups)} rock types best (F = {ratio[best]:,.0f})", "Lower: samples with 95% ellipses; diagonal: densities; upper: r by class and pooled (cell colour); right: box plots", (9.6, 8), nrows=n, ncols=n + 1, gridspec_kw={"wspace": .02, "hspace": .02})
+    fog = LinearSegmentedColormap.from_list("fog", ["#78B7D0", "#F8F6F1", "#F3A683"])
+    for i, a in enumerate(names):
+        for j, b in enumerate(names):
             ax = axes[i, j]
-            for k, g in enumerate(groups):
-                part = data[data["rock"] == g]
-                x, y = part[names[j]], part[names[i]]
-                if i > j:
-                    ax.scatter(x, y, s=10, color=PALETTE[k], alpha=.7, lw=0)
-                    cloud(ax, x, y, PALETTE[k], 2.45)
-                elif i == j:
-                    grid = np.linspace(data[names[j]].min(), data[names[j]].max(), 160)
-                    d = stats.gaussian_kde(x)(grid)
-                    ax.fill_between(grid, d / d.max(), color=PALETTE[k], alpha=.3, lw=0)
-                    ax.plot(grid, d / d.max(), color=PALETTE[k], lw=1.4)
-                else:
-                    r, p = stats.pearsonr(x, y)
-                    ax.barh(-k, r, height=.62, color=PALETTE[k], alpha=.9 if p < .05 else .3)
-                    ax.text(-1.55, -k, f"{r:+.2f}{stars(p)}", va="center", size=8.2)
-            if i < j:
-                ax.set(ylim=(-len(groups) + .2, .8))
-                ax.axvline(0, color=MUTED, lw=.8)
-                ax.set_xlim(-1.6, 1.05)
-                ax.set_axis_off()
-            elif i == j:
-                ax.set_yticks([])
-                ax.spines["left"].set_visible(False)
-                ax.set_ylim(0, 1.3)
-                ax.text(.03, .97, names[i], transform=ax.transAxes, va="top", weight="bold")
-            if i >= j:
-                pad = np.ptp(data[names[j]]) * .08
-                ax.set_xlim(data[names[j]].min() - pad, data[names[j]].max() + pad)
-            ax.tick_params(labelbottom=i == n - 1, labelleft=j == 0 and i > 0)
-    fig.legend(handles=[Patch(color=PALETTE[k], label=g) for k, g in enumerate(groups)], loc="outside lower center", ncols=len(groups))
+            ax.tick_params(labelsize=7, labelbottom=i == n - 1, labelleft=j == 0)
+            if i == j:
+                grid = np.linspace(data[a].min(), data[a].max(), 160)
+                for g, c in zip(groups, tones):
+                    d = stats.gaussian_kde(data.loc[data["rock"] == g, a])(grid)
+                    ax.fill_between(grid, d, color=c, alpha=.45, lw=0)
+                    ax.plot(grid, d, color=c, lw=1.1)
+                ax.set(yticks=[], ylim=(0, None))
+            elif i > j:
+                for g, c in zip(groups, tones):
+                    part = data[data["rock"] == g]
+                    ax.scatter(part[b], part[a], s=7, color=c, alpha=.6, lw=0)
+                    cloud(ax, part[b], part[a], c, 2.45)
+            else:
+                pooled = data[a].corr(data[b])
+                ax.set_facecolor(fog((pooled + 1) / 2))
+                ax.text(.5, .86, f"r = {pooled:.2f}", ha="center", va="center", transform=ax.transAxes, size=9, weight="bold")
+                for k, (g, c) in enumerate(zip(groups, tones)):
+                    r, p = stats.pearsonr(*data.loc[data["rock"] == g, [a, b]].to_numpy().T)
+                    ax.text(.5, .62 - .22 * k, f"{r:.2f}{stars(p)}", ha="center", va="center", transform=ax.transAxes, size=8.5, color=c, weight="bold")
+                ax.set(xticks=[], yticks=[])
+            ax.spines[:].set_visible(True)
+        axes[i, 0].set_ylabel(a, size=8.5)
+        axes[-1, i].set_xlabel(a, size=8.5)
+        box = axes[i, n].boxplot([data.loc[data["rock"] == g, a] for g in groups], widths=.62, patch_artist=True, flierprops={"ms": 2}, medianprops={"color": INK})
+        for patch, c in zip(box["boxes"], tones):
+            patch.set(facecolor=c, alpha=.7)
+        axes[i, n].spines[:].set_visible(True)
+        axes[i, n].set_yticklabels([])
+        axes[i, n].set_xticks([])
+    fig.legend(handles=[Patch(color=c, label=g) for g, c in zip(groups, tones)], loc="outside lower center", ncols=len(groups))
     return fig
 
 
