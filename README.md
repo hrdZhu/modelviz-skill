@@ -29,6 +29,7 @@
 ## 📚 目录
 
 - [效果预览](#-效果预览)
+- [模板分类](#-模板分类)
 - [核心能力](#-核心能力)
 - [适用场景](#-适用场景)
 - [使用示例](#-使用示例)
@@ -78,118 +79,128 @@ ModelViz 是面向数学建模竞赛和科研报告的科学可视化 Skill，�
   <table width="100%">
     <tr>
       <td width="50%" align="center">
+        <img src="templates/01_CLU_clustering_reduction/01_CLU_001/assets/preview.png" alt="聚类关联矩阵预览" width="100%">
+        <br>
+        <sub>聚类关联矩阵</sub>
+      </td>
+      <td width="50%" align="center">
         <img src="templates/01_CLU_clustering_reduction/01_CLU_002/assets/preview.png" alt="聚类热力图预览" width="100%">
         <br>
         <sub>聚类热力图</sub>
       </td>
-      <td width="50%" align="center">
-        <img src="templates/02_CMP_comparison_ranking/02_CMP_017/assets/preview.png" alt="哑铃对比图预览" width="100%">
-        <br>
-        <sub>哑铃对比图</sub>
-      </td>
     </tr>
     <tr>
       <td width="50%" align="center">
-        <img src="templates/03_EVL_composite_evaluation/03_EVL_004/assets/preview.png" alt="AHP 层次分析权重预览" width="100%">
+        <img src="templates/10_SEN_sensitivity_robustness/10_SEN_005/assets/preview.png" alt="GAM 等高线面板预览" width="100%">
         <br>
-        <sub>AHP 层次分析权重</sub>
+        <sub>GAM 等高线面板</sub>
       </td>
-      <td width="50%" align="center">
-        <img src="templates/04_DIS_distribution_uncertainty/04_DIS_008/assets/preview.png" alt="蜂群分布图预览" width="100%">
-        <br>
-        <sub>蜂群分布图</sub>
-      </td>
-    </tr>
-    <tr>
-      <td width="50%" align="center">
-        <img src="templates/05_MPN_multi_panel_report/05_MPN_016/assets/preview.png" alt="热图边缘汇总预览" width="100%">
-        <br>
-        <sub>热图边缘汇总</sub>
-      </td>
-      <td width="50%" align="center">
-        <img src="templates/06_NET_network_flow/06_NET_001/assets/preview.png" alt="弦图网络关系预览" width="100%">
-        <br>
-        <sub>弦图网络关系</sub>
-      </td>
-    </tr>
-    <tr>
-      <td width="50%" align="center">
-        <img src="templates/06_NET_network_flow/06_NET_009/assets/preview.png" alt="二分网络关联预览" width="100%">
-        <br>
-        <sub>二分网络关联</sub>
-      </td>
-      <td width="50%" align="center">
-        <img src="templates/07_OPT_optimization_decision/07_OPT_007/assets/preview.png" alt="粒子群寻优轨迹预览" width="100%">
-        <br>
-        <sub>粒子群寻优轨迹</sub>
-      </td>
-    </tr>
-    <tr>
-      <td width="50%" align="center">
-        <img src="templates/07_OPT_optimization_decision/07_OPT_017/assets/preview.png" alt="投资组合有效前沿预览" width="100%">
-        <br>
-        <sub>投资组合有效前沿</sub>
-      </td>
-      <td width="50%" align="center">
-        <img src="templates/08_PRD_prediction_evaluation/08_PRD_017/assets/preview.png" alt="预测扇形图预览" width="100%">
-        <br>
-        <sub>预测扇形图</sub>
-      </td>
-    </tr>
-    <tr>
-      <td width="50%" align="center">
-        <img src="templates/08_PRD_prediction_evaluation/08_PRD_012/assets/preview.png" alt="多分类混淆矩阵预览" width="100%">
-        <br>
-        <sub>多分类混淆矩阵</sub>
-      </td>
-      <td width="50%" align="center">
-        <img src="templates/09_REL_relationship_correlation/09_REL_005/assets/preview.png" alt="对角分割相关热图预览" width="100%">
-        <br>
-        <sub>对角分割相关热图</sub>
-      </td>
-    </tr>
-    <tr>
-      <td width="50%" align="center">
-        <img src="templates/09_REL_relationship_correlation/09_REL_019/assets/preview.png" alt="散点矩阵与相关热图预览" width="100%">
-        <br>
-        <sub>散点矩阵与相关热图</sub>
-      </td>
-      <td width="50%" align="center">
-        <img src="templates/10_SEN_sensitivity_robustness/10_SEN_016/assets/preview.png" alt="龙卷风敏感性图预览" width="100%">
-        <br>
-        <sub>龙卷风敏感性图</sub>
-      </td>
-    </tr>
-    <tr>
       <td width="50%" align="center">
         <img src="templates/10_SEN_sensitivity_robustness/10_SEN_011/assets/preview.png" alt="SHAP 交互网络预览" width="100%">
         <br>
         <sub>SHAP 交互网络</sub>
       </td>
+    </tr>
+    <tr>
       <td width="50%" align="center">
-        <img src="templates/11_SPA_spatial_geographic/11_SPA_012/assets/preview.png" alt="OD 流向地图预览" width="100%">
+        <img src="templates/09_REL_relationship_correlation/09_REL_005/assets/preview.png" alt="三角相关热力图预览" width="100%">
         <br>
-        <sub>OD 流向地图</sub>
+        <sub>三角相关热力图</sub>
+      </td>
+      <td width="50%" align="center">
+        <img src="templates/09_REL_relationship_correlation/09_REL_013/assets/preview.png" alt="三角网络相关图预览" width="100%">
+        <br>
+        <sub>三角网络相关图</sub>
       </td>
     </tr>
     <tr>
       <td width="50%" align="center">
-        <img src="templates/12_TRD_trend_time_series/12_TRD_007/assets/preview.png" alt="时间序列分解预览" width="100%">
+        <img src="templates/06_NET_network_flow/06_NET_001/assets/preview.png" alt="弦图网络关系预览" width="100%">
         <br>
-        <sub>时间序列分解</sub>
+        <sub>弦图网络关系</sub>
       </td>
       <td width="50%" align="center">
-        <img src="templates/12_TRD_trend_time_series/12_TRD_012/assets/preview.png" alt="突变点检测预览" width="100%">
+        <img src="templates/03_EVL_composite_evaluation/03_EVL_002/assets/preview.png" alt="径向综合评价预览" width="100%">
         <br>
-        <sub>突变点检测</sub>
+        <sub>径向综合评价</sub>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" align="center">
+        <img src="templates/01_CLU_clustering_reduction/01_CLU_004/assets/preview.png" alt="RDA 排序分析预览" width="100%">
+        <br>
+        <sub>RDA / 排序分析</sub>
+      </td>
+      <td width="50%" align="center">
+        <img src="templates/02_CMP_comparison_ranking/02_CMP_001/assets/preview.png" alt="环形柱状对比预览" width="100%">
+        <br>
+        <sub>环形柱状对比</sub>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" align="center">
+        <img src="templates/01_CLU_clustering_reduction/01_CLU_003/assets/preview.png" alt="聚类投影密度预览" width="100%">
+        <br>
+        <sub>聚类投影密度</sub>
+      </td>
+      <td width="50%" align="center">
+        <img src="templates/02_CMP_comparison_ranking/02_CMP_012/assets/preview.png" alt="热力图排名矩阵预览" width="100%">
+        <br>
+        <sub>热力图排名矩阵</sub>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" align="center">
+        <img src="templates/04_DIS_distribution_uncertainty/04_DIS_006/assets/preview.png" alt="小提琴分布矩阵预览" width="100%">
+        <br>
+        <sub>小提琴分布矩阵</sub>
+      </td>
+      <td width="50%" align="center">
+        <img src="templates/05_MPN_multi_panel_report/05_MPN_004/assets/preview.png" alt="三维响应面组合预览" width="100%">
+        <br>
+        <sub>三维响应面组合</sub>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" align="center">
+        <img src="templates/09_REL_relationship_correlation/09_REL_016/assets/preview.png" alt="扇形相关热力图预览" width="100%">
+        <br>
+        <sub>扇形相关热力图</sub>
+      </td>
+      <td width="50%" align="center">
+        <img src="templates/09_REL_relationship_correlation/09_REL_017/assets/preview.png" alt="边际回归散点图预览" width="100%">
+        <br>
+        <sub>边际回归散点图</sub>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" align="center">
+        <img src="templates/09_REL_relationship_correlation/09_REL_019/assets/preview.png" alt="散点矩阵热力图预览" width="100%">
+        <br>
+        <sub>散点矩阵热力图</sub>
+      </td>
+      <td width="50%" align="center">
+        <img src="templates/10_SEN_sensitivity_robustness/10_SEN_006/assets/preview.png" alt="多关系散点面板预览" width="100%">
+        <br>
+        <sub>多关系散点面板</sub>
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" align="center">
+        <img src="templates/10_SEN_sensitivity_robustness/10_SEN_015/assets/preview.png" alt="敏感性等高线矩阵预览" width="100%">
+        <br>
+        <sub>敏感性等高线矩阵</sub>
+      </td>
+      <td width="50%" align="center">
+        <img src="templates/11_SPA_spatial_geographic/11_SPA_001/assets/preview.png" alt="空间主导因子图预览" width="100%">
+        <br>
+        <sub>空间主导因子图</sub>
       </td>
     </tr>
   </table>
 </div>
 
-<p align="center">全部 300 个模板的预览与说明见 <a href="gallery/README.md">模板图库</a>。</p>
-
-### 模板分类
+## 🗂️ 模板分类
 
 | 分类 | 数量 | 代表图表 |
 | --- | ---: | --- |
@@ -205,6 +216,8 @@ ModelViz 是面向数学建模竞赛和科研报告的科学可视化 Skill，�
 | 敏感性与稳健性 | 32 | SHAP、ALE、Sobol、Morris、龙卷风图、响应曲面 |
 | 空间地理 | 16 | 克里金、LISA、OD 流向、风场、地形剖面、Voronoi |
 | 趋势与时间序列 | 18 | 时序分解、突变点、小波、日历热图、SEIR、相图 |
+
+<p align="center">全部 300 个模板的预览与说明见 <a href="gallery/README.md">模板图库</a>。</p>
 
 ---
 

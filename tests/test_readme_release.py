@@ -48,24 +48,26 @@ def test_readme_referenced_project_paths_exist():
         "docs/package_name_mapping.yaml",
         "evals/evaluation_report.md",
         "evals/evaluation_summary.json",
+        "templates/01_CLU_clustering_reduction/01_CLU_001/assets/preview.png",
         "templates/01_CLU_clustering_reduction/01_CLU_002/assets/preview.png",
-        "templates/02_CMP_comparison_ranking/02_CMP_017/assets/preview.png",
-        "templates/03_EVL_composite_evaluation/03_EVL_004/assets/preview.png",
-        "templates/04_DIS_distribution_uncertainty/04_DIS_008/assets/preview.png",
-        "templates/05_MPN_multi_panel_report/05_MPN_016/assets/preview.png",
-        "templates/06_NET_network_flow/06_NET_001/assets/preview.png",
-        "templates/06_NET_network_flow/06_NET_009/assets/preview.png",
-        "templates/07_OPT_optimization_decision/07_OPT_007/assets/preview.png",
-        "templates/07_OPT_optimization_decision/07_OPT_017/assets/preview.png",
-        "templates/08_PRD_prediction_evaluation/08_PRD_017/assets/preview.png",
-        "templates/08_PRD_prediction_evaluation/08_PRD_012/assets/preview.png",
-        "templates/09_REL_relationship_correlation/09_REL_005/assets/preview.png",
-        "templates/09_REL_relationship_correlation/09_REL_019/assets/preview.png",
-        "templates/10_SEN_sensitivity_robustness/10_SEN_016/assets/preview.png",
+        "templates/10_SEN_sensitivity_robustness/10_SEN_005/assets/preview.png",
         "templates/10_SEN_sensitivity_robustness/10_SEN_011/assets/preview.png",
-        "templates/11_SPA_spatial_geographic/11_SPA_012/assets/preview.png",
-        "templates/12_TRD_trend_time_series/12_TRD_007/assets/preview.png",
-        "templates/12_TRD_trend_time_series/12_TRD_012/assets/preview.png",
+        "templates/09_REL_relationship_correlation/09_REL_005/assets/preview.png",
+        "templates/09_REL_relationship_correlation/09_REL_013/assets/preview.png",
+        "templates/06_NET_network_flow/06_NET_001/assets/preview.png",
+        "templates/03_EVL_composite_evaluation/03_EVL_002/assets/preview.png",
+        "templates/01_CLU_clustering_reduction/01_CLU_004/assets/preview.png",
+        "templates/02_CMP_comparison_ranking/02_CMP_001/assets/preview.png",
+        "templates/01_CLU_clustering_reduction/01_CLU_003/assets/preview.png",
+        "templates/02_CMP_comparison_ranking/02_CMP_012/assets/preview.png",
+        "templates/04_DIS_distribution_uncertainty/04_DIS_006/assets/preview.png",
+        "templates/05_MPN_multi_panel_report/05_MPN_004/assets/preview.png",
+        "templates/09_REL_relationship_correlation/09_REL_016/assets/preview.png",
+        "templates/09_REL_relationship_correlation/09_REL_017/assets/preview.png",
+        "templates/09_REL_relationship_correlation/09_REL_019/assets/preview.png",
+        "templates/10_SEN_sensitivity_robustness/10_SEN_006/assets/preview.png",
+        "templates/10_SEN_sensitivity_robustness/10_SEN_015/assets/preview.png",
+        "templates/11_SPA_spatial_geographic/11_SPA_001/assets/preview.png",
     ]
     missing_from_text = [path for path in referenced_paths if path not in text]
     assert missing_from_text == []
@@ -73,7 +75,7 @@ def test_readme_referenced_project_paths_exist():
     missing_on_disk = [path for path in referenced_paths if not (ROOT / path).exists()]
     assert missing_on_disk == []
 
-    assert text.count("<img src=") == 25
+    assert text.count("<img src=") == 27
 
 
 def test_readme_does_not_contain_unsupported_install_or_cli_claims():
