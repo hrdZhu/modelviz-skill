@@ -36,9 +36,6 @@ plt.rcParams.update({
     "axes.prop_cycle": plt.cycler(color=PALETTE), "pdf.fonttype": 42, "svg.fonttype": "none",
 })
 
-SEQ = LinearSegmentedColormap.from_list(
-    "mineral", ["#EFF5F9", "#A9C9DE", "#5690BA", "#23609E", "#0E2F55"])
-
 
 def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     """Figure with a left-aligned headline; axes come from ``mosaic`` or ``subplots`` kwargs."""
@@ -72,12 +69,13 @@ def draw(data):
     fig, ax = canvas("Moisture varies through the soil profile", "One field layer per sampling depth", (6.6, 6),
                      subplot_kw={"projection": "3d"})
     depths = np.sort(data["depth"].unique())
+    moist = LinearSegmentedColormap.from_list("moist", ["#8C3B2E", "#E08E45", "#F6E3A1", "#5DB8A6", "#1F6F9C", "#22306B"])
     norm = Normalize(data["value"].min(), data["value"].max())
     for level, depth in enumerate(depths[::-1]):
         grid = data[data["depth"] == depth].pivot(index="row", columns="col", values="value").to_numpy()
         n, m = grid.shape
         gx, gy = np.meshgrid(np.arange(m + 1), np.arange(n + 1))
-        ax.plot_surface(gx, gy, np.full(gx.shape, float(level)), facecolors=SEQ(norm(grid)), rstride=1, cstride=1,
+        ax.plot_surface(gx, gy, np.full(gx.shape, float(level)), facecolors=moist(norm(grid)), rstride=1, cstride=1,
                         shade=False, lw=0, antialiased=False)
         ax.plot([0, m, m, 0, 0], [0, 0, n, n, 0], level, color=INK, lw=.8)
         ax.text(m + 1, n, level, f"{depth} cm\nmean {grid.mean():.0f}%", size=8.5)
@@ -86,7 +84,7 @@ def draw(data):
     for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
         axis.set_pane_color((1, 1, 1, 0))
         axis._axinfo["grid"]["color"] = (1, 1, 1, 0)
-    scale_bar(fig, plt.cm.ScalarMappable(norm, SEQ), ax, "Moisture, %", shrink=.45, location="left")
+    scale_bar(fig, plt.cm.ScalarMappable(norm, moist), ax, "Moisture, %", shrink=.45, location="left")
     return fig
 
 

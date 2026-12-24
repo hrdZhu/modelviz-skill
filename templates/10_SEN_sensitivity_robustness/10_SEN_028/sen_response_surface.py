@@ -36,9 +36,6 @@ plt.rcParams.update({
     "axes.prop_cycle": plt.cycler(color=PALETTE), "pdf.fonttype": 42, "svg.fonttype": "none",
 })
 
-SEQ = LinearSegmentedColormap.from_list(
-    "mineral", ["#EFF5F9", "#A9C9DE", "#5690BA", "#23609E", "#0E2F55"])
-
 
 def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     """Figure with a left-aligned headline; axes come from ``mosaic`` or ``subplots`` kwargs."""
@@ -70,12 +67,13 @@ def draw(data):
     z = (basis(np.c_[gx.ravel(), gy.ravel()]) @ beta).reshape(gx.shape)
     peak = (basis(best[None]) @ beta)[0]
     fig, ax = canvas(f"Best yield {peak:.1f}% at {best[0]:.0f} °C and {best[1]:.1f} g/L", f"Second-order response surface from a central composite design, R² = {r2_score(y, basis(P) @ beta):.3f}; dots = trials", (7, 5.8), subplot_kw={"projection": "3d"})
+    heat = LinearSegmentedColormap.from_list("heat", ["#33296B", "#2C6E9B", "#35A79C", "#A8D66D", "#FBD04B", "#EE6C3A"])
     floor = z.min() - .45 * np.ptp(z)
-    ax.contourf(gx, gy, z, 12, zdir="z", offset=floor, cmap=SEQ, alpha=.75)
-    ax.plot_surface(gx, gy, z, cmap=SEQ, rstride=2, cstride=2, lw=.25, edgecolor="white", alpha=.93)
-    ax.scatter(P[:, 0], P[:, 1], y, s=26, color=PALETTE[1], edgecolor="white", depthshade=False, zorder=9)
-    ax.plot([best[0]] * 2, [best[1]] * 2, [floor, peak], color=PALETTE[3], lw=1.6, zorder=10)
-    ax.scatter(*best, floor, marker="x", s=60, color=PALETTE[3], zorder=10)
+    ax.contourf(gx, gy, z, 12, zdir="z", offset=floor, cmap=heat, alpha=.75)
+    ax.plot_surface(gx, gy, z, cmap=heat, rstride=2, cstride=2, lw=.25, edgecolor="white", alpha=.93)
+    ax.scatter(P[:, 0], P[:, 1], y, s=26, color=INK, edgecolor="white", depthshade=False, zorder=9)
+    ax.plot([best[0]] * 2, [best[1]] * 2, [floor, peak], color=INK, lw=1.6, zorder=10)
+    ax.scatter(*best, floor, marker="x", s=60, color=INK, zorder=10)
     ax.set(xlabel=data.columns[0], ylabel=data.columns[1], zlabel=data.columns[2], zlim=(floor, max(z.max(), y.max())))
     ax.view_init(24, -128)
     for axis in (ax.xaxis, ax.yaxis, ax.zaxis):

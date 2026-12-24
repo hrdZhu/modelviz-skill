@@ -35,9 +35,6 @@ plt.rcParams.update({
     "axes.prop_cycle": plt.cycler(color=PALETTE), "pdf.fonttype": 42, "svg.fonttype": "none",
 })
 
-SEQ = LinearSegmentedColormap.from_list(
-    "mineral", ["#EFF5F9", "#A9C9DE", "#5690BA", "#23609E", "#0E2F55"])
-
 
 def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     """Figure with a left-aligned headline; axes come from ``mosaic`` or ``subplots`` kwargs."""
@@ -76,12 +73,13 @@ def draw(data):
     curl = np.gradient(v, x, axis=1) / np.cos(np.radians(y))[:, None] - np.gradient(u, y, axis=0)
     a, b = np.unravel_index(curl.argmax(), curl.shape)
     fig, ax = canvas(f"Winds reach {speed.max():.0f} m/s around the cyclone at {y[a]:.0f}°N, {x[b]:.0f}°E", "Colour = wind speed; streamlines show direction; arrows are sampled every third grid point", (8.4, 5.6))
-    mesh = ax.contourf(x, y, speed, levels=np.arange(0, speed.max() + 3, 3), cmap=SEQ)
+    storm = LinearSegmentedColormap.from_list("storm", ["#1B1446", "#3E2A85", "#8B3591", "#D5506F", "#F89A5B", "#FDE9A9"])
+    mesh = ax.contourf(x, y, speed, levels=np.arange(0, speed.max() + 3, 3), cmap=storm)
     ax.streamplot(x, y, u, v, color="white", density=1.5, linewidth=.35 + 1.5 * speed / speed.max(), arrowsize=.01)
     s = slice(1, None, 3)
-    arrows = ax.quiver(x[s], y[s], u[s, s], v[s, s], color=PALETTE[1], scale=260, width=.0026, headwidth=4.5)
+    arrows = ax.quiver(x[s], y[s], u[s, s], v[s, s], color="#FFD166", scale=260, width=.0026, headwidth=4.5)
     ax.quiverkey(arrows, .9, 1.035, 20, "20 m/s", labelpos="E", coordinates="axes")
-    ax.scatter(x[b], y[a], marker="o", s=70, facecolor="none", edgecolor=PALETTE[3], lw=2.4, zorder=4)
+    ax.scatter(x[b], y[a], marker="o", s=70, facecolor="none", edgecolor="white", lw=2.4, zorder=4)
     ax.set(xlabel="Longitude, °E", ylabel="Latitude, °N", xlim=(x[0], x[-1]), ylim=(y[0], y[-1]))
     ax.set_aspect(1 / np.cos(np.radians(y.mean())))
     scale_bar(fig, mesh, ax, "Wind speed, m/s")

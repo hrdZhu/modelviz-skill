@@ -35,9 +35,6 @@ plt.rcParams.update({
     "axes.prop_cycle": plt.cycler(color=PALETTE), "pdf.fonttype": 42, "svg.fonttype": "none",
 })
 
-SEQ = LinearSegmentedColormap.from_list(
-    "mineral", ["#EFF5F9", "#A9C9DE", "#5690BA", "#23609E", "#0E2F55"])
-
 
 def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     """Figure with a left-aligned headline; axes come from ``mosaic`` or ``subplots`` kwargs."""
@@ -68,12 +65,13 @@ def draw(data):
     x, series = data.iloc[:, 0].to_numpy(), data.columns[1:]
     fig, ax = canvas("Emission peak shifts and grows with dose", "Stacked spectra; front curve = lowest dose", (7, 5.6),
                      subplot_kw={"projection": "3d"})
-    shades = SEQ(np.linspace(.25, 1, len(series)))
+    glow = LinearSegmentedColormap.from_list("glow", ["#F9C846", "#F3823E", "#D8436B", "#8A3A9B", "#3B2F80"])
+    shades = glow(np.linspace(0, 1, len(series)))
     for i in reversed(range(len(series))):
         y = data[series[i]].to_numpy()
-        ax.fill_between(x, i, y, x, i, 0, color=shades[i], alpha=.55)
+        ax.fill_between(x, i, y, x, i, 0, color=shades[i], alpha=.6)
         ax.plot(x, i, y, color=shades[i], lw=1.5)
-        ax.scatter(x[y.argmax()], i, y.max(), color=PALETTE[3], s=16, depthshade=False)
+        ax.scatter(x[y.argmax()], i, y.max(), color=INK, s=16, depthshade=False)
     ax.set(yticks=range(len(series)), xlabel="Wavelength, nm", zlabel="Intensity", box_aspect=(1.5, 1.4, .8))
     ax.set_yticklabels(series, size=7.5, ha="left", va="center")
     ax.view_init(27, -66)

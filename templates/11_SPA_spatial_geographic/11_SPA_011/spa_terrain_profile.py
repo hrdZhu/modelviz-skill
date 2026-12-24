@@ -60,7 +60,7 @@ def draw(data):
     slope = np.degrees(np.arctan(np.hypot(dx, dy)))
     light = np.array([-1, 1, 1.3]) / np.linalg.norm([-1, 1, 1.3])
     shade = np.clip((np.dstack([-dx, -dy, np.ones_like(z)]) / np.sqrt(1 + dx ** 2 + dy ** 2)[..., None]) @ light, 0, 1)
-    tint = LinearSegmentedColormap.from_list("land", ["#DCE8DC", "#C5D3AE", "#E3CF9E", "#C79F6E", "#EFEAE4"])
+    tint = LinearSegmentedColormap.from_list("land", ["#4E9A78", "#A6C979", "#F1DC94", "#D08A4E", "#9A5A44", "#FBF7F2"])
     colour = tint(Normalize(z.min(), z.max())(z))[..., :3] * (.45 + .65 * shade[..., None])
     leg = np.hypot(*np.diff(route, axis=0).T)
     at = np.linspace(0, leg.sum(), 300)

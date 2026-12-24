@@ -35,9 +35,6 @@ plt.rcParams.update({
     "axes.prop_cycle": plt.cycler(color=PALETTE), "pdf.fonttype": 42, "svg.fonttype": "none",
 })
 
-SEQ = LinearSegmentedColormap.from_list(
-    "mineral", ["#EFF5F9", "#A9C9DE", "#5690BA", "#23609E", "#0E2F55"])
-
 
 def canvas(title, subtitle="", size=(6.6, 4.6), mosaic=None, **grid):
     """Figure with a left-aligned headline; axes come from ``mosaic`` or ``subplots`` kwargs."""
@@ -61,8 +58,9 @@ def draw(data):
     gx, gy = np.meshgrid(np.arange(m), np.arange(n))
     z = grid.to_numpy()
     best = np.unravel_index(z.argmax(), z.shape)
-    color = SEQ((z - z.min()) / np.ptp(z) * .85 + .05)
-    color[best] = matplotlib.colors.to_rgba(PALETTE[1])
+    rise = LinearSegmentedColormap.from_list("rise", ["#3A3278", "#2F7EA8", "#4DB89A", "#F5D259", "#EE7540"])
+    color = rise((z - z.min()) / np.ptp(z) )
+    color[best] = matplotlib.colors.to_rgba("#C2264B")
     fig, ax = canvas(f"Output peaks at load {grid.columns[best[1]]}, speed {grid.index[best[0]]}",
                      "Response over the two-factor grid; the optimum is highlighted", (6.8, 5.6), subplot_kw={"projection": "3d"})
     ax.bar3d(gx.ravel() - .36, gy.ravel() - .36, 0, .72, .72, z.ravel(), color=color.reshape(-1, 4), shade=True)
